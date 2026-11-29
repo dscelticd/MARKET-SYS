@@ -431,6 +431,19 @@
       "logic": "d7aa7b389659"
     },
     {
+      "stock_id": "KR_069500",
+      "name": "KODEX 200",
+      "kind": "exit",
+      "issued_on": "2026-11-27",
+      "price_at_signal": 76705.0,
+      "signals": [
+        "등급 하락(안전→보통)"
+      ],
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
       "stock_id": "US_NVDA",
       "name": "NVIDIA",
       "kind": "exit",
@@ -1814,11 +1827,13 @@
       "date": "2026-11-27",
       "keys": [
         "trail",
-        "ma20"
+        "ma20",
+        "grade"
       ],
       "since": {
         "trail": "2026-11-16",
-        "ma20": null
+        "ma20": null,
+        "grade": "2026-11-27"
       },
       "prev": [
         "trail",
