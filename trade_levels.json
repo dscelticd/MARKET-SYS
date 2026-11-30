@@ -27,8 +27,8 @@
       "target1": 149.8,
       "risk_reward": 4.06,
       "status": "pending",
-      "age": 15,
-      "last_eval": "2026-11-27"
+      "age": 16,
+      "last_eval": "2026-11-30"
     },
     {
       "stock_id": "US_CIEN",
@@ -41,8 +41,8 @@
       "target1": 368.24,
       "risk_reward": 3.87,
       "status": "active",
-      "age": 10,
-      "last_eval": "2026-11-27",
+      "age": 11,
+      "last_eval": "2026-11-30",
       "filled_on": "2026-11-20",
       "fill_price": 239.59
     },
@@ -61,19 +61,6 @@
       "last_eval": "2026-11-30",
       "filled_on": "2026-11-17",
       "fill_price": 114100.0
-    },
-    {
-      "stock_id": "US_SCHD",
-      "name": "Schwab US Dividend ETF",
-      "kind": "exit",
-      "issued_on": "2026-11-13",
-      "price_at_signal": 36.12,
-      "signals": [
-        "저항 구간 도달(남은 여력 +0.7%)"
-      ],
-      "status": "pending",
-      "age": 9,
-      "last_eval": "2026-11-27"
     },
     {
       "stock_id": "KR_319660",
@@ -101,8 +88,8 @@
         "추적 손절선($670.25) 이탈"
       ],
       "status": "pending",
-      "age": 8,
-      "last_eval": "2026-11-27"
+      "age": 9,
+      "last_eval": "2026-11-30"
     },
     {
       "stock_id": "US_COHR",
@@ -115,8 +102,8 @@
       "target1": 246.9,
       "risk_reward": 2.62,
       "status": "pending",
-      "age": 8,
-      "last_eval": "2026-11-27"
+      "age": 9,
+      "last_eval": "2026-11-30"
     },
     {
       "stock_id": "US_VOO",
@@ -128,8 +115,8 @@
         "추적 손절선($674.24) 이탈"
       ],
       "status": "pending",
-      "age": 7,
-      "last_eval": "2026-11-27"
+      "age": 8,
+      "last_eval": "2026-11-30"
     },
     {
       "stock_id": "US_SCHD",
@@ -141,8 +128,8 @@
         "20일선($35.56) 아래 마감"
       ],
       "status": "pending",
-      "age": 7,
-      "last_eval": "2026-11-27"
+      "age": 8,
+      "last_eval": "2026-11-30"
     },
     {
       "stock_id": "US_SCHD",
@@ -155,8 +142,8 @@
         "저항 구간 도달(남은 여력 +0.6%)"
       ],
       "status": "pending",
-      "age": 6,
-      "last_eval": "2026-11-27"
+      "age": 7,
+      "last_eval": "2026-11-30"
     },
     {
       "stock_id": "KR_005930",
@@ -195,8 +182,8 @@
       "target1": 136.73,
       "risk_reward": 2.34,
       "status": "active",
-      "age": 5,
-      "last_eval": "2026-11-27",
+      "age": 6,
+      "last_eval": "2026-11-30",
       "filled_on": "2026-11-20",
       "fill_price": 114.96
     },
@@ -210,8 +197,8 @@
         "등급 하락(보통→주의)"
       ],
       "status": "pending",
-      "age": 4,
-      "last_eval": "2026-11-27"
+      "age": 5,
+      "last_eval": "2026-11-30"
     },
     {
       "stock_id": "US_VOO",
@@ -223,8 +210,8 @@
         "등급 하락(보통→주의)"
       ],
       "status": "pending",
-      "age": 4,
-      "last_eval": "2026-11-27"
+      "age": 5,
+      "last_eval": "2026-11-30"
     },
     {
       "stock_id": "US_SCHD",
@@ -236,8 +223,8 @@
         "저항 구간 도달(남은 여력 +0.1%)"
       ],
       "status": "pending",
-      "age": 4,
-      "last_eval": "2026-11-27"
+      "age": 5,
+      "last_eval": "2026-11-30"
     },
     {
       "stock_id": "KR_066570",
@@ -265,8 +252,8 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 2,
-      "last_eval": "2026-11-27"
+      "age": 3,
+      "last_eval": "2026-11-30"
     },
     {
       "stock_id": "US_VOO",
@@ -279,8 +266,8 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 2,
-      "last_eval": "2026-11-27"
+      "age": 3,
+      "last_eval": "2026-11-30"
     },
     {
       "stock_id": "US_SCHD",
@@ -292,8 +279,8 @@
         "저항 구간 도달(남은 여력 +0.1%)"
       ],
       "status": "pending",
-      "age": 2,
-      "last_eval": "2026-11-27"
+      "age": 3,
+      "last_eval": "2026-11-30"
     },
     {
       "stock_id": "US_NVDA",
@@ -305,8 +292,8 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 2,
-      "last_eval": "2026-11-27"
+      "age": 3,
+      "last_eval": "2026-11-30"
     },
     {
       "stock_id": "KR_005930",
@@ -358,8 +345,9 @@
       "target1": 135.74,
       "risk_reward": 2.42,
       "status": "pending",
-      "age": 0,
-      "logic": "d7aa7b389659"
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-11-30"
     },
     {
       "stock_id": "TW_TSM",
@@ -372,8 +360,9 @@
       "target1": 416.8,
       "risk_reward": 2.57,
       "status": "pending",
-      "age": 0,
-      "logic": "d7aa7b389659"
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-11-30"
     },
     {
       "stock_id": "KR_069500",
@@ -416,6 +405,34 @@
       "status": "pending",
       "age": 0,
       "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "US_QQQ",
+      "name": "Invesco QQQ",
+      "kind": "exit",
+      "issued_on": "2026-11-30",
+      "price_at_signal": 658.15,
+      "signals": [
+        "등급 하락(안전→보통)"
+      ],
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "US_SCHD",
+      "name": "Schwab US Dividend ETF",
+      "kind": "exit",
+      "issued_on": "2026-11-13",
+      "price_at_signal": 36.12,
+      "signals": [
+        "저항 구간 도달(남은 여력 +0.7%)"
+      ],
+      "status": "exit_hit",
+      "age": 10,
+      "last_eval": "2026-11-30",
+      "resolved_on": "2026-11-30",
+      "change_pct": -1.88
     },
     {
       "stock_id": "KR_005930",
@@ -1875,14 +1892,14 @@
       }
     },
     "US_QQQ": {
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "keys": [
-        "trail",
-        "ma20"
+        "ma20",
+        "grade"
       ],
       "since": {
-        "trail": "2026-11-16",
-        "ma20": null
+        "ma20": null,
+        "grade": "2026-11-30"
       },
       "prev": [
         "trail",
@@ -1894,7 +1911,7 @@
       }
     },
     "US_VOO": {
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "keys": [
         "ma20"
       ],
@@ -1902,27 +1919,21 @@
         "ma20": "2026-10-29"
       },
       "prev": [
-        "trail",
         "ma20"
       ],
       "prev_since": {
-        "trail": "2026-11-24",
         "ma20": "2026-10-29"
       }
     },
     "US_SCHD": {
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "keys": [],
       "since": {},
-      "prev": [
-        "ma20"
-      ],
-      "prev_since": {
-        "ma20": "2026-11-17"
-      }
+      "prev": [],
+      "prev_since": {}
     },
     "US_NVDA": {
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "keys": [
         "trail",
         "ma20"
@@ -1933,13 +1944,11 @@
       },
       "prev": [
         "trail",
-        "ma20",
-        "grade"
+        "ma20"
       ],
       "prev_since": {
         "trail": null,
-        "ma20": null,
-        "grade": "2026-11-24"
+        "ma20": null
       }
     }
   }
