@@ -27,6 +27,8 @@ data/reports/
 data/history/
 data/cache/
 data/logs/
+# 과거 재구성 점검 결과 — 공개 데이터로 언제든 다시 만들 수 있다
+data/reconstructed/
 data/*.log
 data/*.log.*
 
