@@ -546,6 +546,12 @@ def run_pipeline(report_type: str, send_email: bool, force: bool = False) -> Non
             "warning" if degraded else "notice",
             f"{date_str} {report_type} — {quality_line}",
         )
+        # 지연 종목은 야후 응답이 어땠는지도 남긴다 — 로그는 로그인해야 보이고 7일 뒤
+        # 지워지지만 주석은 공개 API로 남는다(SanDisk 지연 원인 확정용).
+        for sid, p in price_data.items():
+            if p.get("gap_diag"):
+                logger.info("[STALE_DIAG] %s: %s", sid, p["gap_diag"])
+                _gh_annotation("notice", f"지연 진단 {sid}: {p['gap_diag']}")
         # 발송하는 실행에서만 알린다 — 로컬 개발 실행마다 알림이 오면 정작
         # 운영 알림이 묻힌다
         if degraded and send_email and notifier.is_configured():

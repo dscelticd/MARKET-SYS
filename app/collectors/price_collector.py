@@ -52,6 +52,32 @@ def _last_bars(hist, n: int = HISTORY_BARS):
     return hist[hist["Close"].notna()].iloc[-n:]
 
 
+def _refetch_by_dates(ticker, sid: str, target_date: str):
+    """기간(period) 대신 시작·끝 날짜로 다시 받는다 — 야후가 같은 데이터를 다른 경로로 준다.
+
+    200일이면 지표 창(HISTORY_BARS)보다 넉넉하다. 대상일 뒤의 봉은 호출부가 잘라낸다.
+    """
+    from datetime import date, timedelta
+    t = date.fromisoformat(target_date)
+    return ticker.history(
+        start=(t - timedelta(days=200)).isoformat(), end=(t + timedelta(days=2)).isoformat(),
+        auto_adjust=not sid.startswith("KR_"),
+    )
+
+
+def _gap_diag(raw, last_valid: str | None, target_date: str) -> str:
+    """대상일 앞이 비어 있을 때 야후 응답이 실제로 어땠는지 — 원인을 확정하기 위한 한 줄."""
+    if raw is None or not len(raw) or "Close" not in raw.columns:
+        return "응답 비어 있음"
+    rows = [(d, c) for d, c in ((_extract_bar_date(i), c) for i, c in zip(raw.index, raw["Close"]))
+            if d and d <= target_date]
+    after = [(d, c) for d, c in rows if last_valid is None or d > last_valid]
+    if not after:
+        return f"{last_valid} 이후 행 없음(마지막 행 {rows[-1][0] if rows else '없음'})"
+    empty = sum(1 for _d, c in after if not (c == c) or c <= 0)
+    return f"{last_valid} 이후 {len(after)}행 중 종가 빈 행 {empty}(마지막 행 {after[-1][0]})"
+
+
 def _kr_after_hours_done(target_date: str) -> bool:
     """한국 대상일의 시간외 거래(~18:00)까지 끝났는가 — KIS 당일 거래량이 굳은 뒤인가."""
     now = now_kst()
@@ -752,6 +778,7 @@ class PriceCollector:
                 # 분할은 예전과 같은 범위(최근 HISTORY_BARS행)에서, KIS 덮어쓰기 전에 읽는다
                 splits = _extract_splits(hist_full.iloc[-HISTORY_BARS:])
                 kis_same_day_volume: int | None = None
+                raw_full = hist_full                      # 진단용 원본(정리 전)
                 hist_full = _sanitize_ohlc(hist_full)
                 hist = hist_full
 
@@ -768,6 +795,34 @@ class PriceCollector:
                     _extract_bar_date(close_s.index[-1])
                     if close_s is not None and len(close_s) else None
                 )
+
+                # 대상일 앞의 봉까지 비어 있으면 — 실측 2026-11-25~30 SanDisk: 액면분할(11/20)
+                # 뒤 실행 7번 중 5번 11/19 종가에 멈췄다(같은 날 다른 시각에 받으면 정상).
+                # 같은 데이터를 다른 조회 방식(기간 대신 시작·끝 날짜)으로 한 번 더 받고,
+                # 그래도 비면 야후 응답이 어땠는지 남겨 원인을 확정한다.
+                gap_diag = None
+                if (target_date and latest_bar and latest_bar < target_date
+                        and _sessions_between(latest_bar, target_date, _market_of(sid)) >= 1):
+                    first_diag = _gap_diag(raw_full, latest_bar, target_date)
+                    retry_raw, r_latest = None, None
+                    try:
+                        retry_raw = _refetch_by_dates(ticker, sid, target_date)
+                        retry = _sanitize_ohlc(retry_raw)
+                        r_hist = _truncate_to_target(retry, target_date)
+                        r_close = r_hist["Close"].dropna() if "Close" in r_hist.columns else None
+                        if r_close is not None and len(r_close):
+                            r_latest = _extract_bar_date(r_close.index[-1])
+                    except Exception as e:
+                        logger.info("%s: 날짜 지정 재조회 실패: %s", sid, e)
+                    if r_latest and r_latest > latest_bar:
+                        logger.info("[REFETCH] %s: 기간 조회는 %s에 멈춤 → 날짜 지정 재조회로 %s까지 확보",
+                                    sid, latest_bar, r_latest)
+                        splits = _extract_splits(retry_raw.iloc[-HISTORY_BARS:])
+                        raw_full, hist_full, hist, close_s, latest_bar = retry_raw, retry, r_hist, r_close, r_latest
+                    if latest_bar != target_date:
+                        gap_diag = (f"기간 조회: {first_diag} / 날짜 조회: "
+                                    + (_gap_diag(retry_raw, latest_bar, target_date)
+                                       if retry_raw is not None else "실패"))
 
                 # 국내 종목은 대상일이 마감된 뒤라면 yfinance 응답 여부와
                 # 무관하게 **항상 KIS를 먼저 시도**해 확정치로 덮어쓴다.
@@ -1062,6 +1117,7 @@ class PriceCollector:
                     "price_source":  price_source,     # kis / info / yfinance / stale
                     "volume_source": volume_source,    # kis / yfinance — 대상일 거래량의 출처
                     "volume_provisional": volume_provisional,  # True면 같은 날 받은 잠정치
+                    "gap_diag":      gap_diag,         # 대상일 앞 봉이 비었을 때 야후 응답 진단
                     "splits":        splits,           # [{"date", "ratio"}] — 90일 안의 분할
                     "_mock":         False,
                     "technical":     technical,

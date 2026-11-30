@@ -276,6 +276,13 @@ class HistoryTracker:
                         "source":    first.get("source", ""),
                     }
 
+        # 같은 거래일을 다시 받았는데(주말 뒤 월요일 아침 등) 이번엔 지연된 종목이 있으면,
+        # 앞서 정상으로 받아 둔 그 종목 기록을 지우지 않는다 — 실측: 11/28(토) 아침에
+        # 정상이던 SanDisk가 같은 거래일을 다시 받은 11/30(월) 아침 지연 값으로 덮어써졌다.
+        kept = _keep_fresher_stocks(self._data.get(key), entry)
+        if kept:
+            _logger.info("[HISTORY_KEEP] %s: 같은 거래일의 앞선 정상 기록 유지 — %s", key, kept)
+
         self._data[key] = entry
         self._persist()
 
@@ -473,3 +480,36 @@ def volume_revisions(evening_entry: dict | None, price_data: dict, kr_date: str,
         if abs(ev / cur - 1) > tol:
             out["revised"].append({"sid": sid, "evening": int(ev), "confirmed": int(cur)})
     return out
+
+
+# 종목별로 저장되는 칸 — 같은 거래일 기록을 종목 단위로 유지할 때 함께 옮긴다
+_PER_STOCK_FIELDS = (
+    "grades", "raw_grades", "grade_capped", "cap_reasons", "scores", "components",
+    "risk_scores", "data_confidence", "closing_prices", "price_changes", "volumes",
+    "price_dates", "top_news",
+)
+
+
+def _keep_fresher_stocks(prev: dict | None, entry: dict) -> list[str]:
+    """같은 거래일의 앞선 기록에서 정상이던 종목이 이번엔 지연이면 앞선 기록을 유지한다.
+
+    두 기록의 한국·미국 대상일이 같을 때만(같은 세션을 다시 받은 경우). 종목별 가격
+    날짜가 없는 옛 기록은 건드리지 않는다. entry를 고치고, 유지한 종목 목록을 돌려준다.
+    """
+    if not prev or not prev.get("price_dates") or not entry.get("price_dates"):
+        return []
+    if (prev.get("kr_date") != entry.get("kr_date")
+            or prev.get("us_date") != entry.get("us_date")):
+        return []
+    kept: list[str] = []
+    for sid, d in prev["price_dates"].items():
+        want = entry.get("kr_date") if sid.startswith("KR") else entry.get("us_date")
+        if not want or d != want or entry["price_dates"].get(sid) == want:
+            continue
+        for f in _PER_STOCK_FIELDS:
+            if sid in (prev.get(f) or {}):
+                entry.setdefault(f, {})[sid] = prev[f][sid]
+        kept.append(sid)
+    if kept:
+        entry["kept_from_previous_run"] = kept
+    return kept
