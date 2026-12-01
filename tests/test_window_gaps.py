@@ -107,7 +107,8 @@ def test_old_gap_withholds_window_indicators_but_keeps_price_and_volume_ratio():
     assert p["data_date"] == TARGET and p["price_source"] == "yfinance" and p["price"] > 0
     assert p["bar_gaps"] == ["2026-11-11", "2026-11-12"]
     assert p["technical"] is None and p["support_resistance"] is None
-    assert p["withheld"] == ["technical", "support_resistance"]
+    assert p["withheld"] == ["technical", "support_resistance", "range"]
+    assert p["sigma_60d"] is None
     assert p["volume_ratio"] is not None                  # 5거래일 평균 구간 밖의 빈 날
     assert any("start" in kw for _s, kw in calls)          # 날짜 지정으로 다시 받아 봤다
     assert p["bar_gap_diag"] == "기간 조회: 행 없음 2(11-11·11-12) / 날짜 조회: 행 없음 2(11-11·11-12)"
@@ -116,7 +117,7 @@ def test_old_gap_withholds_window_indicators_but_keeps_price_and_volume_ratio():
 def test_recent_gap_also_withholds_the_volume_ratio():
     out, _calls, _c = _collect({"US_SNDK": _frame(drop=("2026-11-20",))})
     p = out["US_SNDK"]
-    assert p["withheld"] == ["technical", "support_resistance", "volume_ratio"]
+    assert p["withheld"] == ["technical", "support_resistance", "range", "volume_ratio"]
     assert p["volume_ratio"] is None and p["avg_volume_5d"] is None
 
 

@@ -16,6 +16,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from app.collectors.kis_collector import KISCollector
+from app.engine.outlook import sigma_daily
 from app.utils.market_calendar import covered_years, is_trading_day, market_session_state
 from app.utils.market_calendar import now_kst, previous_trading_day
 
@@ -174,9 +175,10 @@ def _settle_window_gaps(result: dict[str, dict]) -> dict[str, list[str]]:
         if not real:
             p["bar_gap_diag"] = None
             continue
-        withheld = ["technical", "support_resistance"]
+        withheld = ["technical", "support_resistance", "range"]
         p["technical"] = None
         p["support_resistance"] = None
+        p["sigma_60d"] = None      # 빈 날이 낀 수익률은 하루치가 아니라 변동성이 부풀려진다
         if p.get("data_date") and set(real) & set(
                 _sessions_before(p["data_date"], mk, _VOLUME_AVG_SESSIONS)):
             p["volume_ratio"] = None
@@ -1253,6 +1255,8 @@ class PriceCollector:
                     "volume_source": volume_source,    # kis / yfinance — 대상일 거래량의 출처
                     "volume_provisional": volume_provisional,  # True면 같은 날 받은 잠정치
                     "gap_diag":      gap_diag,         # 대상일 앞 봉이 비었을 때 야후 응답 진단
+                    # 최근 60거래일 일간 로그수익률 표준편차 — 전망 섹션의 변동 범위(app/engine/outlook.py)
+                    "sigma_60d":     sigma_daily(close_s.tolist()),
                     "bar_gaps":      bar_gaps,         # 지표 창 안에서 봉이 빈 거래일
                     "bar_gap_diag":  bar_gap_diag,     # 그 빈 날의 야후 응답 진단
                     "splits":        splits,           # [{"date", "ratio"}] — 90일 안의 분할

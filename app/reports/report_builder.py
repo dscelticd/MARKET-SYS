@@ -806,7 +806,7 @@ def _format_bar_gap_lines(price_data: dict[str, dict]) -> str:
     if not rows:
         return ""
     label = {"technical": "RSI·이동평균·MACD", "support_resistance": "지지/저항",
-             "volume_ratio": "거래량 비율"}
+             "range": "변동 범위", "volume_ratio": "거래량 비율"}
     lines = [
         "## 기술 지표 보류 종목 (일봉 빈 날)",
         "",
@@ -1035,6 +1035,8 @@ _EVENT_CATEGORY_LABEL = {
     "policy": "🏛️ 통화정책",
     "disclosure": "📄 공시",
     "filing_deadline": "⚖️ 법정기한",
+    "earnings": "📊 실적",
+    "ex_dividend": "💵 배당락",
 }
 
 
@@ -1706,8 +1708,8 @@ def format_trade_levels_section(levels: dict[str, dict], summary: dict) -> str:
     if entries:
         out += ["### 관찰 종목 — 참고 진입 구간", ""]
     if ok:
-        out += ["| 종목 | 현재가 | 참고 진입 구간 | 손절 기준 | 목표 구간 | 손익비 |",
-                "|---|---|---|---|---|---|"]
+        out += ["| 종목 | 현재가 | 참고 진입 구간 | 손절 기준 | 목표 구간 | 손익비 | 손절선 도달(20일) |",
+                "|---|---|---|---|---|---|---|"]
         for _sid, lv in ok:
             cur = lv.get("currency")
             band = (f"{_won(lv['entry_low'], cur)} ~ {_won(lv['entry_high'], cur)}"
@@ -1716,8 +1718,10 @@ def format_trade_levels_section(levels: dict[str, dict], summary: dict) -> str:
             if lv.get("target_basis") != "저항 구간":
                 targets += " (손절폭 2배)"
             rr = f"{lv['risk_reward']:.1f}" + (" ✅" if lv.get("meets_bar") else " (근거 약함)")
+            # 구간 한가운데서 진입했다고 볼 때 20거래일 안에 손절선에 한 번이라도 닿을 확률
+            touch = _touch_cell((lv["entry_low"] + lv["entry_high"]) / 2, lv["stop"], lv.get("sigma"))
             out.append(f"| {lv['name']} | {_won(lv['price'], cur)} | {band} | "
-                       f"{_won(lv['stop'], cur)} | {targets} | {rr} |")
+                       f"{_won(lv['stop'], cur)} | {targets} | {rr} | {touch} |")
         out.append("")
     if na:
         out.append("- 산출하지 않음: " + ", ".join(f"{lv['name']}({lv['reason']})" for _s, lv in na))
@@ -1726,8 +1730,9 @@ def format_trade_levels_section(levels: dict[str, dict], summary: dict) -> str:
     if exits:
         has_cost = any(lv.get("avg_cost") for _s, lv in exits)
         out += ["### 보유 종목 — 청산 점검", ""]
-        head = "| 종목 | 현재가 | " + ("평단 대비 | " if has_cost else "") + "추적 손절선 | 점검 신호 |"
-        out += [head, "|---|---|" + ("---|" if has_cost else "") + "---|---|"]
+        head = ("| 종목 | 현재가 | " + ("평단 대비 | " if has_cost else "")
+                + "추적 손절선 | 손절선 도달(20일) | 점검 신호 |")
+        out += [head, "|---|---|" + ("---|" if has_cost else "") + "---|---|---|"]
         for _sid, lv in exits:
             cur = lv.get("currency")
             trail = _won(lv.get("trailing_stop"), cur)
@@ -1737,7 +1742,8 @@ def format_trade_levels_section(levels: dict[str, dict], summary: dict) -> str:
             cost = ""
             if has_cost:
                 cost = (f"{lv['pnl_pct']:+.1f}% | " if lv.get("pnl_pct") is not None else "— | ")
-            out.append(f"| {lv['name']} | {_won(lv['price'], cur)} | {cost}{trail} | {sig} |")
+            touch = _touch_cell(lv.get("price"), lv.get("trailing_stop"), lv.get("sigma"))
+            out.append(f"| {lv['name']} | {_won(lv['price'], cur)} | {cost}{trail} | {touch} | {sig} |")
         out.append("")
 
     out.append(
@@ -1749,4 +1755,16 @@ def format_trade_levels_section(levels: dict[str, dict], summary: dict) -> str:
         "- 검증 방식: 진입 구간은 제시 후 20거래일 안에 목표와 손절 중 어디에 먼저 닿았는지,"
         " 청산 신호는 10거래일 뒤 종가가 신호 당일보다 낮았는지로 집계합니다."
     )
+    out.append(
+        "- 손절선 도달(20일): 최근 60거래일 변동성으로 본, 20거래일 안에 손절선(진입 종목은 구간"
+        " 한가운데에서 진입했다고 볼 때)에 한 번이라도 닿을 확률입니다. 방향을 가정하지 않은 값입니다."
+    )
     return "\n".join(out) + "\n"
+
+
+def _touch_cell(start: float | None, level: float | None, sigma: float | None) -> str:
+    from app.engine.outlook import touch_probability
+    if start and level and start <= level:
+        return "이미 아래"
+    p = touch_probability(start, level, sigma, 20) if (start and level and sigma) else None
+    return f"약 {p * 100:.0f}%" if p is not None else "—"

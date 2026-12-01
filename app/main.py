@@ -17,7 +17,7 @@ import os
 import sys
 import traceback
 from collections import Counter
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 def _force_utf8_console() -> None:
@@ -53,10 +53,11 @@ from app.engine.history_tracker import HistoryTracker, CHANGE_EMOJI, volume_revi
 from app.engine.portfolio_analyzer import build_portfolio_summary
 from app.engine.trade_levels import build_trade_levels
 from app.engine.trade_level_tracker import TradeLevelTracker, exit_base_rate
-from app.engine.accuracy_audit import audit, summary_lines
+from app.engine.accuracy_audit import audit, summary_lines, verdict as accuracy_verdict
+from app.engine.outlook import format_outlook_section, load_calibration
 from app.engine.splits import SplitRegistry
 from app.collectors.theme_scanner import scan_theme_strength
-from app.collectors.calendar_collector import build_event_calendar
+from app.collectors.calendar_collector import build_event_calendar, get_us_company_events
 from app.utils.market_calendar import summarize_data_freshness
 from app.reports.report_builder import (
     ReportBuilder,
@@ -234,6 +235,23 @@ def summarize_run_quality(
     if confidence is not None:
         parts.append(f"신뢰도 {confidence:.0f}")
     return " · ".join(parts), bool(stale or missing_stocks or index_off or gaps or holes or news_dead)
+
+
+def attach_price_context(trade_levels: dict, price_data: dict) -> None:
+    """참고 가격대에 가격 쪽 사정을 붙인다(계산 규칙인 trade_levels.py는 건드리지 않는다).
+
+    - sigma: 최근 60거래일 변동성 — 표의 '손절선 도달(20일)' 확률에 쓴다
+    - withheld: 일봉 빈 날로 지표를 싣지 않은 종목 — '이력 부족'·'유지 조건 충족'으로
+      보이지 않게 이유를 바로잡고, 청산 신호 상태를 건드리지 않게 표시한다(annotate_signals)
+    """
+    for sid, lv in trade_levels.items():
+        p = price_data.get(sid) or {}
+        lv["sigma"] = p.get("sigma_60d")
+        if p.get("withheld"):
+            note = f"일봉 빈 날 {len(p.get('bar_gaps') or [])}일 — 지표 보류"
+            lv["withheld"] = note
+            if lv["kind"] == "entry" and not lv.get("available"):
+                lv["reason"] = note
 
 
 def _gh_annotation(level: str, message: str) -> None:
@@ -440,6 +458,15 @@ def run_pipeline(report_type: str, send_email: bool, force: bool = False) -> Non
         except Exception as e:
             logger.warning("[CALENDAR_ERROR] 이벤트 캘린더 수집 실패 (무시하고 계속): %s", e)
             event_calendar = []
+        # 미국 개별 종목 실적 발표·배당락(4주) — 전망 섹션에 쓰고, 14일 안의 것은 일정 블록에도
+        company_events: list[dict] = []
+        try:
+            company_events = get_us_company_events(stocks, days_ahead=28)
+            soon = (now_kst().date() + timedelta(days=14)).isoformat()
+            event_calendar = sorted(event_calendar + [e for e in company_events if e["date"] <= soon],
+                                    key=lambda e: e["date"])
+        except Exception as e:
+            logger.warning("[CALENDAR_ERROR] 실적·배당 일정 수집 실패 (무시하고 계속): %s", e)
         if event_calendar:
             nearest = event_calendar[0]
             print(f"  이벤트 캘린더: {len(event_calendar)}건(14일 이내) — 가장 가까운: "
@@ -703,15 +730,7 @@ def run_pipeline(report_type: str, send_email: bool, force: bool = False) -> Non
             lv_tracker = TradeLevelTracker()
             evaluated = lv_tracker.update(price_data, factor=split_registry.factor)
             trade_levels = build_trade_levels(stocks, price_data, changes, load_holdings(), target)
-            # 일봉 빈 날로 지표를 싣지 않은 종목 — '이력 부족'·'유지 조건 충족'으로 보이지 않게
-            # 이유를 바로잡고, 청산 신호 상태는 건드리지 않게 표시한다(annotate_signals)
-            for sid, lv in trade_levels.items():
-                p = price_data.get(sid) or {}
-                if p.get("withheld"):
-                    note = f"일봉 빈 날 {len(p.get('bar_gaps') or [])}일 — 지표 보류"
-                    lv["withheld"] = note
-                    if lv["kind"] == "entry" and not lv.get("available"):
-                        lv["reason"] = note
+            attach_price_context(trade_levels, price_data)
             lv_tracker.annotate_signals(trade_levels)
             issued = lv_tracker.issue(trade_levels)
             lv_tracker.save()
@@ -823,6 +842,16 @@ def run_pipeline(report_type: str, send_email: bool, force: bool = False) -> Non
             report_content += format_trade_levels_section(trade_levels, trade_summary)
         except Exception as e:
             logger.warning("[TRADE_LEVELS_ERROR] 참고 가격대 섹션 작성 실패 (무시하고 계속): %s", e)
+
+        # 전망 섹션(움직일 폭·4주 일정·지난 성적) — 아침 브리핑에만, 계산값 그대로 붙인다
+        if report_type == "morning":
+            try:
+                report_content += format_outlook_section(
+                    stocks, price_data, target, company_events, load_calibration(),
+                    accuracy_verdict(accuracy_report) if accuracy_report else None, now_kst().date(),
+                )
+            except Exception as e:
+                logger.warning("[OUTLOOK_ERROR] 전망 섹션 작성 실패 (무시하고 계속): %s", e)
 
         # ── Step 5-1: 금지 표현 사후 검증 ──
         # config의 forbidden_expressions가 정의만 되어 있고 아무도 호출하지 않아,

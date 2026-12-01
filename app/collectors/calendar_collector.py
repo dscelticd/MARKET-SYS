@@ -227,6 +227,44 @@ def get_dart_ir_events(disclosure_data: dict | None) -> list[dict]:
     return sorted(events, key=lambda e: e["date"])
 
 
+# ── 미국 개별 종목 실적·배당락 ────────────────────────────────────────────────
+
+def get_us_company_events(stocks: list[dict] | None, days_ahead: int = 28) -> list[dict]:
+    """미국 개별 종목의 실적 발표·배당락 예정일(야후 calendar). 2026-12-01 추가.
+
+    실적 발표 주에는 변동 범위보다 크게 움직일 수 있어 전망 섹션에 함께 적는다.
+    ETF는 야후에 일정이 없고(404) 국내 종목은 이 경로로 받을 수 없어 뺀다. 날짜는 야후의
+    예정일이라 회사 공시 전에는 추정일일 수 있다. 종목 하나가 실패해도 나머지는 계속한다.
+    """
+    try:
+        import yfinance as yf
+        from app.collectors.price_collector import YFINANCE_MAP
+    except ImportError:
+        return []
+    today = now_kst().date()
+    horizon = today + timedelta(days=days_ahead)
+    events: list[dict] = []
+    for s in stocks or []:
+        sid = s.get("id", "")
+        if sid.startswith("KR") or s.get("sector") == "ETF" or sid not in YFINANCE_MAP:
+            continue
+        sym, name, _cur = YFINANCE_MAP[sid]
+        try:
+            cal = yf.Ticker(sym).calendar or {}
+        except Exception as e:
+            logger.info("%s 실적·배당 일정 조회 실패 (건너뜀): %s", sid, e)
+            continue
+        found = [("earnings", (cal.get("Earnings Date") or [None])[0], f"{name} 실적 발표 예정(야후 기준)"),
+                 ("ex_dividend", cal.get("Ex-Dividend Date"), f"{name} 배당락")]
+        for kind, d, title in found:
+            if isinstance(d, datetime):      # 버전에 따라 날짜가 아니라 시각으로 온다
+                d = d.date()
+            if hasattr(d, "isoformat") and today <= d <= horizon:
+                events.append({"date": d.isoformat(), "category": kind, "title": title,
+                               "stock_id": sid, "source": "yahoo"})
+    return sorted(events, key=lambda e: e["date"])
+
+
 # ── 통합 ───────────────────────────────────────────────────────────────────
 
 def build_event_calendar(

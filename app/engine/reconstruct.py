@@ -44,6 +44,7 @@ from app.collectors.price_collector import (
 )
 from app.engine import logic_version
 from app.engine.accuracy_audit import spearman
+from app.engine.outlook import CALIBRATION_PATH, calibration_from_summary
 from app.engine.signal_scorer import SignalScorer
 from app.engine.trade_level_tracker import EXIT_HORIZON, TradeLevelTracker
 from app.engine.trade_levels import compute_entry_levels, compute_exit_signals
@@ -500,35 +501,35 @@ def verdicts(s: dict) -> dict[str, str]:
     mt = (e.get("monthly") or {}).get("t")
     after = (e.get("all") or {}).get("avg_r_after_cost")
     if mt is not None and mt >= 2 and (after or 0) > 0:
-        out["entry"] = "진입 참고 가격대가 비용을 빼고도 플러스 쪽으로 기운 근거가 있다(생존 편향 감안 필요)"
+        out["entry"] = "진입 참고 가격대가 비용을 빼고도 플러스 쪽으로 기운 근거가 있습니다(생존 편향 감안 필요)"
     elif mt is not None and mt <= -2:
-        out["entry"] = "진입 참고 가격대가 마이너스 쪽으로 기운 근거가 있다"
+        out["entry"] = "진입 참고 가격대가 마이너스 쪽으로 기운 근거가 있습니다"
     else:
-        out["entry"] = "진입 참고 가격대의 성과는 0과 구분되지 않는다"
+        out["entry"] = "진입 참고 가격대의 성과는 0과 구분되지 않습니다"
     x = s.get("exit") or {}
     xt = x.get("monthly_t")
     if x.get("n") and xt is not None and xt >= 2:
-        out["exit"] = "매도 신호 뒤 실제로 내린 비율이 같은 날 기준보다 높았다"
+        out["exit"] = "매도 신호 뒤 실제로 내린 비율이 같은 날 기준보다 높았습니다"
     elif x.get("n") and xt is not None and xt <= -2:
-        out["exit"] = "매도 신호 뒤 오히려 덜 내렸다 — 같은 날 기준보다 나빴다"
+        out["exit"] = "매도 신호 뒤 오히려 덜 내렸습니다 — 같은 날 기준보다 나빴습니다"
     else:
-        out["exit"] = "매도 신호는 같은 날 아무 종목이나 고른 것보다 나은 정보를 주지 못했다"
+        out["exit"] = "매도 신호는 같은 날 아무 종목이나 고른 것보다 나은 정보를 주지 못했습니다"
     sig = [f"{f} {h}일" for f, hs in (s.get("factors") or {}).items()
            for h, v in hs.items() if v.get("significant")]
     out["factors"] = ("가격 요인 중 이후 수익률과 관계가 확인된 것: " + ", ".join(sig)) if sig \
-        else "가격 요인 3개 모두 이후 수익률과의 관계가 0과 구분되지 않는다"
+        else "가격 요인 3개 모두 이후 수익률과의 관계가 0과 구분되지 않습니다"
     rg = (s.get("ranges") or {}).get("5") or {}
     c80 = rg.get("cover80")
     if c80 is not None:
-        state = "맞았다" if abs(c80 - 80) <= 3 else ("좁았다" if c80 < 77 else "넓었다")
+        state = "맞았습니다" if abs(c80 - 80) <= 3 else ("좁았습니다" if c80 < 77 else "넓었습니다")
         out["ranges"] = f"5거래일 '80% 범위' 전망은 실제로 {c80:.0f}%가 범위 안에 들어 {state}"
     fid = s.get("fidelity")
     if fid:
         rate = (fid["components"].get("technical_signal") or {}).get("rate")
         lv = fid["entry_levels"]
         ok = (rate is None or rate >= 95) and (not lv["n"] or lv["match"] / lv["n"] >= 0.9)
-        out["fidelity"] = ("운영 기록과 일치 — 이 결과를 운영 규칙의 성적으로 볼 수 있다" if ok
-                           else "운영 기록과 어긋남 — 원인을 찾기 전에는 이 결과를 믿지 말 것")
+        out["fidelity"] = ("운영 기록과 일치 — 이 결과를 운영 규칙의 성적으로 볼 수 있습니다" if ok
+                           else "운영 기록과 어긋남 — 원인을 찾기 전에는 이 결과를 믿지 마세요")
     return out
 
 
@@ -622,6 +623,8 @@ def main() -> None:
     src.add_argument("--history-dir", type=Path, default=None,
                      help="운영 기록 폴더(기본: data/history)")
     ap.add_argument("--out", type=Path, default=OUT_DIR)
+    ap.add_argument("--publish", action="store_true",
+                    help="리포트 전망 섹션이 읽는 요약(config/outlook_calibration.json)도 쓴다 — 저장소에 올릴 파일")
     args = ap.parse_args()
     logging.basicConfig(level=logging.WARNING)
     history_dir = args.history_dir or HISTORY_DIR
@@ -630,6 +633,17 @@ def main() -> None:
     s = run(years=args.years, history_dir=history_dir, out_dir=args.out)
     print(format_summary(s))
     print(f"\n저장: {Path(args.out) / 'summary.json'}")
+    if args.publish:
+        publish_calibration(s)
+        print(f"전망 섹션 요약: {CALIBRATION_PATH} (저장소에 올려야 클라우드 리포트에 반영됩니다)")
+
+
+def publish_calibration(s: dict, path: Path | None = None) -> Path:
+    """재구성 결과에서 리포트가 쓰는 집계 숫자와 판정 문장만 골라 저장한다."""
+    path = path or CALIBRATION_PATH
+    path.write_text(json.dumps(calibration_from_summary(s), ensure_ascii=False, indent=1) + "\n",
+                    encoding="utf-8")
+    return path
 
 
 if __name__ == "__main__":
