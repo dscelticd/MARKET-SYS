@@ -214,6 +214,11 @@ def summarize_run_quality(
     gaps = sum(1 for p in price_data.values() if (p.get("prev_gap_sessions") or 0) > 0)
     if gaps:
         parts.append(f"불연속 {gaps}")
+    # 지표 창 안에 빈 날이 있어 기술 지표를 싣지 않은 종목(2026-12-01 SanDisk 실측)
+    holes = [f"{sid} {len(p.get('bar_gaps') or [])}일" for sid, p in price_data.items()
+             if p.get("withheld")]
+    if holes:
+        parts.append(f"빈 봉 {len(holes)}({', '.join(holes)})")
     # 실제 기사가 하나라도 있는 종목 수 — 한 시장이 통째로 0이면 이상으로 본다.
     # 2026-10~11 클라우드는 뉴스가 사실상 전부 예시 기사였는데 아무 기록도 없었다.
     news_dead = False
@@ -228,7 +233,7 @@ def summarize_run_quality(
             news_dead = news_dead or ok == 0
     if confidence is not None:
         parts.append(f"신뢰도 {confidence:.0f}")
-    return " · ".join(parts), bool(stale or missing_stocks or index_off or gaps or news_dead)
+    return " · ".join(parts), bool(stale or missing_stocks or index_off or gaps or holes or news_dead)
 
 
 def _gh_annotation(level: str, message: str) -> None:
@@ -552,6 +557,13 @@ def run_pipeline(report_type: str, send_email: bool, force: bool = False) -> Non
             if p.get("gap_diag"):
                 logger.info("[STALE_DIAG] %s: %s", sid, p["gap_diag"])
                 _gh_annotation("notice", f"지연 진단 {sid}: {p['gap_diag']}")
+            if p.get("withheld"):
+                _gh_annotation("notice", f"빈 봉 진단 {sid}: {', '.join(p.get('bar_gaps') or [])} — "
+                                         f"{p.get('bar_gap_diag')} · 보류 {'·'.join(p['withheld'])}")
+        # 한 시장 전 종목에 똑같이 빠진 날 — 휴장일 달력 쪽 문제일 가능성이 크다
+        for mk, days in (getattr(price_col, "calendar_suspects", None) or {}).items():
+            _gh_annotation("warning", f"휴장일 달력 확인: {mk} {', '.join(days)} — 달력상 거래일인데 "
+                                      f"전 종목 봉이 없음(임시 휴장 미등록 또는 제공처 전체 누락)")
         # 발송하는 실행에서만 알린다 — 로컬 개발 실행마다 알림이 오면 정작
         # 운영 알림이 묻힌다
         if degraded and send_email and notifier.is_configured():
@@ -561,7 +573,9 @@ def run_pipeline(report_type: str, send_email: bool, force: bool = False) -> Non
                     [m.get("name", sid) for sid, m in missing_stocks.items()],
                     [f"{p.get('name', sid)}({p['data_date']})" for sid, p in stale_stocks.items()]
                     + [f"{p.get('name', sid)}(등락률 {p['prev_gap_sessions'] + 1}거래일 누적)"
-                       for sid, p in price_data.items() if (p.get("prev_gap_sessions") or 0) > 0],
+                       for sid, p in price_data.items() if (p.get("prev_gap_sessions") or 0) > 0]
+                    + [f"{p.get('name', sid)}(일봉 빈 날 {len(p.get('bar_gaps') or [])}일 — 지표 보류)"
+                       for sid, p in price_data.items() if p.get("withheld")],
                     report_type,
                 )
             except Exception as e:
@@ -689,6 +703,15 @@ def run_pipeline(report_type: str, send_email: bool, force: bool = False) -> Non
             lv_tracker = TradeLevelTracker()
             evaluated = lv_tracker.update(price_data, factor=split_registry.factor)
             trade_levels = build_trade_levels(stocks, price_data, changes, load_holdings(), target)
+            # 일봉 빈 날로 지표를 싣지 않은 종목 — '이력 부족'·'유지 조건 충족'으로 보이지 않게
+            # 이유를 바로잡고, 청산 신호 상태는 건드리지 않게 표시한다(annotate_signals)
+            for sid, lv in trade_levels.items():
+                p = price_data.get(sid) or {}
+                if p.get("withheld"):
+                    note = f"일봉 빈 날 {len(p.get('bar_gaps') or [])}일 — 지표 보류"
+                    lv["withheld"] = note
+                    if lv["kind"] == "entry" and not lv.get("available"):
+                        lv["reason"] = note
             lv_tracker.annotate_signals(trade_levels)
             issued = lv_tracker.issue(trade_levels)
             lv_tracker.save()

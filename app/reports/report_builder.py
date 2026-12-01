@@ -143,13 +143,18 @@ def _format_price_block(price_data: dict[str, dict]) -> str:
     lines = []
     for sid, p in price_data.items():
         chg_sign = "+" if p["change_pct"] >= 0 else ""
+        # 거래량 평균 구간에 빈 날이 있으면 비율을 싣지 않는다(price_collector._settle_window_gaps)
+        vol_txt = (f"거래량비율 {p['volume_ratio']:.1f}x" if p.get("volume_ratio") is not None
+                   else "거래량비율 보류(일봉 빈 날)")
         line = (
             f"- {p['name']} ({p['ticker']}): "
             f"{p['price']:,.2f} {p['currency']} "
             f"({chg_sign}{p['change_pct']:.2f}%) "
-            f"| 거래량비율 {p['volume_ratio']:.1f}x"
+            f"| {vol_txt}"
             + ("(잠정 — 장 마감 뒤 집계 중)" if p.get("volume_provisional") else "")
         )
+        if p.get("withheld"):
+            line += f" | 기술 지표 보류(일봉 빈 날 {len(p.get('bar_gaps') or [])}일)"
         tech = p.get("technical") or {}
         if tech:
             trend = tech.get("trend_signal", "")
@@ -770,10 +775,11 @@ def _format_stale_block(price_data: dict[str, dict] | None, target: dict) -> str
     gaps = [(p.get("name", sid), p.get("prev_data_date"), p.get("data_date"),
              p.get("prev_gap_sessions"), p.get("change_pct"))
             for sid, p in price_data.items() if (p.get("prev_gap_sessions") or 0) > 0]
+    holes = _format_bar_gap_lines(price_data)
     if not stale and not gaps:
-        return ""
+        return holes
     if not stale:
-        return _format_gap_lines(gaps)
+        return _format_gap_lines(gaps) + (f"\n\n{holes}" if holes else "")
     lines = [
         "## 데이터 지연 종목 (대상일보다 이전 확정 종가 사용)",
         "",
@@ -787,6 +793,32 @@ def _format_stale_block(price_data: dict[str, dict] | None, target: dict) -> str
         lines.append(f"- {name}({ticker}) — 실제 데이터 {actual} 기준 (대상 세션 {want})")
     if gaps:
         lines += ["", _format_gap_lines(gaps)]
+    if holes:
+        lines += ["", holes]
+    return "\n".join(lines)
+
+
+def _format_bar_gap_lines(price_data: dict[str, dict]) -> str:
+    """지표 창 안에 빈 날이 있어 기술 지표를 싣지 않은 종목. 실측(2026-12-01 아침 SanDisk):
+    분할 뒤 봉 몇 개가 빠진 채 계산해, RSI가 실제 39.5 대신 30 아래(과매도)로 나왔다."""
+    rows = [(p.get("name", sid), p.get("ticker", ""), p.get("bar_gaps") or [], p.get("withheld") or [])
+            for sid, p in price_data.items() if p.get("withheld")]
+    if not rows:
+        return ""
+    label = {"technical": "RSI·이동평균·MACD", "support_resistance": "지지/저항",
+             "volume_ratio": "거래량 비율"}
+    lines = [
+        "## 기술 지표 보류 종목 (일봉 빈 날)",
+        "",
+        "아래 종목은 최근 90거래일 일봉 중 데이터 제공처가 비워 보낸 날이 있어, 그 빈 날로",
+        "값이 틀어지는 지표를 계산하지 않았습니다. **이 종목의 과매수·과매도·추세·지지/저항을",
+        "추정해 서술하지 마세요.** 종가는 정상 데이터입니다.",
+        "",
+    ]
+    for name, ticker, holes, withheld in rows:
+        days = "·".join(f"{int(d[5:7])}/{int(d[8:])}" for d in holes[:6]) + (" 외" if len(holes) > 6 else "")
+        what = "·".join(label[w] for w in withheld if w in label)
+        lines.append(f"- {name}({ticker}) — 빈 날 {len(holes)}일({days}) · 보류: {what}")
     return "\n".join(lines)
 
 
@@ -1632,6 +1664,10 @@ def _verification_line(summary: dict) -> str:
 
 def _signal_cell(lv: dict) -> str:
     """신규 신호는 굵게 앞에, 이어지는 신호는 시작일과 함께 뒤에."""
+    if lv.get("withheld"):
+        # 지표를 싣지 않은 날 — 신호가 없는 게 아니라 판단하지 못한 것이다
+        sig = " · ".join(lv.get("signals") or [])
+        return (f"{sig} / " if sig else "") + f"점검 보류({lv['withheld']})"
     if not lv.get("signals"):
         return "유지 조건 충족"
     keys = lv.get("signal_keys") or [None] * len(lv["signals"])

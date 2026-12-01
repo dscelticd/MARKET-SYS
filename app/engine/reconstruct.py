@@ -402,8 +402,11 @@ def fidelity(bars: dict, scorer: SignalScorer, history: dict, trade_records: lis
         return cache[(sid, d)]
 
     comp = {f: [0, 0] for f in PRICE_FACTORS}
+    comp_examples: list[str] = []
+    gap_days = 0
     for e in entries:
         pdates = e.get("price_dates") or {}
+        holes = e.get("bar_gaps") or {}
         for sid, c in (e.get("components") or {}).items():
             if sid not in bars:
                 continue
@@ -411,6 +414,9 @@ def fidelity(bars: dict, scorer: SignalScorer, history: dict, trade_records: lis
             d = pdates.get(sid, want)
             if not d or d != want:
                 continue          # 지연 종목이거나 미국 날짜를 모르는 옛 기록
+            if holes.get(sid):
+                gap_days += 1     # 운영이 받은 일봉에 빈 날이 있어 지표를 보류한 날 — 로직 비교가 아니다
+                continue
             p = feat(sid, d)
             if not p:
                 continue
@@ -418,7 +424,10 @@ def fidelity(bars: dict, scorer: SignalScorer, history: dict, trade_records: lis
                 if c.get(f) is None:
                     continue
                 comp[f][1] += 1
-                comp[f][0] += abs(c[f] - p["components"][f]) <= 0.5
+                same = abs(c[f] - p["components"][f]) <= 0.5
+                comp[f][0] += same
+                if not same and len(comp_examples) < 5:
+                    comp_examples.append(f"{sid} {d} {f} 운영 {c[f]} / 재구성 {p['components'][f]}")
     lv = [0, 0]
     examples: list[str] = []
     recs = [r for r in trade_records if r.get("kind") == "entry"]
@@ -448,6 +457,9 @@ def fidelity(bars: dict, scorer: SignalScorer, history: dict, trade_records: lis
         "same_logic_only": same_logic, "entries": len(entries),
         "components": {f: {"match": a, "n": n, "rate": round(a / n * 100, 1) if n else None}
                        for f, (a, n) in comp.items()},
+        # 어긋난 건은 종목·날짜까지 — 2026-12-01 SanDisk 1건(45 vs 47)을 찾는 데 손이 많이 갔다
+        "component_mismatch_examples": comp_examples,
+        "skipped_gap_days": gap_days,
         "entry_levels": {"match": lv[0], "n": lv[1], "mismatch_examples": examples},
     }
 
@@ -576,7 +588,10 @@ def format_summary(s: dict) -> str:
         rates = " · ".join(f"{k} {v['rate']}%({v['n']})" for k, v in f["components"].items() if v["n"])
         lv = f["entry_levels"]
         lines.append(f"운영 기록 대조{'(같은 로직)' if f['same_logic_only'] else '(최근 기록)'}: {rates}"
-                     f" · 진입 가격대 {lv['match']}/{lv['n']}")
+                     f" · 진입 가격대 {lv['match']}/{lv['n']}"
+                     + (f" · 일봉 빈 날로 뺀 종목·일 {f['skipped_gap_days']}" if f.get("skipped_gap_days") else ""))
+        for ex in f.get("component_mismatch_examples") or []:
+            lines.append(f"  어긋남: {ex}")
     def _r(v):
         return f"{v:+.2f}R" if v is not None else "—"
 

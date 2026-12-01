@@ -128,8 +128,10 @@ def test_change_pct_is_computed_against_the_prior_completed_session():
 def test_technicals_exclude_the_in_progress_bar():
     """절단을 히스토리에서 하지 않고 종가만 골라내면 RSI·MA·MACD에 미완성
     봉이 남는다. 지표가 조용히 오염되는 경로를 막는다."""
-    flat = [100.0] * 30
-    with_spike = _hist([f"2026-07-{d:02d}" for d in range(1, 29)] + ["2026-08-03", "2026-08-04"],
+    # 7/29~31이 빠져 있던 예전 데이터는 지표 창에 빈 날이 생겨 이제 지표를 보류한다
+    # (2026-12-01 빈 날 규칙) — 이 검사의 목적(진행 중 봉 제외)과 무관해 날짜를 채웠다
+    flat = [100.0] * 33
+    with_spike = _hist([f"2026-07-{d:02d}" for d in range(1, 32)] + ["2026-08-03", "2026-08-04"],
                        flat)
     with_spike.iloc[-1, with_spike.columns.get_loc("Close")] = 500.0
     row = _collect_one(with_spike, {"KR": "2026-08-03", "US": "2026-08-03"})

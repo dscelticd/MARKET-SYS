@@ -16,8 +16,8 @@ import requests
 from bs4 import BeautifulSoup
 
 from app.collectors.kis_collector import KISCollector
-from app.utils.market_calendar import is_trading_day, market_session_state, previous_trading_day
-from app.utils.market_calendar import now_kst
+from app.utils.market_calendar import covered_years, is_trading_day, market_session_state
+from app.utils.market_calendar import now_kst, previous_trading_day
 
 logger = logging.getLogger(__name__)
 
@@ -76,6 +76,116 @@ def _gap_diag(raw, last_valid: str | None, target_date: str) -> str:
         return f"{last_valid} 이후 행 없음(마지막 행 {rows[-1][0] if rows else '없음'})"
     empty = sum(1 for _d, c in after if not (c == c) or c <= 0)
     return f"{last_valid} 이후 {len(after)}행 중 종가 빈 행 {empty}(마지막 행 {after[-1][0]})"
+
+
+# ── 지표 창 안의 빈 날 ───────────────────────────────────────────────────────
+# 마지막 봉만 확인하던 빈틈. 실측 2026-12-01 아침: SanDisk 마지막 두 봉(11/27·11/30)은
+# 있었지만 분할(11/20) 뒤 봉 몇 개가 빠진 응답으로 지표를 계산해, 운영 기술적 신호가 45였다.
+# 전체 일봉으로는 47이고 11/20·11/24·11/25를 빼면 45가 재현된다 — RSI가 실제 39.5 대신
+# 30 아래(과매도)로, MACD 히스토그램이 양 대신 음으로 계산된 조합이다.
+
+# 거래량 비율은 대상일 앞 5거래일 평균과 비교한다 — 그 안에 빈 날이 있을 때만 보류한다
+_VOLUME_AVG_SESSIONS = 5
+
+
+def _short_dates(dates: list[str], limit: int = 6) -> str:
+    s = "·".join(d[5:] for d in dates[:limit])
+    return s + (f" 외 {len(dates) - limit}일" if len(dates) > limit else "")
+
+
+def _window_gaps(index, market: str) -> list[str]:
+    """지표 창(종가가 있는 봉) 안에서 휴장일 달력상 거래일인데 봉이 없는 날.
+
+    휴장일이 등록되지 않은 해의 날은 거래일인지 알 수 없어 보지 않는다 — 모르는 날을
+    빈 날로 치면 연초마다 전 종목 지표가 멈춘다.
+    """
+    from datetime import date, timedelta
+    dates = sorted({d for d in (_extract_bar_date(ix) for ix in index) if d})
+    if len(dates) < 2:
+        return []
+    covered = set(covered_years(market))
+    have = set(dates)
+    out: list[str] = []
+    d, end = date.fromisoformat(dates[0]) + timedelta(days=1), date.fromisoformat(dates[-1])
+    while d < end:
+        if d.year in covered and is_trading_day(d, market) and d.isoformat() not in have:
+            out.append(d.isoformat())
+        d += timedelta(days=1)
+    return out
+
+
+def _holes_diag(raw, holes: list[str]) -> str:
+    """빈 날마다 야후 응답에 행이 아예 없었는지, 행은 있는데 종가가 비었는지."""
+    if raw is None or not len(raw) or "Close" not in raw.columns:
+        return "응답 비어 있음"
+    present = {d for d in (_extract_bar_date(ix) for ix in raw.index) if d}
+    absent = [d for d in holes if d not in present]
+    empty = [d for d in holes if d in present]
+    parts = []
+    if absent:
+        parts.append(f"행 없음 {len(absent)}({_short_dates(absent)})")
+    if empty:
+        parts.append(f"종가 빈 행 {len(empty)}({_short_dates(empty)})")
+    return " · ".join(parts) or "빈 날 모두 있음"
+
+
+def _sessions_before(d: str, market: str, n: int) -> list[str]:
+    """d 앞(당일 제외)의 거래일 n개."""
+    from datetime import date
+    out, cur = [], date.fromisoformat(d)
+    for _ in range(n):
+        cur = previous_trading_day(cur, market)
+        out.append(cur.isoformat())
+    return out
+
+
+def _settle_window_gaps(result: dict[str, dict]) -> dict[str, list[str]]:
+    """빈 날 규칙을 적용하고, 휴장일 달력과 어긋나 보이는 날을 시장별로 돌려준다.
+
+    1) 한 시장의 모든 종목(3개 이상)에 똑같이 빠진 날은 데이터가 아니라 달력 문제일
+       가능성이 크다(임시공휴일 미등록 등) — 종목의 빈 날에서 빼고 따로 알린다. 그대로
+       두면 그날이 창에서 빠질 때까지(90거래일) 전 종목 지표가 멈춘다.
+    2) 남은 빈 날이 있는 종목은 창 전체로 계산하는 값(RSI·이동평균·MACD·ATR·지지/저항)을
+       싣지 않는다 — 빈 날을 건너뛴 계산은 다른 날의 값을 섞는 대체다(계약 C3).
+    3) 빈 날이 거래량 평균 구간(대상일 앞 5거래일)에 있으면 거래량 비율도 싣지 않는다.
+    종가·당일 봉은 그대로 둔다. 등락률의 직전 봉 공백은 prev_gap_sessions가 따로 다룬다.
+    """
+    by_market: dict[str, list[str]] = {}
+    for sid, p in result.items():
+        if not p.get("missing") and p.get("bar_gaps") is not None:
+            by_market.setdefault(_market_of(sid), []).append(sid)
+    suspects: dict[str, list[str]] = {}
+    for mk, sids in by_market.items():
+        if len(sids) < 3:
+            continue
+        common = set.intersection(*(set(result[s]["bar_gaps"]) for s in sids))
+        if common:
+            suspects[mk] = sorted(common)
+            logger.warning("[CALENDAR_CHECK] %s %s: 달력상 거래일인데 %d종목 모두 봉이 없음 — "
+                           "휴장일 등록(또는 제공처 전체 누락) 확인", mk, suspects[mk], len(sids))
+    for sid, p in result.items():
+        gaps = p.get("bar_gaps")
+        if not gaps:
+            continue
+        mk = _market_of(sid)
+        calendar_days = set(suspects.get(mk, ()))
+        real = [d for d in gaps if d not in calendar_days]
+        p["bar_gaps"] = real
+        if not real:
+            p["bar_gap_diag"] = None
+            continue
+        withheld = ["technical", "support_resistance"]
+        p["technical"] = None
+        p["support_resistance"] = None
+        if p.get("data_date") and set(real) & set(
+                _sessions_before(p["data_date"], mk, _VOLUME_AVG_SESSIONS)):
+            p["volume_ratio"] = None
+            p["avg_volume_5d"] = None
+            withheld.append("volume_ratio")
+        p["withheld"] = withheld
+        logger.warning("[BAR_GAP] %s: 지표 창 빈 날 %d일(%s) — %s 보류 · %s",
+                       sid, len(real), _short_dates(real), "·".join(withheld), p.get("bar_gap_diag"))
+    return suspects
 
 
 def _kr_after_hours_done(target_date: str) -> bool:
@@ -721,6 +831,8 @@ _BASE_PRICES: dict[str, dict] = {
 class PriceCollector:
     def __init__(self) -> None:
         self.use_mock = os.getenv("USE_MOCK_DATA", "true").lower() == "true"
+        # 마지막 수집에서 한 시장 전 종목에 똑같이 빠진 날 — 휴장일 달력 점검용
+        self.calendar_suspects: dict[str, list[str]] = {}
 
     def collect(
         self,
@@ -796,30 +908,40 @@ class PriceCollector:
                     if close_s is not None and len(close_s) else None
                 )
 
-                # 대상일 앞의 봉까지 비어 있으면 — 실측 2026-11-25~30 SanDisk: 액면분할(11/20)
-                # 뒤 실행 7번 중 5번 11/19 종가에 멈췄다(같은 날 다른 시각에 받으면 정상).
+                # 대상일 앞의 봉까지 비어 있거나(지연) 지표 창 안에 빈 날이 있으면 — 실측
+                # 2026-11-25~12-01 SanDisk: 액면분할(11/20) 뒤 클라우드 저녁 실행은 매번
+                # 11/19에 멈췄고, 아침 실행은 마지막 봉은 있어도 중간 봉이 빠지곤 했다.
                 # 같은 데이터를 다른 조회 방식(기간 대신 시작·끝 날짜)으로 한 번 더 받고,
                 # 그래도 비면 야후 응답이 어땠는지 남겨 원인을 확정한다.
+                mk = _market_of(sid)
                 gap_diag = None
-                if (target_date and latest_bar and latest_bar < target_date
-                        and _sessions_between(latest_bar, target_date, _market_of(sid)) >= 1):
-                    first_diag = _gap_diag(raw_full, latest_bar, target_date)
-                    retry_raw, r_latest = None, None
+                raw_first, retry_raw, refetched = raw_full, None, False
+                holes = (_window_gaps(_last_bars(hist).index, mk)
+                         if close_s is not None and len(close_s) else [])
+                stale_gap = bool(target_date and latest_bar and latest_bar < target_date
+                                 and _sessions_between(latest_bar, target_date, mk) >= 1)
+                if stale_gap or holes:
+                    first_diag = _gap_diag(raw_full, latest_bar, target_date) if stale_gap else None
+                    r_latest, r_holes = None, None
+                    refetched = True
                     try:
-                        retry_raw = _refetch_by_dates(ticker, sid, target_date)
+                        retry_raw = _refetch_by_dates(ticker, sid, target_date or latest_bar)
                         retry = _sanitize_ohlc(retry_raw)
-                        r_hist = _truncate_to_target(retry, target_date)
+                        r_hist = _truncate_to_target(retry, target_date) if target_date else retry
                         r_close = r_hist["Close"].dropna() if "Close" in r_hist.columns else None
                         if r_close is not None and len(r_close):
                             r_latest = _extract_bar_date(r_close.index[-1])
+                            r_holes = _window_gaps(_last_bars(r_hist).index, mk)
                     except Exception as e:
                         logger.info("%s: 날짜 지정 재조회 실패: %s", sid, e)
-                    if r_latest and r_latest > latest_bar:
-                        logger.info("[REFETCH] %s: 기간 조회는 %s에 멈춤 → 날짜 지정 재조회로 %s까지 확보",
-                                    sid, latest_bar, r_latest)
+                    # 더 최근까지 왔거나, 같은 날까지 오면서 빈 날이 적으면 바꾼다
+                    if r_latest and (r_latest > latest_bar or (
+                            r_latest == latest_bar and r_holes is not None and len(r_holes) < len(holes))):
+                        logger.info("[REFETCH] %s: 기간 조회 %s까지·빈 날 %d → 날짜 지정 재조회 %s까지·빈 날 %d",
+                                    sid, latest_bar, len(holes), r_latest, len(r_holes or []))
                         splits = _extract_splits(retry_raw.iloc[-HISTORY_BARS:])
                         raw_full, hist_full, hist, close_s, latest_bar = retry_raw, retry, r_hist, r_close, r_latest
-                    if latest_bar != target_date:
+                    if stale_gap and latest_bar != target_date:
                         gap_diag = (f"기간 조회: {first_diag} / 날짜 조회: "
                                     + (_gap_diag(retry_raw, latest_bar, target_date)
                                        if retry_raw is not None else "실패"))
@@ -905,9 +1027,13 @@ class PriceCollector:
                     # data_date를 정직하게 실제 날짜로 남기고 "지연(stale)"
                     # 상태로 리포트에 전달해, 프롬프트가 "오늘 등락"으로
                     # 서술하지 못하게 명시적으로 알린다.
+                    # 대상일까지만 본다 — 원본에는 대상일 뒤의 진행 중 세션 봉(장중 현재가)이
+                    # 있을 수 있다. 예약이 밀려 한국 장중에 돈 실행에서 전날 봉이 비면
+                    # 그 장중 가격이 '지연 종가'로 쓰일 수 있었다(계약 C2).
+                    prior_src = _truncate_to_target(hist_full, target_date)
                     prior = (
-                        hist_full["Close"].dropna()
-                        if "Close" in hist_full.columns else None
+                        prior_src["Close"].dropna()
+                        if "Close" in prior_src.columns else None
                     )
 
                     # 지연 폴백으로 물러나기 전에, 공식 종가가 info 경로에
@@ -950,7 +1076,7 @@ class PriceCollector:
                         "지연 상태로 직전 확정 종가 사용, 목표일 종가로 위장하지 않음",
                         sid, sym, target_date, latest_bar or "없음",
                     )
-                    hist = hist_full
+                    hist = prior_src
                     close_s = prior
                     latest_bar = _extract_bar_date(close_s.index[-1])
                     price_source = "stale"
@@ -959,6 +1085,15 @@ class PriceCollector:
                 if hist is not None and "Close" in hist.columns:
                     hist = _last_bars(hist)
                     close_s = hist["Close"]
+
+                # 창 안의 빈 날 — 지표를 낼지는 전 종목을 받은 뒤 정한다(_settle_window_gaps)
+                bar_gaps = _window_gaps(hist.index, mk) if hist is not None else []
+                bar_gap_diag = None
+                if bar_gaps:
+                    bar_gap_diag = "기간 조회: " + _holes_diag(raw_first, bar_gaps)
+                    if refetched:
+                        bar_gap_diag += " / 날짜 조회: " + (
+                            _holes_diag(retry_raw, bar_gaps) if retry_raw is not None else "실패")
 
                 if close_s is None or len(close_s) < 2:
                     raise ValueError("종가 데이터 부족")
@@ -1118,6 +1253,8 @@ class PriceCollector:
                     "volume_source": volume_source,    # kis / yfinance — 대상일 거래량의 출처
                     "volume_provisional": volume_provisional,  # True면 같은 날 받은 잠정치
                     "gap_diag":      gap_diag,         # 대상일 앞 봉이 비었을 때 야후 응답 진단
+                    "bar_gaps":      bar_gaps,         # 지표 창 안에서 봉이 빈 거래일
+                    "bar_gap_diag":  bar_gap_diag,     # 그 빈 날의 야후 응답 진단
                     "splits":        splits,           # [{"date", "ratio"}] — 90일 안의 분할
                     "_mock":         False,
                     "technical":     technical,
@@ -1136,6 +1273,7 @@ class PriceCollector:
                     name, currency, target_date, f"수집 실패: {e}",
                 )
 
+        self.calendar_suspects = _settle_window_gaps(result)
         return result
 
     # ── Mock 데이터 ──────────────────────────────────────────────────────────

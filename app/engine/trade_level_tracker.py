@@ -198,6 +198,13 @@ class TradeLevelTracker:
         for sid, lv in levels.items():
             if lv.get("kind") != "exit":
                 continue
+            if lv.get("withheld"):
+                # 일봉 빈 날로 지표를 싣지 않은 날은 신호가 사라진 게 아니라 판단을 못 한
+                # 날이다. 상태를 그대로 두고 신규로 세지 않는다 — 고치면 다음 날 지표가
+                # 돌아왔을 때 이어지던 신호가 '신규'로 다시 잡혀 기록·적중률이 오염된다.
+                lv["new_signal_keys"] = []
+                lv["signal_since"] = {}
+                continue
             d = lv.get("data_date")
             keys = lv.get("signal_keys") or []
             st = self.signal_state.get(sid)

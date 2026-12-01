@@ -233,6 +233,9 @@ class HistoryTracker:
             # 종목별 종가의 실제 거래일. 지연 종목은 지난 종가가 이 칸에 들어간다
             # (2026-11-25~27 SanDisk: 11/19 종가가 11/24·11/25 칸에) — 비교 계산은 이 날짜로 거른다.
             "price_dates":      {},
+            # 지표 창 안에 빈 날이 있던 종목과 그 날짜(2026-12-01~). 그 종목의 기술적 신호는
+            # 지표를 보류한 중립값이라, 운영 기록 대조(과거 재구성)에서 뺀다.
+            "bar_gaps":         {},
             # ── 뉴스 ──
             "top_news":         {},
             # ── 데이터 품질 ──
@@ -264,6 +267,8 @@ class HistoryTracker:
                 entry["price_changes"][sid]  = p.get("change_pct", None)
                 entry["volumes"][sid]        = p.get("volume", None)
                 entry["price_dates"][sid]    = p.get("data_date")
+                if p.get("withheld") and p.get("bar_gaps"):
+                    entry["bar_gaps"][sid] = list(p["bar_gaps"])
 
         # 뉴스 헤드라인 저장 (첫 번째 뉴스만)
         if news_data:
@@ -486,7 +491,7 @@ def volume_revisions(evening_entry: dict | None, price_data: dict, kr_date: str,
 _PER_STOCK_FIELDS = (
     "grades", "raw_grades", "grade_capped", "cap_reasons", "scores", "components",
     "risk_scores", "data_confidence", "closing_prices", "price_changes", "volumes",
-    "price_dates", "top_news",
+    "price_dates", "top_news", "bar_gaps",
 )
 
 
@@ -506,9 +511,13 @@ def _keep_fresher_stocks(prev: dict | None, entry: dict) -> list[str]:
         want = entry.get("kr_date") if sid.startswith("KR") else entry.get("us_date")
         if not want or d != want or entry["price_dates"].get(sid) == want:
             continue
+        # 그 종목의 앞선 기록을 통째로 되살린다 — 앞선 기록에 없던 칸(빈 봉 표시·뉴스 등)은
+        # 이번 지연 실행의 값이 남지 않게 지운다
         for f in _PER_STOCK_FIELDS:
             if sid in (prev.get(f) or {}):
                 entry.setdefault(f, {})[sid] = prev[f][sid]
+            elif isinstance(entry.get(f), dict):
+                entry[f].pop(sid, None)
         kept.append(sid)
     if kept:
         entry["kept_from_previous_run"] = kept

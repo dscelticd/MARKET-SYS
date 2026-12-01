@@ -274,12 +274,14 @@ class DataValidator:
                     stale.append(sid)
                 if (p.get("prev_gap_sessions") or 0) > 0:
                     gaps.append(sid)
+        # 지표 창 안에 빈 날이 있어 기술 지표를 싣지 않은 종목
+        holes = [sid for sid, p in price_data.items() if p.get("withheld")]
 
         if missing:
             st = "오류"
         elif mock > 0 and real > 0:
             st = "부분"
-        elif stale or gaps:
+        elif stale or gaps or holes:
             st = "부분"
         elif real == total:
             st = "정상"
@@ -293,6 +295,7 @@ class DataValidator:
             "missing": missing,
             "stale":   stale,
             "gaps":    gaps,
+            "holes":   holes,
             "status":  st,
         }
 
@@ -392,6 +395,11 @@ class DataValidator:
         if gaps:
             score -= len(gaps) / total * 30
             issues.append(f"직전 거래일 봉 공백으로 등락률이 며칠치 누적된 종목 {len(gaps)}개: {', '.join(gaps)}")
+        holes = price_q.get("holes") or []
+        if holes:
+            # 종가는 정상이고 기술 지표만 빠졌다 — 지연·불연속보다 가볍게 본다
+            score -= len(holes) / total * 20
+            issues.append(f"일봉 빈 날로 기술 지표를 보류한 종목 {len(holes)}개: {', '.join(holes)}")
         if price_q.get("mock", 0) > 0:
             # Mock 비중만큼 감점하고, 절반 이상이면 60점을 상한으로 둔다 — 한두 종목이
             # 섞인 정도로 전체를 '낮음'으로 떨어뜨리지 않는다
@@ -480,6 +488,7 @@ class DataValidator:
             + (f" / 누락 {len(p['missing'])}개" if p["missing"] else "")
             + (f" / 지연 {len(p.get('stale') or [])}개" if p.get("stale") else "")
             + (f" / 등락률 불연속 {len(p.get('gaps') or [])}개" if p.get("gaps") else "")
+            + (f" / 지표 보류 {len(p.get('holes') or [])}개" if p.get("holes") else "")
         )
         news_detail = (
             f"총 {n['total']}건"
