@@ -11,8 +11,8 @@
       "target1": 217000.0,
       "risk_reward": 3.97,
       "status": "active",
-      "age": 18,
-      "last_eval": "2026-12-01",
+      "age": 19,
+      "last_eval": "2026-12-02",
       "filled_on": "2026-11-06",
       "fill_price": 148000.0
     },
@@ -57,8 +57,8 @@
       "target1": 169200.0,
       "risk_reward": 3.68,
       "status": "active",
-      "age": 12,
-      "last_eval": "2026-12-01",
+      "age": 13,
+      "last_eval": "2026-12-02",
       "filled_on": "2026-11-17",
       "fill_price": 114100.0
     },
@@ -73,8 +73,8 @@
       "target1": 135800.0,
       "risk_reward": 4.76,
       "status": "active",
-      "age": 11,
-      "last_eval": "2026-12-01",
+      "age": 12,
+      "last_eval": "2026-12-02",
       "filled_on": "2026-11-23",
       "fill_price": 0.0
     },
@@ -142,8 +142,8 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 8,
-      "last_eval": "2026-12-01"
+      "age": 9,
+      "last_eval": "2026-12-02"
     },
     {
       "stock_id": "KR_000660",
@@ -155,8 +155,8 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 8,
-      "last_eval": "2026-12-01"
+      "age": 9,
+      "last_eval": "2026-12-02"
     },
     {
       "stock_id": "US_VST",
@@ -224,8 +224,8 @@
       "target1": 221000.0,
       "risk_reward": 8.57,
       "status": "active",
-      "age": 5,
-      "last_eval": "2026-12-01",
+      "age": 6,
+      "last_eval": "2026-12-02",
       "filled_on": "2026-11-25",
       "fill_price": 138100.0
     },
@@ -292,8 +292,8 @@
         "등급 하락(안전→주의)"
       ],
       "status": "pending",
-      "age": 4,
-      "last_eval": "2026-12-01"
+      "age": 5,
+      "last_eval": "2026-12-02"
     },
     {
       "stock_id": "KR_000660",
@@ -305,8 +305,8 @@
         "등급 하락(안전→주의)"
       ],
       "status": "pending",
-      "age": 4,
-      "last_eval": "2026-12-01"
+      "age": 5,
+      "last_eval": "2026-12-02"
     },
     {
       "stock_id": "KR_069500",
@@ -318,8 +318,8 @@
         "등급 하락(안전→주의)"
       ],
       "status": "pending",
-      "age": 4,
-      "last_eval": "2026-12-01"
+      "age": 5,
+      "last_eval": "2026-12-02"
     },
     {
       "stock_id": "US_QTUM",
@@ -361,9 +361,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-01"
+      "last_eval": "2026-12-02"
     },
     {
       "stock_id": "KR_015760",
@@ -376,9 +376,9 @@
       "target1": 30550.0,
       "risk_reward": 3.83,
       "status": "pending",
-      "age": 1,
+      "age": 2,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-01"
+      "last_eval": "2026-12-02"
     },
     {
       "stock_id": "KR_138080",
@@ -391,9 +391,9 @@
       "target1": 30400.0,
       "risk_reward": 2.02,
       "status": "active",
-      "age": 1,
+      "age": 2,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-01",
+      "last_eval": "2026-12-02",
       "filled_on": "2026-12-01",
       "fill_price": 25400.0
     },
@@ -421,8 +421,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 0,
-      "logic": "d7aa7b389659"
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-02"
     },
     {
       "stock_id": "US_SCHD",
@@ -1874,42 +1875,32 @@
   ],
   "signal_state": {
     "KR_005930": {
-      "date": "2026-12-01",
-      "keys": [
+      "date": "2026-12-02",
+      "keys": [],
+      "since": {},
+      "prev": [
         "trail"
       ],
-      "since": {
-        "trail": "2026-11-16"
-      },
-      "prev": [
-        "trail",
-        "ma20"
-      ],
       "prev_since": {
-        "trail": "2026-11-16",
-        "ma20": "2026-10-29"
+        "trail": "2026-11-16"
       }
     },
     "KR_000660": {
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "keys": [],
       "since": {},
       "prev": [],
       "prev_since": {}
     },
     "KR_069500": {
-      "date": "2026-12-01",
-      "keys": [
+      "date": "2026-12-02",
+      "keys": [],
+      "since": {},
+      "prev": [
         "grade"
       ],
-      "since": {
-        "grade": "2026-12-01"
-      },
-      "prev": [
-        "trail"
-      ],
       "prev_since": {
-        "trail": "2026-11-16"
+        "grade": "2026-12-01"
       }
     },
     "US_QQQ": {
