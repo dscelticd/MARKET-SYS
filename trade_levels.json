@@ -27,8 +27,8 @@
       "target1": 149.8,
       "risk_reward": 4.06,
       "status": "pending",
-      "age": 17,
-      "last_eval": "2026-12-01"
+      "age": 18,
+      "last_eval": "2026-12-02"
     },
     {
       "stock_id": "US_CIEN",
@@ -41,8 +41,8 @@
       "target1": 368.24,
       "risk_reward": 3.87,
       "status": "active",
-      "age": 12,
-      "last_eval": "2026-12-01",
+      "age": 13,
+      "last_eval": "2026-12-02",
       "filled_on": "2026-11-20",
       "fill_price": 239.59
     },
@@ -89,34 +89,8 @@
       "target1": 246.9,
       "risk_reward": 2.62,
       "status": "pending",
-      "age": 10,
-      "last_eval": "2026-12-01"
-    },
-    {
-      "stock_id": "US_VOO",
-      "name": "Vanguard S&P500 ETF",
-      "kind": "exit",
-      "issued_on": "2026-11-17",
-      "price_at_signal": 673.19,
-      "signals": [
-        "추적 손절선($674.24) 이탈"
-      ],
-      "status": "pending",
-      "age": 9,
-      "last_eval": "2026-12-01"
-    },
-    {
-      "stock_id": "US_SCHD",
-      "name": "Schwab US Dividend ETF",
-      "kind": "exit",
-      "issued_on": "2026-11-17",
-      "price_at_signal": 35.31,
-      "signals": [
-        "20일선($35.56) 아래 마감"
-      ],
-      "status": "pending",
-      "age": 9,
-      "last_eval": "2026-12-01"
+      "age": 11,
+      "last_eval": "2026-12-02"
     },
     {
       "stock_id": "US_SCHD",
@@ -129,8 +103,8 @@
         "저항 구간 도달(남은 여력 +0.6%)"
       ],
       "status": "pending",
-      "age": 8,
-      "last_eval": "2026-12-01"
+      "age": 9,
+      "last_eval": "2026-12-02"
     },
     {
       "stock_id": "KR_005930",
@@ -169,8 +143,8 @@
       "target1": 136.73,
       "risk_reward": 2.34,
       "status": "active",
-      "age": 7,
-      "last_eval": "2026-12-01",
+      "age": 8,
+      "last_eval": "2026-12-02",
       "filled_on": "2026-11-20",
       "fill_price": 114.96
     },
@@ -184,8 +158,8 @@
         "등급 하락(보통→주의)"
       ],
       "status": "pending",
-      "age": 6,
-      "last_eval": "2026-12-01"
+      "age": 7,
+      "last_eval": "2026-12-02"
     },
     {
       "stock_id": "US_VOO",
@@ -197,8 +171,8 @@
         "등급 하락(보통→주의)"
       ],
       "status": "pending",
-      "age": 6,
-      "last_eval": "2026-12-01"
+      "age": 7,
+      "last_eval": "2026-12-02"
     },
     {
       "stock_id": "US_SCHD",
@@ -210,8 +184,8 @@
         "저항 구간 도달(남은 여력 +0.1%)"
       ],
       "status": "pending",
-      "age": 6,
-      "last_eval": "2026-12-01"
+      "age": 7,
+      "last_eval": "2026-12-02"
     },
     {
       "stock_id": "KR_066570",
@@ -239,8 +213,8 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 4,
-      "last_eval": "2026-12-01"
+      "age": 5,
+      "last_eval": "2026-12-02"
     },
     {
       "stock_id": "US_VOO",
@@ -253,8 +227,8 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 4,
-      "last_eval": "2026-12-01"
+      "age": 5,
+      "last_eval": "2026-12-02"
     },
     {
       "stock_id": "US_SCHD",
@@ -266,8 +240,8 @@
         "저항 구간 도달(남은 여력 +0.1%)"
       ],
       "status": "pending",
-      "age": 4,
-      "last_eval": "2026-12-01"
+      "age": 5,
+      "last_eval": "2026-12-02"
     },
     {
       "stock_id": "US_NVDA",
@@ -279,8 +253,8 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 4,
-      "last_eval": "2026-12-01"
+      "age": 5,
+      "last_eval": "2026-12-02"
     },
     {
       "stock_id": "KR_005930",
@@ -332,9 +306,9 @@
       "target1": 135.74,
       "risk_reward": 2.42,
       "status": "pending",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-01"
+      "last_eval": "2026-12-02"
     },
     {
       "stock_id": "TW_TSM",
@@ -347,9 +321,9 @@
       "target1": 416.8,
       "risk_reward": 2.57,
       "status": "pending",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-01"
+      "last_eval": "2026-12-02"
     },
     {
       "stock_id": "KR_069500",
@@ -407,9 +381,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 1,
+      "age": 2,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-01"
+      "last_eval": "2026-12-02"
     },
     {
       "stock_id": "KR_069500",
@@ -435,8 +409,91 @@
         "20일선($35.35) 아래 마감"
       ],
       "status": "pending",
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-02"
+    },
+    {
+      "stock_id": "KR_005930",
+      "name": "삼성전자",
+      "kind": "exit",
+      "issued_on": "2026-12-02",
+      "price_at_signal": 195500.0,
+      "signals": [
+        "등급 하락(안전→보통)"
+      ],
+      "status": "pending",
       "age": 0,
       "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "US_QQQ",
+      "name": "Invesco QQQ",
+      "kind": "exit",
+      "issued_on": "2026-12-02",
+      "price_at_signal": 666.82,
+      "signals": [
+        "등급 하락(안전→보통)"
+      ],
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "US_VOO",
+      "name": "Vanguard S&P500 ETF",
+      "kind": "exit",
+      "issued_on": "2026-12-02",
+      "price_at_signal": 679.61,
+      "signals": [
+        "등급 하락(안전→보통)"
+      ],
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "US_NVDA",
+      "name": "NVIDIA",
+      "kind": "exit",
+      "issued_on": "2026-12-02",
+      "price_at_signal": 151.63,
+      "signals": [
+        "등급 하락(안전→보통)"
+      ],
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "US_VOO",
+      "name": "Vanguard S&P500 ETF",
+      "kind": "exit",
+      "issued_on": "2026-11-17",
+      "price_at_signal": 673.19,
+      "signals": [
+        "추적 손절선($674.24) 이탈"
+      ],
+      "status": "exit_miss",
+      "age": 10,
+      "last_eval": "2026-12-02",
+      "resolved_on": "2026-12-02",
+      "change_pct": 0.95
+    },
+    {
+      "stock_id": "US_SCHD",
+      "name": "Schwab US Dividend ETF",
+      "kind": "exit",
+      "issued_on": "2026-11-17",
+      "price_at_signal": 35.31,
+      "signals": [
+        "20일선($35.56) 아래 마감"
+      ],
+      "status": "exit_miss",
+      "age": 10,
+      "last_eval": "2026-12-02",
+      "resolved_on": "2026-12-02",
+      "change_pct": 1.03
     },
     {
       "stock_id": "US_QQQ",
@@ -1876,8 +1933,12 @@
   "signal_state": {
     "KR_005930": {
       "date": "2026-12-02",
-      "keys": [],
-      "since": {},
+      "keys": [
+        "grade"
+      ],
+      "since": {
+        "grade": "2026-12-02"
+      },
       "prev": [
         "trail"
       ],
@@ -1904,47 +1965,49 @@
       }
     },
     "US_QQQ": {
-      "date": "2026-12-01",
-      "keys": [],
-      "since": {},
-      "prev": [
-        "ma20"
-      ],
-      "prev_since": {
-        "ma20": null
-      }
-    },
-    "US_VOO": {
-      "date": "2026-12-01",
-      "keys": [],
-      "since": {},
-      "prev": [
-        "ma20"
-      ],
-      "prev_since": {
-        "ma20": "2026-10-29"
-      }
-    },
-    "US_SCHD": {
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "keys": [
-        "ma20"
+        "grade"
       ],
       "since": {
-        "ma20": "2026-12-01"
+        "grade": "2026-12-02"
       },
       "prev": [],
       "prev_since": {}
     },
+    "US_VOO": {
+      "date": "2026-12-02",
+      "keys": [
+        "grade"
+      ],
+      "since": {
+        "grade": "2026-12-02"
+      },
+      "prev": [],
+      "prev_since": {}
+    },
+    "US_SCHD": {
+      "date": "2026-12-02",
+      "keys": [],
+      "since": {},
+      "prev": [
+        "ma20"
+      ],
+      "prev_since": {
+        "ma20": "2026-12-01"
+      }
+    },
     "US_NVDA": {
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "keys": [
         "trail",
-        "ma20"
+        "ma20",
+        "grade"
       ],
       "since": {
         "trail": null,
-        "ma20": null
+        "ma20": null,
+        "grade": "2026-12-02"
       },
       "prev": [
         "trail",
