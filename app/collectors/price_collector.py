@@ -339,7 +339,8 @@ def _extract_bar_date(index_value) -> str | None:
             return None
 
 
-def _official_close_from_info(ticker_obj, target_date: str, prior_close: float | None) -> dict | None:
+def _official_close_from_info(ticker_obj, target_date: str, prior_close: float | None,
+                              confirm_close: float | None = None) -> dict | None:
     """일봉의 Close가 NaN일 때 공식 종가를 info 경로로 확보한다 (계약 C2·C3).
 
     실측(2026-09-19 09:37, 미국장 마감 4시간 반 뒤): 관심종목 미국 11종목
@@ -353,7 +354,8 @@ def _official_close_from_info(ticker_obj, target_date: str, prior_close: float |
     사고(LG전자 건과 같은 성격)가 된다. 그래서 세 겹으로 검증해 전부
     통과할 때만 채택한다:
 
-      ① marketState가 정규장 진행 중(REGULAR/PRE)이 아닐 것
+      ① marketState가 정규장 진행 중(REGULAR)이 아닐 것 — 장 전(PRE)이면 KIS 가장 최근 행
+         종가(confirm_close)와 ±0.05% 안에서 같을 때만(2026-12-03 추가)
       ② regularMarketTime을 거래소 현지 시각으로 환산한 날짜가 대상
          거래일과 일치할 것 — 이 가격이 어느 세션의 것인지 직접 확인한다
       ③ regularMarketPreviousClose가 이미 확정된 직전 거래일 종가와 일치할 것
@@ -367,8 +369,13 @@ def _official_close_from_info(ticker_obj, target_date: str, prior_close: float |
     except Exception:
         return None
 
-    if str(info.get("marketState") or "") in ("REGULAR", "PRE"):
+    state = str(info.get("marketState") or "")
+    if state == "REGULAR":
         return None   # 정규장 진행 중 — 지금 값은 확정 종가가 아니다
+    # 장 전(PRE)은 다른 출처(KIS 가장 최근 행 종가)와 같을 때만 받는다(아래). 저녁 결산은 뉴욕
+    # 06:30(장 전)에 돌아 이 경로가 늘 거절됐다 — SanDisk가 저녁마다 지연이던 이유 중 하나다.
+    if state == "PRE" and not confirm_close:
+        return None
 
     close = info.get("regularMarketPrice")
     prev = info.get("regularMarketPreviousClose")
@@ -386,6 +393,9 @@ def _official_close_from_info(ticker_obj, target_date: str, prior_close: float |
 
     if prior_close and abs(float(prev) - prior_close) / prior_close > 0.0005:
         return None   # 자기검증 실패 — 직전 종가가 맞지 않는다
+
+    if state == "PRE" and abs(float(close) - confirm_close) / confirm_close > 0.0005:
+        return None   # 두 출처가 다른 값을 말한다 — 받지 않는다
 
     return {
         "Open":   float(info.get("regularMarketOpen") or close),
@@ -1162,8 +1172,14 @@ class PriceCollector:
                     # 브리핑이 미국 금요일 종가를 담지 못했다).
                     info_bar = None
                     if prior is not None and len(prior) >= 1:
+                        confirm = None      # 확인값 조회 실패는 '확인값 없음'일 뿐 — 종목을 결측으로 만들지 않는다
+                        if not sid.startswith("KR_") and _kis_collector.is_configured():
+                            try:
+                                confirm = _kis_collector.us_latest_close(sym, target_date)
+                            except Exception as e:
+                                logger.info("%s: KIS 확인값 조회 실패: %s", sid, e)
                         info_bar = _official_close_from_info(
-                            ticker, target_date, float(prior.iloc[-1])
+                            ticker, target_date, float(prior.iloc[-1]), confirm_close=confirm,
                         )
                     if info_bar is not None:
                         older_mask = [

@@ -175,6 +175,9 @@ class _FakeKIS:
         self.asked.append(symbol)
         return self.bars
 
+    def us_latest_close(self, symbol, date):
+        return None                                   # 가장 최근 행으로 확인해 줄 값이 없는 경우
+
 
 def _collect(frame, kis, sid="US_SNDK", target=TARGET, known_splits=()):
     class _T:
@@ -219,6 +222,19 @@ def test_kis_supplies_the_target_bar_when_it_is_confirmed():
     assert p["price_source"] == "kis" and p["data_date"] == TARGET
 
 
+def test_a_failing_confirmation_lookup_does_not_turn_the_stock_missing():
+    full = _frame(split=("2026-11-20", 8.0))
+    yahoo = full[full.index.strftime("%Y-%m-%d") <= "2026-11-19"]
+
+    class _Broken(_FakeKIS):
+        def us_latest_close(self, symbol, date):
+            raise RuntimeError("조회 실패")
+
+    p = _collect(yahoo, _Broken(_kis_bars(full[full.index.strftime("%Y-%m-%d") < TARGET], vol_div=_PRE_SPLIT)),
+                 known_splits=[SPLIT])
+    assert not p.get("missing") and p["price_source"] == "stale" and p["data_date"] == "2026-12-01"
+
+
 def test_complete_yahoo_data_never_asks_kis_and_korean_stocks_never_do():
     kis = _FakeKIS([])
     _collect(_frame(), kis)
@@ -231,3 +247,63 @@ def test_quality_line_reports_the_fill_without_calling_it_degraded():
                          "kis_filled": ["2026-11-20", "2026-11-23"]}}
     line, degraded = summarize_run_quality(pdata, {}, {"kr_date": "2026-12-03", "us_date": TARGET})
     assert "KIS 보충 1(US_SNDK 2일)" in line and degraded is False
+
+
+# ── 저녁(뉴욕 장 전): 야후 공식 종가를 KIS 가장 최근 행으로 확인 ─────────────────
+
+def _info_ticker(**over):
+    from datetime import datetime as _dt, timezone as _tz
+    ts = int(_dt(2026, 12, 2, 21, 0, tzinfo=_tz.utc).timestamp())          # 12/2 16:00 ET
+    info = {"marketState": "PRE", "regularMarketPrice": 90.07, "regularMarketPreviousClose": 93.87,
+            "regularMarketTime": ts, "regularMarketOpen": 89.0, "regularMarketDayHigh": 92.8,
+            "regularMarketDayLow": 86.01, "regularMarketVolume": 117_051_960,
+            "exchangeTimezoneName": "America/New_York"}
+    info.update(over)
+    return types.SimpleNamespace(get_info=lambda: info)
+
+
+def test_pre_market_official_close_needs_a_matching_kis_close():
+    f = pc._official_close_from_info
+    assert f(_info_ticker(), TARGET, 93.87) is None                                  # 확인값 없음 → 예전처럼 거절
+    assert f(_info_ticker(), TARGET, 93.87, confirm_close=87.73) is None             # 다른 값(시간외 가격) → 거절
+    bar = f(_info_ticker(), TARGET, 93.87, confirm_close=90.07)
+    assert bar and bar["Close"] == 90.07 and bar["Volume"] == 117_051_960
+    assert f(_info_ticker(marketState="REGULAR"), TARGET, 93.87, confirm_close=90.07) is None   # 장중은 무조건 거절
+
+
+def test_the_latest_kis_close_is_only_offered_for_its_own_date(monkeypatch):
+    k = kc.KISCollector()
+    monkeypatch.setattr(k, "get_token", lambda: "t")
+    monkeypatch.setattr(kc.requests, "get", lambda *a, **kw: _resp(
+        [_row("2026-12-02", 90.07), _row("2026-12-01", 93.87)]))
+    k.fetch_us_daily_bars("SNDK")
+    assert k.us_latest_close("SNDK", "2026-12-02") == 90.07
+    assert k.us_latest_close("SNDK", "2026-12-01") is None and k.us_latest_close("NVDA", "2026-12-02") is None
+
+
+def test_a_stale_sandisk_evening_becomes_fresh_when_both_sources_agree():
+    full = _frame(split=("2026-11-20", 8.0))
+    yahoo = full[full.index.strftime("%Y-%m-%d") <= "2026-11-19"]                 # 저녁: 11/19에 멈춤
+    prev = float(full[full.index.strftime("%Y-%m-%d") == "2026-12-01"]["Close"].iloc[0])
+
+    class _KIS(_FakeKIS):
+        def us_latest_close(self, symbol, date):
+            return 90.07 if date == TARGET else None
+
+    kis = _KIS(_kis_bars(full[full.index.strftime("%Y-%m-%d") < TARGET], vol_div=_PRE_SPLIT))
+
+    class _T:
+        def __init__(self, sym): pass
+        def history(self, **kw): return yahoo
+        @property
+        def fast_info(self): return types.SimpleNamespace(year_high=1.0, year_low=1.0, market_cap=1.0)
+        def get_info(self): return _info_ticker(regularMarketPreviousClose=prev).get_info()
+        def get_analyst_price_targets(self, *a, **k): raise RuntimeError("미사용")
+
+    m = types.ModuleType("yfinance"); m.Ticker = _T
+    with patch.dict(sys.modules, {"yfinance": m}), patch.object(pc, "_kis_collector", kis), \
+            patch.object(pc, "_known_splits", lambda _sid: [SPLIT]):
+        c = pc.PriceCollector(); c.use_mock = False
+        p = c.collect(["US_SNDK"], target={"KR": TARGET, "US": TARGET})["US_SNDK"]
+    assert p["price_source"] == "info" and p["data_date"] == TARGET and p["price"] == 90.07
+    assert p["bar_gaps"] == [] and not p.get("withheld")

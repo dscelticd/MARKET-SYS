@@ -106,6 +106,8 @@ class KISCollector:
         self.base_url = _BASE_URLS[self.env]
         # fetch_daily_bars가 마지막으로 받은 종목별 가장 최근 행 — 거래량만 쓴다(same_day_volume)
         self._latest_row: dict[str, dict | None] = {}
+        # fetch_us_daily_bars가 받은 미국 종목의 가장 최근 행(날짜·종가) — 확인용으로만 쓴다(us_latest_close)
+        self._us_latest: dict[str, dict] = {}
 
     def is_configured(self) -> bool:
         return bool(self.app_key and self.app_secret)
@@ -499,6 +501,13 @@ class KISCollector:
             if rows:
                 _US_EXCHANGE.setdefault(symbol, excd)
                 break
+        if rows:
+            raw = str(rows[0].get("xymd", ""))
+            try:
+                self._us_latest[symbol] = {"date": f"{raw[:4]}-{raw[4:6]}-{raw[6:]}",
+                                           "close": float(rows[0]["clos"])}
+            except (KeyError, TypeError, ValueError):
+                self._us_latest.pop(symbol, None)
         bars = []
         for r in rows[1:]:          # 가장 최근 행은 확정치가 아니다
             raw = str(r.get("xymd", ""))
@@ -538,3 +547,12 @@ class KISCollector:
                 if attempt < retries:
                     time.sleep(1.0)
         raise last_exc or RuntimeError("KIS 해외 기간별시세 조회 실패")
+
+    def us_latest_close(self, symbol: str, date: str) -> float | None:
+        """방금 받은 미국 종목의 가장 최근 행이 date면 그 종가 — 다른 출처의 값을 확인할 때만 쓴다.
+
+        이 행 하나로는 확정 종가로 쓰지 않는다(마감 직후엔 시간외 가격이었다 — 위 실측). 야후 공식
+        종가(info)와 같은 값일 때 두 출처가 서로를 확인해 주는 용도다.
+        """
+        row = self._us_latest.get(symbol)
+        return row["close"] if row and row.get("date") == date and row.get("close") else None
