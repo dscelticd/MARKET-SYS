@@ -220,6 +220,10 @@ def summarize_run_quality(
              if p.get("withheld")]
     if holes:
         parts.append(f"빈 봉 {len(holes)}({', '.join(holes)})")
+    # 야후가 비워 보낸 날을 KIS 확정 일봉으로 채운 종목 — 데이터는 온전하므로 이상으로 치지 않는다
+    filled = [f"{sid} {len(p['kis_filled'])}일" for sid, p in price_data.items() if p.get("kis_filled")]
+    if filled:
+        parts.append(f"KIS 보충 {len(filled)}({', '.join(filled)})")
     # 실제 기사가 하나라도 있는 종목 수 — 한 시장이 통째로 0이면 이상으로 본다.
     # 2026-10~11 클라우드는 뉴스가 사실상 전부 예시 기사였는데 아무 기록도 없었다.
     news_dead = False
@@ -607,6 +611,10 @@ def run_pipeline(report_type: str, send_email: bool, force: bool = False,
             if p.get("gap_diag"):
                 logger.info("[STALE_DIAG] %s: %s", sid, p["gap_diag"])
                 _gh_annotation("notice", f"지연 진단 {sid}: {p['gap_diag']}")
+            if p.get("kis_fill_note"):
+                days = p.get("kis_filled") or []
+                _gh_annotation("notice", f"KIS 보충 {sid}: " + (f"{', '.join(d[5:] for d in days)} — " if days else "")
+                               + str(p["kis_fill_note"]))
             if p.get("withheld"):
                 _gh_annotation("notice", f"빈 봉 진단 {sid}: {', '.join(p.get('bar_gaps') or [])} — "
                                          f"{p.get('bar_gap_diag')} · 보류 {'·'.join(p['withheld'])}")

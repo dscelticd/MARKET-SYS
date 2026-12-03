@@ -58,6 +58,13 @@ def _summarize_daily_flows(daily: list[dict]) -> dict:
 
 _TR_ID_MARKET_INDEX = "FHPTJ04040000"
 _TR_ID_DAILY_PRICE = "FHKST01010400"
+# 해외주식 기간별시세(실전·모의 공통) — GET /uapi/overseas-price/v1/quotations/dailyprice
+# 공식 예제 koreainvestment/open-trading-api examples_llm/overseas_stock/dailyprice
+_TR_ID_US_DAILY = "HHDFS76240000"
+# 관심종목의 KIS 거래소 코드 — 2026-12-03 실측(야후 NMS·NGM→NAS, NYQ→NYS, PCX→AMS, 종목마다 한 곳만 응답).
+# 모르는 종목은 NAS→NYS→AMS 차례로 시도해 찾은 곳을 기억한다.
+_US_EXCHANGE = {"NVDA": "NAS", "QQQ": "NAS", "QTUM": "NAS", "SNDK": "NAS", "SPCX": "NAS",
+                "VST": "NYS", "COHR": "NYS", "CIEN": "NYS", "TSM": "NYS", "VOO": "AMS", "SCHD": "AMS"}
 # 지수 코드 — FID_INPUT_ISCD가 실제 지수, FID_INPUT_ISCD_1은 시장 구분
 _INDEX_CODES = {
     "KOSPI":  ("0001", "KSP"),
@@ -466,3 +473,68 @@ class KISCollector:
         except (TypeError, ValueError):
             return None
         return vol if vol > 0 else None
+
+    # ── 미국 종목 일봉 ───────────────────────────────────────────────────────
+    # 야후가 미국 종목 일봉을 비워 보낼 때 빈 날을 채우는 데 쓴다(price_collector._kis_us_fill).
+    # 실측(2026-12-03 09:0x KST, 미국 12/2 정규장 마감 3시간 뒤·시간외 거래 중):
+    #   - 가장 최근 행(12/2)은 확정치가 아니다: SanDisk 종가 87.73(정규장 종가 90.07),
+    #     거래량 8,549만(확정 1억 1,705만). 국내 inquire-daily-price의 첫 행과 같은 성질이다.
+    #   - 그 앞 행은 야후 확정치와 같았다(5종목 11거래일 종가·거래량, SanDisk 분할 뒤 봉 포함).
+    #   - 수정주가(MODP=1)는 가격만 반영한다 — 분할 전 거래량은 분할 전 주식 수 그대로다
+    #     (SanDisk 11/19: 1,540만 vs 야후 1억 2,320만, 8:1). 배당 반영 기준도 야후와 다를 수 있다
+    #     (NVIDIA 전 구간 0.16% 차). 그래서 채울 때 겹치는 날로 기준을 맞춘다.
+
+    def fetch_us_daily_bars(self, symbol: str, retries: int = 2) -> list[dict]:
+        """미국 종목의 확정 일봉(수정주가, 오래된 순) — 가장 최근 행은 뺀다.
+
+        반환: [{"date","open","high","low","close","volume"}]. 실패하면 예외.
+        """
+        token = self.get_token()
+        if not token:
+            raise RuntimeError("KIS 토큰 발급 실패")
+        exchanges = [_US_EXCHANGE[symbol]] if symbol in _US_EXCHANGE else ["NAS", "NYS", "AMS"]
+        rows: list[dict] = []
+        for excd in exchanges:
+            rows = self._us_daily_rows(token, excd, symbol, retries)
+            if rows:
+                _US_EXCHANGE.setdefault(symbol, excd)
+                break
+        bars = []
+        for r in rows[1:]:          # 가장 최근 행은 확정치가 아니다
+            raw = str(r.get("xymd", ""))
+            try:
+                bar = {"date": f"{raw[:4]}-{raw[4:6]}-{raw[6:]}",
+                       **{k: float(r[k]) for k in ("open", "high", "low")},
+                       "close": float(r["clos"]), "volume": int(float(r.get("tvol") or 0))}
+            except (KeyError, TypeError, ValueError):
+                continue
+            if len(raw) == 8 and min(bar["open"], bar["high"], bar["low"], bar["close"]) > 0:
+                bars.append(bar)
+        return sorted(bars, key=lambda b: b["date"])
+
+    def _us_daily_rows(self, token: str, excd: str, symbol: str, retries: int) -> list[dict]:
+        last_exc: Exception | None = None
+        for attempt in range(retries + 1):
+            try:
+                resp = requests.get(
+                    f"{self.base_url}/uapi/overseas-price/v1/quotations/dailyprice",
+                    headers={
+                        "content-type": "application/json",
+                        "authorization": f"Bearer {token}",
+                        "appkey": self.app_key,
+                        "appsecret": self.app_secret,
+                        "tr_id": _TR_ID_US_DAILY,
+                    },
+                    params={"AUTH": "", "EXCD": excd, "SYMB": symbol, "GUBN": "0", "BYMD": "", "MODP": "1"},
+                    timeout=10,
+                )
+                resp.raise_for_status()
+                data = resp.json()
+                if data.get("rt_cd") != "0":
+                    raise RuntimeError(f"KIS 해외 기간별시세 오류: {data.get('msg1', '알 수 없는 오류')}")
+                return data.get("output2") or []
+            except Exception as exc:
+                last_exc = exc
+                if attempt < retries:
+                    time.sleep(1.0)
+        raise last_exc or RuntimeError("KIS 해외 기간별시세 조회 실패")

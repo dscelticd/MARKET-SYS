@@ -140,6 +140,89 @@ def _sessions_before(d: str, market: str, n: int) -> list[str]:
     return out
 
 
+# ── 미국 종목 빈 날을 KIS 확정 일봉으로 채우기 (2026-12-03) ──────────────────
+# SanDisk는 분할(11/20) 뒤 클라우드에서 받는 야후 일봉에 6~7거래일이 계속 빠져 아침마다 지표가
+# 보류되고 저녁마다 지연이었다. KIS 해외 기간별시세에는 같은 날 봉이 있고 값이 야후 확정치와 같다.
+# 겹치는 날의 가격 비율이 일정할 때만(수정주가 기준이 같을 때만) 채운다.
+_KIS_FILL_MIN_OVERLAP = 5
+_KIS_FILL_PRICE_TOL = 0.0005      # 겹치는 날 야후÷KIS 비율이 중앙값에서 벗어나도 되는 폭(0.05%)
+_KIS_FILL_VOLUME_TOL = 0.03       # 거래량 비율 중앙값이 1에서 벗어나도 되는 폭(3%)
+
+
+def _known_splits(sid: str) -> list[dict]:
+    """실행 사이에 저장된 분할 기록(data/history/splits.json) — 야후 응답에 분할 행이 빠져도 쓴다."""
+    try:
+        from app.engine.splits import SplitRegistry
+        return list(SplitRegistry().events.get(sid, []))
+    except Exception:
+        return []
+
+
+def _kis_us_fill(hist_full, kis_bars: list[dict], target_date: str | None,
+                 splits: list[dict]) -> tuple[object, list[str], str]:
+    """야후 일봉에서 빠진 날을 KIS 확정 일봉으로 채운다. 반환: (일봉, 채운 날짜, 한 줄 사유).
+
+    - 겹치는 날(둘 다 종가가 있는 날)이 5일 이상이고 야후÷KIS 가격 비율이 ±0.05% 안에서 일정할
+      때만 채운다. 그 비율을 곱해 야후의 수정주가 기준에 맞춘다(배당 반영 차이 등).
+    - KIS 거래량은 분할을 반영하지 않으므로 그날 뒤의 분할 비율을 곱하고, 겹치는 날 거래량이
+      ±3% 안에서 맞을 때만 채운다.
+    - 대상일 뒤의 날과 휴장일 달력상 거래일이 아닌 날은 채우지 않는다. 종가가 빈 자리 행은 바꾼다.
+    """
+    import pandas as pd
+    from datetime import date
+    from statistics import median
+
+    def _valid(x) -> bool:
+        return x == x and x is not None and x > 0
+
+    y_close, y_vol = {}, {}
+    for ix, row in hist_full.iterrows():
+        d = _extract_bar_date(ix)
+        if d and (not target_date or d <= target_date) and _valid(row.get("Close")):
+            y_close[d] = float(row["Close"])
+            y_vol[d] = float(row.get("Volume") or 0)
+    k = {b["date"]: b for b in kis_bars if not target_date or b["date"] <= target_date}
+    overlap = [d for d in k if d in y_close]
+    if len(overlap) < _KIS_FILL_MIN_OVERLAP:
+        return hist_full, [], f"겹치는 날 부족({len(overlap)}일)"
+    ratios = [y_close[d] / k[d]["close"] for d in overlap]
+    factor = median(ratios)
+    worst = max(abs(r / factor - 1) for r in ratios)
+    if worst > _KIS_FILL_PRICE_TOL:
+        return hist_full, [], f"야후·KIS 가격 기준이 어긋남(최대 {worst * 100:.2f}%) — 채우지 않음"
+
+    def _split_after(d: str) -> float:
+        out = 1.0
+        for s in splits or []:
+            if s.get("date", "") > d and s.get("ratio"):
+                out *= float(s["ratio"])
+        return out
+
+    vol_r = [y_vol[d] / (k[d]["volume"] * _split_after(d)) for d in overlap
+             if k[d]["volume"] > 0 and y_vol.get(d)]
+    if not vol_r or abs(median(vol_r) - 1) > _KIS_FILL_VOLUME_TOL:
+        return hist_full, [], "야후·KIS 거래량 기준이 어긋남 — 채우지 않음"
+
+    missing = sorted(d for d in k if d not in y_close and is_trading_day(date.fromisoformat(d), "US"))
+    if not missing:
+        return hist_full, [], "채울 날 없음(KIS에도 없음)"
+    tz = getattr(hist_full.index, "tz", None)
+    rows, idx = [], []
+    for d in missing:
+        b = k[d]
+        row = {"Open": b["open"] * factor, "High": b["high"] * factor, "Low": b["low"] * factor,
+               "Close": b["close"] * factor, "Volume": int(b["volume"] * _split_after(d))}
+        for extra in hist_full.columns:
+            row.setdefault(extra, 0.0)
+        rows.append(row)
+        t = pd.Timestamp(d)
+        idx.append(t.tz_localize(tz) if tz is not None else t)
+    fill = set(missing)
+    keep = [_extract_bar_date(ix) not in fill for ix in hist_full.index]
+    merged = pd.concat([hist_full[keep], pd.DataFrame(rows, index=pd.DatetimeIndex(idx))[hist_full.columns]])
+    return merged.sort_index(), missing, f"KIS로 {len(missing)}일 채움(겹친 {len(overlap)}일, 가격 비율 {factor:.4f})"
+
+
 def _settle_window_gaps(result: dict[str, dict]) -> dict[str, list[str]]:
     """빈 날 규칙을 적용하고, 휴장일 달력과 어긋나 보이는 날을 시장별로 돌려준다.
 
@@ -1019,6 +1102,34 @@ class PriceCollector:
                     except Exception as e:
                         logger.debug("%s: KIS 일봉 조회 실패 → yfinance 값 사용: %s", sid, e)
 
+                # 미국 종목 — 야후가 비워 보낸 날(지연·창 안 빈 날)을 KIS 확정 일봉으로 채운다.
+                # KIS의 가장 최근 행은 확정치가 아니라 빼므로, 대상일이 KIS의 가장 최근 행이면
+                # 대상일 봉은 채워지지 않고 아래 공식 종가(info) → 지연 순서로 간다.
+                kis_filled: list[str] = []
+                kis_fill_note = None
+                if (not sid.startswith("KR_") and _kis_collector.is_configured()
+                        and close_s is not None and len(close_s)):
+                    still_holes = _window_gaps(_last_bars(hist).index, mk)
+                    still_stale = bool(target_date and latest_bar and latest_bar < target_date
+                                       and _sessions_between(latest_bar, target_date, mk) >= 1)
+                    if still_holes or still_stale:
+                        try:
+                            us_bars = _kis_collector.fetch_us_daily_bars(sym)
+                            # 분할: 이번 야후 응답에 보인 것 + 저장된 기록(응답에 분할 행이 빠질 수 있다)
+                            known = {e["date"]: e for e in [*_known_splits(sid), *splits] if e.get("date")}
+                            filled_full, kis_filled, kis_fill_note = _kis_us_fill(
+                                hist_full, us_bars, target_date, list(known.values()))
+                            if kis_filled:
+                                hist_full = filled_full
+                                hist = _truncate_to_target(hist_full, target_date) if target_date else hist_full
+                                close_s = hist["Close"].dropna()
+                                latest_bar = _extract_bar_date(close_s.index[-1]) if len(close_s) else None
+                                if target_date and latest_bar == target_date and target_date in kis_filled:
+                                    price_source = "kis"
+                        except Exception as e:
+                            kis_fill_note = f"KIS 조회 실패: {e}"
+                        logger.info("[KIS_US] %s: %s", sid, kis_fill_note)
+
                 if target_date and latest_bar != target_date:
                     # KIS도 실패(또는 시도 안 함)했고 yfinance도 대상일 종가가
                     # 없다. 실측(2026-09-14~18, 5거래일 연속): 한국장 마감
@@ -1263,6 +1374,8 @@ class PriceCollector:
                     "gap_diag":      gap_diag,         # 대상일 앞 봉이 비었을 때 야후 응답 진단
                     # 최근 60거래일 일간 로그수익률 표준편차 — 전망 섹션의 변동 범위(app/engine/outlook.py)
                     "sigma_60d":     sigma_daily(close_s.tolist()),
+                    "kis_filled":    kis_filled,       # 야후가 비워 보내 KIS 확정 일봉으로 채운 날(미국)
+                    "kis_fill_note": kis_fill_note,    # 채움 결과·사유 한 줄
                     "bar_gaps":      bar_gaps,         # 지표 창 안에서 봉이 빈 거래일
                     "bar_gap_diag":  bar_gap_diag,     # 그 빈 날의 야후 응답 진단
                     "splits":        splits,           # [{"date", "ratio"}] — 90일 안의 분할
