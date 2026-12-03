@@ -54,7 +54,9 @@ from app.engine.portfolio_analyzer import build_portfolio_summary
 from app.engine.trade_levels import build_trade_levels
 from app.engine.trade_level_tracker import TradeLevelTracker, exit_base_rate, undo_unfinished_session_evals
 from app.engine.accuracy_audit import audit, summary_lines, verdict as accuracy_verdict
-from app.engine.outlook import format_outlook_section, load_calibration, outlook_rows
+from app.engine.outlook import (
+    format_outlook_section, load_calibration, outlook_rows, recent_calibration,
+)
 from app.engine.outlook_tracker import OutlookTracker
 from app.engine.splits import SplitRegistry
 from app.collectors.theme_scanner import scan_theme_strength
@@ -914,9 +916,13 @@ def run_pipeline(report_type: str, send_email: bool, force: bool = False,
                     ol_issued["range"] = ol_tracker.issue_ranges(rows, date_str)
                 # 섹션이 실제로 붙었는지 공개 기록으로 확인할 수 있게 한 줄 남긴다
                 held = sum(1 for p in price_data.values() if "range" in (p.get("withheld") or []))
+                rec = recent_calibration(calibration, now_kst().date())
+                rec_note = (f"~{rec['through']}" if rec
+                            else "오래돼 생략" if (calibration or {}).get("recent") else "없음")
                 _gh_annotation("notice", f"전망 섹션 {'포함' if outlook else '없음'} — 범위 보류 {held} · "
                                          f"4주 일정 {len(company_events)}건 · 재구성 기준 "
-                                         f"{str((calibration or {}).get('generated_at') or '없음')[:10]}")
+                                         f"{str((calibration or {}).get('generated_at') or '없음')[:10]}"
+                                         f" · 최근 3개월 {rec_note}")
             except Exception as e:
                 logger.warning("[OUTLOOK_ERROR] 전망 섹션 작성 실패 (무시하고 계속): %s", e)
                 _gh_annotation("warning", f"전망 섹션 작성 실패: {e}")

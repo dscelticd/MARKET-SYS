@@ -27,6 +27,7 @@
 from __future__ import annotations
 
 import argparse
+import calendar
 import json
 import logging
 import math
@@ -60,6 +61,7 @@ WARMUP_DAYS = 200                       # 첫 평가일에도 90봉 창이 차�
 COST = {"KR": 0.003, "KR_ETF": 0.001, "US": 0.001}   # 왕복 비용 가정(세금·수수료·호가 차이)
 IC_HORIZONS = (1, 5, 10, 20)
 RANGE_HORIZONS = (5, 20)
+RECENT_MONTHS = 3                       # '최근 3개월' — 결론 난 날(h봉 뒤) 기준 한 달씩 따로 센다
 Z80, Z90 = 1.2816, 1.6449
 PRICE_FACTORS = ("price_momentum", "volume_signal", "technical_signal")
 MIN_CROSS_SECTION = 5                   # 시장 안 순위 상관을 낼 최소 종목 수
@@ -332,10 +334,19 @@ def evaluate_factors(feat: dict, bars: dict, weights: dict) -> dict:
     return out
 
 
-def evaluate_ranges(bars: dict, start: date) -> dict:
-    """'움직일 폭' 전망의 실제 적중률 — 그날까지의 60일(보조 20일) 변동성으로 h봉 뒤
-    80%·90% 범위를 내고, 실제로 그 안에 들어온 비율. 방향은 말하지 않는다."""
-    rows = []      # (sid, date, h, pred60, pred20, r)
+def widen_needed(ratios: list[float], share: float = 0.8) -> float | None:
+    """'|실제 움직임| ÷ 범위 반폭' 목록에서, 범위를 몇 배로 넓혀야 share만큼이 안에 드는지 —
+    그런 배수 중 가장 작은 값(경험 분위수). 1보다 크면 범위가 좁았고, 작으면 넓었다는 뜻."""
+    if not ratios:
+        return None
+    s = sorted(ratios)
+    return s[max(0, math.ceil(round(share * len(s), 9)) - 1)]
+
+
+def _range_rows(bars: dict, start: date) -> list[tuple]:
+    """(sid, 발행일, h, pred60, pred20, 실제 로그수익률, 결론 난 날) — 발행일이 start 이후인 것.
+    pred = 그날까지의 60일(보조 20일) 변동성 × √h."""
+    rows = []
     for sid, df in bars.items():
         c = df["Close"].tolist()
         lr = [math.log(c[i] / c[i - 1]) for i in range(1, len(c))]
@@ -348,11 +359,61 @@ def evaluate_ranges(bars: dict, start: date) -> dict:
             for h in RANGE_HORIZONS:
                 if i + h < len(c):
                     rows.append((sid, d.isoformat(), h, s60 * math.sqrt(h), s20 * math.sqrt(h),
-                                 math.log(c[i + h] / c[i])))
+                                 math.log(c[i + h] / c[i]), df.index[i + h].isoformat()))
+    return rows
 
-    def cover(rs, k=3, z=Z80):
-        return round(mean(abs(r[5]) <= z * r[k] for r in rs) * 100, 1) if rs else None
 
+def _cover(rs, k=3, z=Z80):
+    return round(mean(abs(r[5]) <= z * r[k] for r in rs) * 100, 1) if rs else None
+
+
+def _widen(rs):
+    w = widen_needed([abs(r[5]) / (Z80 * r[3]) if r[3] > 0 else (0.0 if r[5] == 0 else math.inf) for r in rs])
+    return round(w, 2) if w is not None and math.isfinite(w) else None
+
+
+def _months_back(d: date, k: int) -> date:
+    """d에서 달력 k개월 전 같은 날(그달에 없는 날이면 그달 마지막 날)."""
+    y, m = divmod(d.year * 12 + d.month - 1 - k, 12)
+    return date(y, m + 1, min(d.day, calendar.monthrange(y, m + 1)[1]))
+
+
+def evaluate_recent_ranges(bars: dict, start: date) -> list[dict]:
+    """최근 RECENT_MONTHS개월의 범위 적중률을 결론 난 날(h봉 뒤) 기준 한 달씩 — 오래된 달부터.
+
+    2년 평균이 가리는 요즘 장세를 보이려는 것이다. 석 달을 한 숫자로 묶으면 가라앉은 달
+    (범위가 넓었던 달)과 흔들린 달이 서로 지워진다 — 2026-12-03 확인: 5거래일 범위가 9/4~10/2
+    결론 95%·10/5~11/3 79%·11/4~12/3 65%였는데 석 달 합계로는 79%였다. 그래서 달마다 따로 낸다.
+    widen80 — 그 달에 80%가 범위 안에 들려면 범위(로그 반폭)를 몇 배로 넓혀야 했는지."""
+    rows = _range_rows(bars, start)
+    through = max((r[6] for r in rows), default=None)
+    if not through:
+        return []
+    t = date.fromisoformat(through)
+    out = []
+    for k in reversed(range(RECENT_MONTHS)):
+        lo, hi = _months_back(t, k + 1).isoformat(), _months_back(t, k).isoformat()   # (lo, hi]
+        g = [r for r in rows if lo < r[6] <= hi]
+        if not g:
+            continue
+        month = {"from": min(r[6] for r in g), "through": max(r[6] for r in g)}
+        for h in RANGE_HORIZONS:
+            rs = [r for r in g if r[2] == h]
+            if rs:
+                by_m = {m: [r for r in rs if stock_market(r[0]) == m] for m in ("KR", "US")}
+                month[str(h)] = {"n": len(rs), "cover80": _cover(rs),
+                                 "by_market": {m: _cover(x) for m, x in by_m.items()},
+                                 "widen80": _widen(rs),
+                                 "widen80_by_market": {m: _widen(x) for m, x in by_m.items()}}
+        out.append(month)
+    return out
+
+
+def evaluate_ranges(bars: dict, start: date) -> dict:
+    """'움직일 폭' 전망의 실제 적중률 — 그날까지의 60일(보조 20일) 변동성으로 h봉 뒤
+    80%·90% 범위를 내고, 실제로 그 안에 들어온 비율. 방향은 말하지 않는다."""
+    rows = _range_rows(bars, start)
+    cover = _cover
     out = {}
     for h in RANGE_HORIZONS:
         rs = [r for r in rows if r[2] == h]
@@ -563,6 +624,7 @@ def run(years: float = 2, bars: dict | None = None, history_dir: Path | None = N
         "exit": evaluate_exit(sim["exit"], sim["xkeys"], bars),
         "factors": evaluate_factors(feat, bars, scorer.weights),
         "ranges": evaluate_ranges(bars, start),
+        "ranges_recent": evaluate_recent_ranges(bars, start),
     }
     if history_dir is not None:
         history, trades, factor = load_history_dir(Path(history_dir))
@@ -607,6 +669,10 @@ def format_summary(s: dict) -> str:
     if rg:
         lines.append("변동 범위 적중: " + " · ".join(
             f"{h}거래일 80%→{v['cover80']}%, 90%→{v['cover90']}%" for h, v in rg.items()))
+    for mo in s.get("ranges_recent") or []:
+        lines.append(f"  {mo['from']}~{mo['through']} 결론: " + " · ".join(
+            f"{h}거래일 {v['cover80']}%(한국 {v['by_market']['KR']} · 미국 {v['by_market']['US']},"
+            f" 80%가 들려면 범위 ×{v['widen80']})" for h, v in mo.items() if h not in ("from", "through")))
     lines.append("판정:")
     lines += [f"  - {v}" for v in s.get("verdicts", {}).values()]
     lines.append("제외: " + ", ".join(s["excluded"]))

@@ -132,6 +132,65 @@ def test_range_coverage_is_about_80_percent_on_a_steady_random_walk():
     assert out["5"]["cover90"] > out["5"]["cover80"]
 
 
+def test_widen_needed_is_the_smallest_multiplier_that_puts_80_percent_inside():
+    assert rc.widen_needed([0.1 * k for k in range(1, 11)]) == pytest.approx(0.8)   # 10개 중 8개가 0.8 이하
+    assert rc.widen_needed([2.0] * 5) == 2.0 and rc.widen_needed([]) is None
+    rnd = random.Random(1)
+    xs = [abs(rnd.gauss(0, 1.5)) for _ in range(997)]
+    k = rc.widen_needed(xs)
+    assert sum(x <= k for x in xs) / len(xs) >= 0.8
+    assert sum(x <= k * (1 - 1e-12) for x in xs) / len(xs) < 0.8                  # 그보다 작으면 모자란다
+
+
+def _regime_bars(seed, n=400, end="2026-11-27"):
+    """하루 1% → 3%(255~314봉, 흔들림) → 0.8%(315~377봉, 가라앉음) → 4%(378봉~, 마지막 달).
+    60일 변동성이 늦게 따라와, 가라앉은 달엔 범위가 넓고 마지막 달엔 좁다."""
+    rnd = random.Random(seed)
+    c, closes = 100.0, []
+    for k in range(n):
+        c *= math.exp(rnd.gauss(0, 0.01 if k < 255 else 0.03 if k < 315 else 0.008 if k < 378 else 0.04))
+        closes.append(c)
+    return pd.DataFrame({"Close": closes}, index=[d.date() for d in pd.bdate_range(end=end, periods=n)])
+
+
+def test_recent_months_are_split_by_resolution_date_so_calm_and_wild_months_do_not_cancel():
+    bars = {sid: _regime_bars(k) for k, sid in enumerate(["KR_005930", "KR_000660", "US_NVDA", "US_VOO"])}
+    months = rc.evaluate_recent_ranges(bars, date(2025, 6, 1))
+    edges = [(date(2026, 8, 27), date(2026, 9, 27)), (date(2026, 9, 27), date(2026, 10, 27)),
+             (date(2026, 10, 27), date(2026, 11, 27))]            # 마지막 봉에서 달력으로 한 달씩, (앞, 뒤]
+    assert len(months) == rc.RECENT_MONTHS == 3
+    for mo, (lo, hi) in zip(months, edges):
+        days = [d for d in bars["US_NVDA"].index if lo < d <= hi]
+        assert (mo["from"], mo["through"]) == (days[0].isoformat(), days[-1].isoformat())
+        for h in ("5", "20"):
+            assert mo[h]["n"] == len(days) * len(bars)           # 결론 난 날 기준 — 발행일이 그 달 앞이어도 센다
+            assert set(mo[h]["by_market"]) == set(mo[h]["widen80_by_market"]) == {"KR", "US"}
+    calm, wild = months[0], months[-1]
+    for h in ("5", "20"):
+        assert calm[h]["cover80"] > 90 and calm[h]["widen80"] < 1      # 흔들린 뒤 가라앉은 달 — 범위가 넓었다
+        assert wild[h]["cover80"] < 50 and wild[h]["widen80"] > 2      # 마지막 달 — 범위가 좁았다
+        assert all(v > 2 for v in wild[h]["widen80_by_market"].values())
+        # 석 달을 한 숫자로 묶으면 80% 근처로 보여 마지막 달을 가린다 — 그래서 달마다 낸다
+        lumped = sum(mo[h]["cover80"] * mo[h]["n"] for mo in months) / sum(mo[h]["n"] for mo in months)
+        assert abs(lumped - 80) < 5
+    # 배수를 따로 검산 — 그만큼 넓히면 80%가 들고, 조금이라도 덜 넓히면 모자란다(2026-12-03 정의)
+    lo, hi = (d.isoformat() for d in edges[-1])
+    for h in (5, 20):
+        rows = [r for r in rc._range_rows(bars, date(2025, 6, 1)) if r[2] == h and lo < r[6] <= hi]
+        for m, mine in [(None, rows)] + [(m, [r for r in rows if r[0].startswith(m)]) for m in ("KR", "US")]:
+            k = wild[str(h)]["widen80"] if m is None else wild[str(h)]["widen80_by_market"][m]
+            inside = lambda x: sum(abs(r[5]) <= x * rc.Z80 * r[3] for r in mine) / len(mine)
+            assert inside(k + 0.005) >= 0.8 > inside(k - 0.005)
+        assert wild[str(h)]["cover80"] == round(sum(abs(r[5]) <= rc.Z80 * r[3] for r in rows) / len(rows) * 100, 1)
+
+
+def test_months_back_keeps_the_day_or_the_months_last_day():
+    assert rc._months_back(date(2026, 12, 3), 1) == date(2026, 11, 3)
+    assert rc._months_back(date(2026, 1, 15), 2) == date(2025, 11, 15)
+    assert rc._months_back(date(2026, 5, 31), 1) == date(2026, 4, 30)
+    assert rc._months_back(date(2028, 3, 31), 1) == date(2028, 2, 29)
+
+
 def test_exit_signals_are_compared_with_the_same_day_same_market_base():
     idx = [date(2026, 1, d) for d in range(2, 20)]
     falling = pd.DataFrame({"Close": [100.0 - k for k in range(len(idx))]}, index=idx)
@@ -156,8 +215,9 @@ def test_full_run_writes_a_summary_without_personal_data(tmp_path):
     for key in ("entry", "exit", "factors", "ranges", "verdicts"):
         assert key in data
     assert data["entry"]["all"]["decided"] >= 1
+    assert [m["through"] for m in data["ranges_recent"]][-1] == "2026-11-27" and len(data["ranges_recent"]) == 3
     text = rc.format_summary(s)
-    assert "판정:" in text and "과거 데이터로 다시 계산한 결과" in text
+    assert "판정:" in text and "과거 데이터로 다시 계산한 결과" in text and "~2026-11-27 결론: 5거래일" in text
 
 
 def test_fidelity_matches_records_made_with_the_same_logic():
