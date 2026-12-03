@@ -1,22 +1,6 @@
 {
   "records": [
     {
-      "stock_id": "KR_042700",
-      "name": "한미반도체",
-      "kind": "entry",
-      "issued_on": "2026-11-05",
-      "entry_low": 148900.0,
-      "entry_high": 155400.0,
-      "stop": 135800.0,
-      "target1": 217000.0,
-      "risk_reward": 3.97,
-      "status": "active",
-      "age": 19,
-      "last_eval": "2026-12-02",
-      "filled_on": "2026-11-06",
-      "fill_price": 148000.0
-    },
-    {
       "stock_id": "US_SPCX",
       "name": "SpaceX",
       "kind": "entry",
@@ -47,22 +31,6 @@
       "fill_price": 239.59
     },
     {
-      "stock_id": "KR_010120",
-      "name": "LS ELECTRIC",
-      "kind": "entry",
-      "issued_on": "2026-11-13",
-      "entry_low": 110000.0,
-      "entry_high": 116100.0,
-      "stop": 97800.0,
-      "target1": 169200.0,
-      "risk_reward": 3.68,
-      "status": "active",
-      "age": 13,
-      "last_eval": "2026-12-02",
-      "filled_on": "2026-11-17",
-      "fill_price": 114100.0
-    },
-    {
       "stock_id": "KR_319660",
       "name": "피에스케이",
       "kind": "entry",
@@ -73,8 +41,8 @@
       "target1": 135800.0,
       "risk_reward": 4.76,
       "status": "active",
-      "age": 12,
-      "last_eval": "2026-12-02",
+      "age": 13,
+      "last_eval": "2026-12-03",
       "filled_on": "2026-11-23",
       "fill_price": 0.0
     },
@@ -101,32 +69,6 @@
       "signals": [
         "추적 손절선($34.81) 이탈",
         "저항 구간 도달(남은 여력 +0.6%)"
-      ],
-      "status": "pending",
-      "age": 9,
-      "last_eval": "2026-12-02"
-    },
-    {
-      "stock_id": "KR_005930",
-      "name": "삼성전자",
-      "kind": "exit",
-      "issued_on": "2026-11-19",
-      "price_at_signal": 196900.0,
-      "signals": [
-        "등급 하락(안전→보통)"
-      ],
-      "status": "pending",
-      "age": 9,
-      "last_eval": "2026-12-02"
-    },
-    {
-      "stock_id": "KR_000660",
-      "name": "SK하이닉스",
-      "kind": "exit",
-      "issued_on": "2026-11-19",
-      "price_at_signal": 1183000.0,
-      "signals": [
-        "등급 하락(안전→보통)"
       ],
       "status": "pending",
       "age": 9,
@@ -198,8 +140,8 @@
       "target1": 221000.0,
       "risk_reward": 8.57,
       "status": "active",
-      "age": 6,
-      "last_eval": "2026-12-02",
+      "age": 7,
+      "last_eval": "2026-12-03",
       "filled_on": "2026-11-25",
       "fill_price": 138100.0
     },
@@ -266,8 +208,8 @@
         "등급 하락(안전→주의)"
       ],
       "status": "pending",
-      "age": 5,
-      "last_eval": "2026-12-02"
+      "age": 6,
+      "last_eval": "2026-12-03"
     },
     {
       "stock_id": "KR_000660",
@@ -279,8 +221,8 @@
         "등급 하락(안전→주의)"
       ],
       "status": "pending",
-      "age": 5,
-      "last_eval": "2026-12-02"
+      "age": 6,
+      "last_eval": "2026-12-03"
     },
     {
       "stock_id": "KR_069500",
@@ -292,8 +234,8 @@
         "등급 하락(안전→주의)"
       ],
       "status": "pending",
-      "age": 5,
-      "last_eval": "2026-12-02"
+      "age": 6,
+      "last_eval": "2026-12-03"
     },
     {
       "stock_id": "US_QTUM",
@@ -335,9 +277,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-02"
+      "last_eval": "2026-12-03"
     },
     {
       "stock_id": "KR_015760",
@@ -350,9 +292,9 @@
       "target1": 30550.0,
       "risk_reward": 3.83,
       "status": "pending",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-02"
+      "last_eval": "2026-12-03"
     },
     {
       "stock_id": "KR_138080",
@@ -365,9 +307,9 @@
       "target1": 30400.0,
       "risk_reward": 2.02,
       "status": "active",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-02",
+      "last_eval": "2026-12-03",
       "filled_on": "2026-12-01",
       "fill_price": 25400.0
     },
@@ -395,9 +337,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 1,
+      "age": 2,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-02"
+      "last_eval": "2026-12-03"
     },
     {
       "stock_id": "US_SCHD",
@@ -423,6 +365,21 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-03"
+    },
+    {
+      "stock_id": "KR_010120",
+      "name": "LS ELECTRIC",
+      "kind": "entry",
+      "issued_on": "2026-12-03",
+      "entry_low": 147000.0,
+      "entry_high": 152600.0,
+      "stop": 135700.0,
+      "target1": 214000.0,
+      "risk_reward": 4.55,
+      "status": "pending",
       "age": 0,
       "logic": "d7aa7b389659"
     },
@@ -431,20 +388,7 @@
       "name": "Invesco QQQ",
       "kind": "exit",
       "issued_on": "2026-12-02",
-      "price_at_signal": 666.82,
-      "signals": [
-        "등급 하락(안전→보통)"
-      ],
-      "status": "pending",
-      "age": 0,
-      "logic": "d7aa7b389659"
-    },
-    {
-      "stock_id": "US_VOO",
-      "name": "Vanguard S&P500 ETF",
-      "kind": "exit",
-      "issued_on": "2026-12-02",
-      "price_at_signal": 679.61,
+      "price_at_signal": 666.26,
       "signals": [
         "등급 하락(안전→보통)"
       ],
@@ -457,13 +401,95 @@
       "name": "NVIDIA",
       "kind": "exit",
       "issued_on": "2026-12-02",
-      "price_at_signal": 151.63,
+      "price_at_signal": 151.72,
       "signals": [
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
       "age": 0,
       "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "KR_042700",
+      "name": "한미반도체",
+      "kind": "entry",
+      "issued_on": "2026-12-03",
+      "entry_low": 145900.0,
+      "entry_high": 152400.0,
+      "stop": 132900.0,
+      "target1": 188200.0,
+      "risk_reward": 2.4,
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "KR_042700",
+      "name": "한미반도체",
+      "kind": "entry",
+      "issued_on": "2026-11-05",
+      "entry_low": 148900.0,
+      "entry_high": 155400.0,
+      "stop": 135800.0,
+      "target1": 217000.0,
+      "risk_reward": 3.97,
+      "status": "expired_open",
+      "age": 20,
+      "last_eval": "2026-12-03",
+      "filled_on": "2026-11-06",
+      "fill_price": 148000.0,
+      "resolved_on": "2026-12-03",
+      "exit_price": 183200.0,
+      "r_multiple": 2.89
+    },
+    {
+      "stock_id": "KR_010120",
+      "name": "LS ELECTRIC",
+      "kind": "entry",
+      "issued_on": "2026-11-13",
+      "entry_low": 110000.0,
+      "entry_high": 116100.0,
+      "stop": 97800.0,
+      "target1": 169200.0,
+      "risk_reward": 3.68,
+      "status": "win",
+      "age": 14,
+      "last_eval": "2026-12-03",
+      "filled_on": "2026-11-17",
+      "fill_price": 114100.0,
+      "resolved_on": "2026-12-03",
+      "exit_price": 169200.0,
+      "r_multiple": 3.38
+    },
+    {
+      "stock_id": "KR_005930",
+      "name": "삼성전자",
+      "kind": "exit",
+      "issued_on": "2026-11-19",
+      "price_at_signal": 196900.0,
+      "signals": [
+        "등급 하락(안전→보통)"
+      ],
+      "status": "exit_miss",
+      "age": 10,
+      "last_eval": "2026-12-03",
+      "resolved_on": "2026-12-03",
+      "change_pct": 2.08
+    },
+    {
+      "stock_id": "KR_000660",
+      "name": "SK하이닉스",
+      "kind": "exit",
+      "issued_on": "2026-11-19",
+      "price_at_signal": 1183000.0,
+      "signals": [
+        "등급 하락(안전→보통)"
+      ],
+      "status": "exit_miss",
+      "age": 10,
+      "last_eval": "2026-12-03",
+      "resolved_on": "2026-12-03",
+      "change_pct": 13.02
     },
     {
       "stock_id": "US_VOO",
@@ -478,7 +504,7 @@
       "age": 10,
       "last_eval": "2026-12-02",
       "resolved_on": "2026-12-02",
-      "change_pct": 0.95
+      "change_pct": 0.89
     },
     {
       "stock_id": "US_SCHD",
@@ -493,7 +519,7 @@
       "age": 10,
       "last_eval": "2026-12-02",
       "resolved_on": "2026-12-02",
-      "change_pct": 1.03
+      "change_pct": 0.82
     },
     {
       "stock_id": "US_QQQ",
@@ -1932,37 +1958,29 @@
   ],
   "signal_state": {
     "KR_005930": {
-      "date": "2026-12-02",
-      "keys": [
+      "date": "2026-12-03",
+      "keys": [],
+      "since": {},
+      "prev": [
         "grade"
       ],
-      "since": {
-        "grade": "2026-12-02"
-      },
-      "prev": [
-        "trail"
-      ],
       "prev_since": {
-        "trail": "2026-11-16"
+        "grade": "2026-12-02"
       }
     },
     "KR_000660": {
-      "date": "2026-12-02",
+      "date": "2026-12-03",
       "keys": [],
       "since": {},
       "prev": [],
       "prev_since": {}
     },
     "KR_069500": {
-      "date": "2026-12-02",
+      "date": "2026-12-03",
       "keys": [],
       "since": {},
-      "prev": [
-        "grade"
-      ],
-      "prev_since": {
-        "grade": "2026-12-01"
-      }
+      "prev": [],
+      "prev_since": {}
     },
     "US_QQQ": {
       "date": "2026-12-02",
@@ -1977,12 +1995,8 @@
     },
     "US_VOO": {
       "date": "2026-12-02",
-      "keys": [
-        "grade"
-      ],
-      "since": {
-        "grade": "2026-12-02"
-      },
+      "keys": [],
+      "since": {},
       "prev": [],
       "prev_since": {}
     },
@@ -2018,5 +2032,8 @@
         "ma20": null
       }
     }
-  }
+  },
+  "repairs": [
+    "2026-12-03 미국 12/2 장중 평가 되돌림"
+  ]
 }
