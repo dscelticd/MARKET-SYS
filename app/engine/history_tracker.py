@@ -43,6 +43,26 @@ class HistoryTracker:
         self._backfill_trading_day_flags()
         self._repair_holiday_migrated_entries()
         self._migrate_keys_to_session_date()
+        self._repair_unfinished_session_prices()
+
+    def _repair_unfinished_session_prices(self) -> None:
+        """기록 시각에 아직 끝나지 않은 세션의 가격을 무효로 돌린다(데이터는 지우지 않음).
+
+        실측: 2026-12-03 02:24 예비 실행이 진행 중이던 미국 12/2 장의 장중 가격을 '12/2 종가'로
+        기록했다(2026-12-02_morning). 가격 날짜를 비우면 정확도 점검·재구성 대조가 그 값을 쓰지 않는다.
+        """
+        fixed: dict[str, list[str]] = {}
+        for key, e in self._data.items():
+            try:
+                at = datetime.fromisoformat(str(e.get("generated_at") or ""))
+            except ValueError:
+                continue
+            bad = _invalidate_unfinished(e, at.replace(tzinfo=None))
+            if bad:
+                fixed[key] = bad
+        if fixed:
+            _logger.warning("[HISTORY_REPAIR] 장 마감 전에 기록된 가격 무효 처리: %s", fixed)
+            self._persist()
 
     # ── 거래일 판정 ──────────────────────────────────────────────────────────
 
@@ -284,6 +304,16 @@ class HistoryTracker:
         # 같은 거래일을 다시 받았는데(주말 뒤 월요일 아침 등) 이번엔 지연된 종목이 있으면,
         # 앞서 정상으로 받아 둔 그 종목 기록을 지우지 않는다 — 실측: 11/28(토) 아침에
         # 정상이던 SanDisk가 같은 거래일을 다시 받은 11/30(월) 아침 지연 값으로 덮어써졌다.
+        # 아직 끝나지 않은 세션의 가격은 종가가 아니다 — 대상 세션을 고르는 단계가 막지만,
+        # 만에 하나 새어 들어와도 '종가'로 남지 않게 한 번 더 거른다(계약 C2)
+        try:      # 불러올 때의 복구(_repair_unfinished_session_prices)와 같은 기준 — 기록 시각
+            made_at = datetime.fromisoformat(str(entry.get("generated_at") or "")).replace(tzinfo=None)
+        except ValueError:
+            made_at = None
+        unfinished = _invalidate_unfinished(entry, made_at)
+        if unfinished:
+            _logger.warning("[HISTORY_UNFINISHED] %s: 장 마감 전 가격이라 날짜를 비움 — %s", key, unfinished)
+
         kept = _keep_fresher_stocks(self._data.get(key), entry)
         if kept:
             _logger.info("[HISTORY_KEEP] %s: 같은 거래일의 앞선 정상 기록 유지 — %s", key, kept)
@@ -522,3 +552,27 @@ def _keep_fresher_stocks(prev: dict | None, entry: dict) -> list[str]:
     if kept:
         entry["kept_from_previous_run"] = kept
     return kept
+
+
+def _invalidate_unfinished(entry: dict, at: datetime | None) -> list[str]:
+    """at(KST) 시각에 아직 끝나지 않은 세션 날짜가 붙은 가격은 종가가 아니다.
+
+    그 종목의 가격 날짜를 비우고(None) 원래 날짜는 unfinished_prices에 남긴다. 고친 종목 목록을 돌려준다.
+    """
+    if at is None:
+        return []
+    from datetime import date as _date
+    from app.utils.market_calendar import session_close_kst, stock_market
+    bad: list[str] = []
+    for sid, d in list((entry.get("price_dates") or {}).items()):
+        if not d:
+            continue
+        try:
+            close = session_close_kst(stock_market(sid), _date.fromisoformat(d))
+        except ValueError:
+            continue
+        if close is not None and close > at:
+            entry["price_dates"][sid] = None
+            entry.setdefault("unfinished_prices", {})[sid] = d
+            bad.append(sid)
+    return bad

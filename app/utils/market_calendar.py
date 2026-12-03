@@ -302,8 +302,13 @@ def resolve_target_session(report_type: str, now: datetime | None = None) -> dic
     else:
         raise ValueError(f"알 수 없는 리포트 유형: {report_type!r}")
 
-    kr = last_completed_session("KR", boundary)
-    us = last_completed_session("US", boundary)
+    # 세션은 '기준선'과 '지금' 중 이른 시각에 끝나 있어야 한다. 기준선(오늘 09:00)은 늦게
+    # 돈 실행을 위한 것인데, 일찍 돈 실행에서는 미래가 된다 — 실측(2026-12-03 02:24 예비
+    # 실행): 미국 12/2 장이 진행 중(현지 12:24)인데 '끝난 세션'으로 잡혀 장중 가격 11종목이
+    # 종가로 발송·기록됐다(계약 C2).
+    cutoff = min(boundary, now)
+    kr = last_completed_session("KR", cutoff)
+    us = last_completed_session("US", cutoff)
 
     # 발행일 — 리포트의 이름표. 이것도 실행 시각에서 떼어낸다.
     #   아침: 브리핑이 대비하는 날(= 기준선의 날짜). 4시간 밀려도 그대로다.

@@ -190,11 +190,17 @@ def _settle_window_gaps(result: dict[str, dict]) -> dict[str, list[str]]:
     return suspects
 
 
+# KIS 당일 거래량을 확정치로 보는 시각. 시간외 거래는 18:00에 끝나지만 집계는 더 늦다 —
+# 실측 2026-12-02 18:23 실행의 9종목 거래량이 확정치보다 3~24% 적었다(한국전력
+# 1,549,185 → 1,926,357). 20:30 실행(11/30·12/1)은 9종목 모두 확정치와 같았다.
+_KR_VOLUME_FINAL_HOUR = 20
+
+
 def _kr_after_hours_done(target_date: str) -> bool:
-    """한국 대상일의 시간외 거래(~18:00)까지 끝났는가 — KIS 당일 거래량이 굳은 뒤인가."""
+    """한국 대상일의 당일 거래량이 확정된 뒤인가(시간외 거래·집계 포함)."""
     now = now_kst()
     today = now.strftime("%Y-%m-%d")
-    return target_date < today or (target_date == today and now.hour >= 18)
+    return target_date < today or (target_date == today and now.hour >= _KR_VOLUME_FINAL_HOUR)
 
 
 # ── 기술적 지표 헬퍼 ────────────────────────────────────────────────────────

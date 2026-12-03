@@ -52,7 +52,7 @@ from app.engine.rating_analyzer import RatingAnalyzer, apply_grade_cap
 from app.engine.history_tracker import HistoryTracker, CHANGE_EMOJI, volume_revisions
 from app.engine.portfolio_analyzer import build_portfolio_summary
 from app.engine.trade_levels import build_trade_levels
-from app.engine.trade_level_tracker import TradeLevelTracker, exit_base_rate
+from app.engine.trade_level_tracker import TradeLevelTracker, exit_base_rate, undo_unfinished_session_evals
 from app.engine.accuracy_audit import audit, summary_lines, verdict as accuracy_verdict
 from app.engine.outlook import format_outlook_section, load_calibration
 from app.engine.splits import SplitRegistry
@@ -285,8 +285,31 @@ def _report_missed_deliveries(notifier: TelegramNotifier) -> None:
 
 # ── 파이프라인 ───────────────────────────────────────────────────────────────
 
-def run_pipeline(report_type: str, send_email: bool, force: bool = False) -> None:
+def fallback_too_late(report_type: str, now: datetime) -> str | None:
+    """예비 실행이 보내면 안 되는 때면 그 이유(한 줄), 보내도 되면 None.
+
+    예비 실행은 '지금 이전의 가장 최근 회차'만 맡고, 그 회차의 발송 가능 시간이 지났으면
+    보내지 않는다. 실측(2026-12-02~03): 19~22시간 밀려 도착한 예약이 실행 시각의 '오늘'
+    회차를 정시보다 먼저 보냈다 — 저녁 결산 18:28, 아침 브리핑 02:31(미국 장중 가격).
+    """
+    slot_day, due, until = delivery_log.fallback_slot(report_type, now)
+    if now <= until:
+        return None
+    name = "아침 브리핑" if report_type == "morning" else "저녁 결산"
+    return (f"예비 실행이 늦게 도착({now:%m-%d %H:%M}) — 가장 최근 {name} 회차"
+            f"({slot_day:%m-%d} {due:%H:%M})의 발송 가능 시간({until:%H:%M})이 지나 보내지 않음")
+
+
+def run_pipeline(report_type: str, send_email: bool, force: bool = False,
+                 fallback: bool = False) -> None:
     _setup_logging()
+    if fallback and not force:
+        late = fallback_too_late(report_type, now_kst())
+        if late:
+            logger.info("[FALLBACK_LATE] %s", late)
+            print(f"\n  ⏭️  {late}\n")
+            _gh_annotation("notice", late)
+            return
     # 계약 C1 — 대상 거래일을 먼저 확정한다. 실행 시각은 여기서 역할이 끝난다.
     # 이 한 줄이 "예약이 4시간 밀리면 기준이 장중으로 미끄러지던" 구조를 끊는다.
     target   = resolve_target_session(report_type)
@@ -728,6 +751,11 @@ def run_pipeline(report_type: str, send_email: bool, force: bool = False) -> Non
         trade_summary: dict = {}
         try:
             lv_tracker = TradeLevelTracker()
+            # 한 번만: 2026-12-03 02:24 예비 실행이 미국 12/2 장중 일봉으로 한 평가를 되돌린다
+            undone = undo_unfinished_session_evals(lv_tracker)
+            if undone:
+                _gh_annotation("notice", f"참고 가격대 기록 복구: 미국 12/2 장중 값으로 한 평가·발행 {undone}건을 "
+                                         "되돌림 — 이번 실행이 12/2 하루 전체 일봉으로 다시 평가")
             evaluated = lv_tracker.update(price_data, factor=split_registry.factor)
             trade_levels = build_trade_levels(stocks, price_data, changes, load_holdings(), target)
             attach_price_context(trade_levels, price_data)
@@ -846,12 +874,20 @@ def run_pipeline(report_type: str, send_email: bool, force: bool = False) -> Non
         # 전망 섹션(움직일 폭·4주 일정·지난 성적) — 아침 브리핑에만, 계산값 그대로 붙인다
         if report_type == "morning":
             try:
-                report_content += format_outlook_section(
-                    stocks, price_data, target, company_events, load_calibration(),
+                calibration = load_calibration()
+                outlook = format_outlook_section(
+                    stocks, price_data, target, company_events, calibration,
                     accuracy_verdict(accuracy_report) if accuracy_report else None, now_kst().date(),
                 )
+                report_content += outlook
+                # 섹션이 실제로 붙었는지 공개 기록으로 확인할 수 있게 한 줄 남긴다
+                held = sum(1 for p in price_data.values() if "range" in (p.get("withheld") or []))
+                _gh_annotation("notice", f"전망 섹션 {'포함' if outlook else '없음'} — 범위 보류 {held} · "
+                                         f"4주 일정 {len(company_events)}건 · 재구성 기준 "
+                                         f"{str((calibration or {}).get('generated_at') or '없음')[:10]}")
             except Exception as e:
                 logger.warning("[OUTLOOK_ERROR] 전망 섹션 작성 실패 (무시하고 계속): %s", e)
+                _gh_annotation("warning", f"전망 섹션 작성 실패: {e}")
 
         # ── Step 5-1: 금지 표현 사후 검증 ──
         # config의 forbidden_expressions가 정의만 되어 있고 아무도 호출하지 않아,
@@ -1010,11 +1046,21 @@ def main() -> None:
         default=False,
         help="같은 발행일 리포트가 이미 발송됐어도 다시 발송 (수동 재발송용)",
     )
+    parser.add_argument(
+        "--fallback",
+        action="store_true",
+        default=False,
+        help="예비 실행 — 정시가 지난 가장 최근 회차만, 발송 가능 시간 안에서만 보낸다"
+             " (GitHub 예약 실행은 자동으로 이 방식)",
+    )
 
     args = parser.parse_args()
     _force_utf8_console()
     _setup_logging()
-    run_pipeline(report_type=args.report, send_email=args.send_email, force=args.force)
+    # GitHub이 예약(schedule)으로 띄운 실행은 예비 실행이다 — 정시 발송은 외부 스케줄러가 한다
+    fallback = args.fallback or os.getenv("GITHUB_EVENT_NAME") == "schedule"
+    run_pipeline(report_type=args.report, send_email=args.send_email, force=args.force,
+                 fallback=fallback)
 
 
 if __name__ == "__main__":

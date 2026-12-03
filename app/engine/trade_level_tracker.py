@@ -30,9 +30,11 @@ from __future__ import annotations
 
 import json
 import logging
+from datetime import date, datetime
 from pathlib import Path
 
 from app.engine import logic_version
+from app.utils.market_calendar import now_kst, session_close_kst, stock_market
 
 _logger = logging.getLogger(__name__)
 
@@ -44,6 +46,22 @@ EXIT_HORIZON = 10
 MIN_SAMPLES = 20   # 이보다 적으면 통계로 제시하지 않는다
 
 _PRICE_FIELDS = ("entry_low", "entry_high", "stop", "target1", "fill_price", "price_at_signal")
+
+
+def _session_closed(sid: str, d: str, now: datetime) -> bool:
+    """그 종목 시장의 d 세션이 now(KST)에 끝나 있는가. 끝나지 않은 날의 봉은 장중 값이다."""
+    try:
+        close = session_close_kst(stock_market(sid), date.fromisoformat(d))
+    except ValueError:
+        return False
+    return close is None or close <= now
+
+
+# 2026-12-03 02:24 예비 실행이 진행 중이던 미국 12/2 장의 장중 일봉으로 열린 기록을 평가하고
+# 장중 값으로 매도 신호 기록을 냈다. '같은 날은 한 번만 평가' 규칙 때문에 12/2 하루 전체 일봉은
+# 다시 보지 않게 되므로, 그 평가를 한 번만 되돌린다(repairs에 남아 다시 돌지 않는다).
+INTRADAY_REPAIR = {"tag": "2026-12-03 미국 12/2 장중 평가 되돌림", "market": "US",
+                   "day": "2026-12-02", "prev_day": "2026-12-01"}
 
 
 def _valid_ohlc(o: dict) -> bool:
@@ -60,6 +78,7 @@ class TradeLevelTracker:
         self.path = path or DEFAULT_PATH
         self.records: list[dict] = []
         self.signal_state: dict[str, dict] = {}   # 종목별 직전 청산 신호 — 신규/지속 판별
+        self.repairs: list[str] = []              # 한 번만 하는 복구 — 이미 한 것은 다시 하지 않는다
         self._load()
 
     # ── 저장 ────────────────────────────────────────────────────────────────
@@ -69,6 +88,7 @@ class TradeLevelTracker:
             data = json.loads(self.path.read_text(encoding="utf-8"))
             self.records = list(data.get("records", []))
             self.signal_state = dict(data.get("signal_state", {}))
+            self.repairs = list(data.get("repairs", []))
         except FileNotFoundError:
             pass
         except (OSError, ValueError) as exc:
@@ -81,13 +101,13 @@ class TradeLevelTracker:
         closed = [r for r in self.records if r["status"] not in ("pending", "active")][-500:]
         self.records = open_ + closed
         self.path.write_text(
-            json.dumps({"records": self.records, "signal_state": self.signal_state},
-                       ensure_ascii=False, indent=2),
+            json.dumps({"records": self.records, "signal_state": self.signal_state,
+                        "repairs": self.repairs}, ensure_ascii=False, indent=2),
             encoding="utf-8")
 
     # ── 평가 ────────────────────────────────────────────────────────────────
 
-    def update(self, price_data: dict, factor=None) -> int:
+    def update(self, price_data: dict, factor=None, now: datetime | None = None) -> int:
         """열린 기록을 이번 거래일 일봉으로 평가한다. 평가한 건수를 반환.
 
         factor(sid, 이전 날짜, 이후 날짜)는 그 사이 액면분할 비율(splits.py). 주면
@@ -96,6 +116,7 @@ class TradeLevelTracker:
         """
         if factor is not None:
             self._void_invalid(factor)
+        now = now or now_kst()
         n = 0
         for r in self.records:
             if r["status"] not in ("pending", "active"):
@@ -107,6 +128,8 @@ class TradeLevelTracker:
             ohlc = p.get("day_ohlc") or {}
             if not d or not _valid_ohlc(ohlc) or d <= r["issued_on"] or d <= (r.get("last_eval") or ""):
                 continue
+            if not _session_closed(r["stock_id"], d, now):
+                continue          # 장중 봉 — 평가하면 그날 하루 전체 일봉은 다시 보지 않게 된다
             r["last_eval"] = d
             r["age"] = r.get("age", 0) + 1
             n += 1
@@ -226,17 +249,20 @@ class TradeLevelTracker:
 
     # ── 발행 ────────────────────────────────────────────────────────────────
 
-    def issue(self, levels: dict[str, dict]) -> int:
+    def issue(self, levels: dict[str, dict], now: datetime | None = None) -> int:
         """이번에 제시한 가격대를 기록한다. 같은 종목·같은 거래일은 한 번만,
         진입 구간은 종목당 열린 기록 하나만, 청산 신호는 새로 뜬 것만."""
         seen = {(r["stock_id"], r["kind"], r["issued_on"]) for r in self.records}
         open_entry = {r["stock_id"] for r in self.records
                       if r["kind"] == "entry" and r["status"] in ("pending", "active")}
+        now = now or now_kst()
         n = 0
         for sid, lv in levels.items():
             d = lv.get("data_date")
             if not d or (sid, lv["kind"], d) in seen:
                 continue
+            if not _session_closed(sid, d, now):
+                continue          # 장중 값으로 낸 가격대·신호는 기록하지 않는다
             if lv["kind"] == "entry" and lv.get("available") and sid not in open_entry:
                 self.records.append({
                     "stock_id": sid, "name": lv.get("name"), "kind": "entry", "issued_on": d,
@@ -327,3 +353,46 @@ def exit_base_rate(entries, stock_ids, start: str, end: str, factor=None,
     if not n:
         return None
     return {"n": n, "hits": hits, "rate": round(hits / n * 100)}
+
+
+def undo_unfinished_session_evals(tracker: "TradeLevelTracker", repair: dict = INTRADAY_REPAIR) -> int:
+    """repair['day'] 장중 값으로 한 평가를 되돌리고 그 값으로 낸 기록을 지운다(한 번만).
+
+    - 그 시장 종목 중 그날 평가된 기록: 그날 생긴 결론(진입·청산·만료)을 풀고, 마지막 평가일을
+      전날(prev_day, 그날 이전에 낸 기록만)로 돌리고 나이를 하나 줄인다 — 다음 실행이 하루 전체
+      일봉으로 다시 평가한다.
+    - 그날 낸 기록(issued_on == day): 장중 값으로 계산한 가격대·신호라 지운다.
+    반환: 손댄 기록 수.
+    """
+    if repair["tag"] in tracker.repairs:
+        return 0
+    day, prev = repair["day"], repair["prev_day"]
+    keep, n = [], 0
+    for r in tracker.records:
+        if stock_market(r["stock_id"]) != repair["market"]:
+            keep.append(r)
+            continue
+        if r["issued_on"] == day:
+            n += 1
+            continue
+        if r.get("last_eval") == day:
+            if r.get("resolved_on") == day:
+                for k in ("resolved_on", "exit_price", "r_multiple", "change_pct"):
+                    r.pop(k, None)
+                r["status"] = "active" if (r["kind"] == "entry" and r.get("filled_on")
+                                           and r["filled_on"] != day) else "pending"
+            if r.get("filled_on") == day:
+                r.pop("filled_on", None)
+                r.pop("fill_price", None)
+                r["status"] = "pending"
+            r["age"] = max(0, r.get("age", 0) - 1)
+            if r["issued_on"] < prev:
+                r["last_eval"] = prev
+            else:
+                r.pop("last_eval", None)
+            n += 1
+        keep.append(r)
+    tracker.records = keep
+    tracker.repairs.append(repair["tag"])
+    _logger.warning("[TRADE_LEVEL_REPAIR] %s — %d건", repair["tag"], n)
+    return n

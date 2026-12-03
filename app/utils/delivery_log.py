@@ -49,6 +49,32 @@ GRACE = timedelta(hours=12)
 LOOKBACK_DAYS = 7
 
 
+# 예비 실행(GitHub 예약)이 회차를 보낼 수 있는 마지막 시각(그날 기준).
+# 실측 2026-12-02~03: 예약이 19~22시간 밀려 도착했는데, 실행 시각의 '오늘' 회차를 보내
+# 저녁 결산이 18:28(정시 20:30 전, 시간외 거래량 확정 전)에, 아침 브리핑이 02:31(미국 장중)에
+# 나갔다. 정시 실행은 '이미 발송됨'으로 멈췄다. 예비 실행은 정시가 지난 회차만, 이 시각까지만
+# 맡는다 — 그보다 늦으면 다음 회차가 다룬다(누락은 find_missed가 따로 알린다).
+_FALLBACK_UNTIL = {"morning": (12, 0), "evening": (23, 59)}
+
+
+def fallback_slot(report_type: str, now: datetime) -> tuple[date, datetime, datetime]:
+    """예비 실행이 맡을 회차 — 지금 이전의 가장 최근 예정 시각.
+
+    반환: (회차 날짜, 예정 시각, 발송 가능 마지막 시각). 예약 요일은 워크플로 크론과 같다
+    (아침 월~토, 저녁 월~금 — 저녁의 국내 휴장일은 발행일 판정이 '이미 발송됨'으로 거른다).
+    """
+    at = _MORNING_AT if report_type == "morning" else _EVENING_AT
+    until = _FALLBACK_UNTIL[report_type]
+    d = now.date()
+    for _ in range(8):
+        slot_day = d.weekday() != 6 if report_type == "morning" else d.weekday() < 5
+        due = datetime(d.year, d.month, d.day, *at)
+        if slot_day and due <= now:
+            return d, due, datetime(d.year, d.month, d.day, *until)
+        d -= timedelta(days=1)
+    raise ValueError(f"예정 회차를 찾지 못함: {report_type} {now}")
+
+
 def _key(report_type: str, report_date: str) -> str:
     return f"{report_type}:{report_date}"
 
