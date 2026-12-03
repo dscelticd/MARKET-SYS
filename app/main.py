@@ -54,7 +54,8 @@ from app.engine.portfolio_analyzer import build_portfolio_summary
 from app.engine.trade_levels import build_trade_levels
 from app.engine.trade_level_tracker import TradeLevelTracker, exit_base_rate, undo_unfinished_session_evals
 from app.engine.accuracy_audit import audit, summary_lines, verdict as accuracy_verdict
-from app.engine.outlook import format_outlook_section, load_calibration
+from app.engine.outlook import format_outlook_section, load_calibration, outlook_rows
+from app.engine.outlook_tracker import OutlookTracker
 from app.engine.splits import SplitRegistry
 from app.collectors.theme_scanner import scan_theme_strength
 from app.collectors.calendar_collector import build_event_calendar, get_us_company_events
@@ -757,6 +758,7 @@ def run_pipeline(report_type: str, send_email: bool, force: bool = False,
         # 오늘 일봉으로 곧바로 "진입·손절"됐다고 잘못 집계되지 않는다.
         trade_levels: dict = {}
         trade_summary: dict = {}
+        lv_records: list[dict] = []
         try:
             lv_tracker = TradeLevelTracker()
             # 한 번만: 2026-12-03 02:24 예비 실행이 미국 12/2 장중 일봉으로 한 평가를 되돌린다
@@ -770,6 +772,7 @@ def run_pipeline(report_type: str, send_email: bool, force: bool = False,
             lv_tracker.annotate_signals(trade_levels)
             issued = lv_tracker.issue(trade_levels)
             lv_tracker.save()
+            lv_records = lv_tracker.records
             trade_summary = lv_tracker.summary()
             # 청산 신호 적중률은 같은 기간 '아무 날이나' 골랐을 때와 비교해야 의미가 있다
             done = [r for r in lv_tracker.records
@@ -790,6 +793,23 @@ def run_pipeline(report_type: str, send_email: bool, force: bool = False,
                         n_entry, n_alert, issued, evaluated)
         except Exception as e:
             logger.warning("[TRADE_LEVELS_ERROR] 참고 가격대 산출 실패 (무시하고 계속): %s", e)
+
+        # ── Step 4-2-3: 전망 채점 (로드맵 4단계) ──
+        # 지난 전망(80% 범위·손절선 도달 확률)을 이번 일봉으로 먼저 채점하고, 오늘 표에 나갈
+        # 손절선 확률을 기록한다. 아침 전망 섹션의 범위는 섹션을 붙일 때 표에 나간 값 그대로
+        # 기록한다. 보조 기능이라 실패해도 리포트는 나간다.
+        ol_tracker: OutlookTracker | None = None
+        ol_done: dict = {}
+        ol_issued = {"range": 0, "touch": 0}
+        ol_card: dict | None = None
+        try:
+            ol_tracker = OutlookTracker()
+            ol_done = ol_tracker.score(getattr(price_col, "bars", None) or {},
+                                       factor=split_registry.factor)
+            ol_issued["touch"] = ol_tracker.issue_touches(trade_levels, date_str)
+        except Exception as e:
+            logger.warning("[OUTLOOK_TRACK_ERROR] 전망 채점 실패 (무시하고 계속): %s", e)
+            ol_tracker = None
 
         # ── Step 4-3: 텔레그램 알림 (치명적 오류 + 등급 변화 + 품질 급락) ──
         if notifier.is_configured():
@@ -883,11 +903,15 @@ def run_pipeline(report_type: str, send_email: bool, force: bool = False,
         if report_type == "morning":
             try:
                 calibration = load_calibration()
+                rows = outlook_rows(stocks, price_data, target)
                 outlook = format_outlook_section(
                     stocks, price_data, target, company_events, calibration,
                     accuracy_verdict(accuracy_report) if accuracy_report else None, now_kst().date(),
+                    rows=rows,
                 )
                 report_content += outlook
+                if outlook and ol_tracker is not None:
+                    ol_issued["range"] = ol_tracker.issue_ranges(rows, date_str)
                 # 섹션이 실제로 붙었는지 공개 기록으로 확인할 수 있게 한 줄 남긴다
                 held = sum(1 for p in price_data.values() if "range" in (p.get("withheld") or []))
                 _gh_annotation("notice", f"전망 섹션 {'포함' if outlook else '없음'} — 범위 보류 {held} · "
@@ -896,6 +920,34 @@ def run_pipeline(report_type: str, send_email: bool, force: bool = False,
             except Exception as e:
                 logger.warning("[OUTLOOK_ERROR] 전망 섹션 작성 실패 (무시하고 계속): %s", e)
                 _gh_annotation("warning", f"전망 섹션 작성 실패: {e}")
+
+        # 전망 성적표 — 한 달에 한 번(그달 첫 아침 브리핑), 계산값 그대로 붙인다.
+        # 보냈다는 표시는 메일이 실제로 나간 뒤에 한다(Step 7).
+        if report_type == "morning" and ol_tracker is not None:
+            try:
+                if ol_tracker.card_due(date_str):
+                    history_all = tracker.get_all_history(days=3650)
+                    card_md, ol_card = ol_tracker.build_card(
+                        date_str, lv_records, load_calibration(),
+                        exit_base=lambda ids, start, end: exit_base_rate(
+                            history_all, ids, start, end, factor=split_registry.factor),
+                    )
+                    report_content += card_md
+            except Exception as e:
+                ol_card = None
+                logger.warning("[OUTLOOK_CARD_ERROR] 전망 성적표 작성 실패 (무시하고 계속): %s", e)
+                _gh_annotation("warning", f"전망 성적표 작성 실패: {e}")
+        if ol_tracker is not None:
+            try:
+                ol_tracker.save()
+                line = ol_tracker.summary_line(ol_issued["range"], ol_issued["touch"], ol_done)
+                if ol_card:
+                    line += f" / 성적표 포함({ol_card['from']}~{ol_card['through']})"
+                print(f"  {line}")
+                logger.info("[OUTLOOK_TRACK] %s", line)
+                _gh_annotation("notice", line)
+            except Exception as e:
+                logger.warning("[OUTLOOK_TRACK_ERROR] 전망 채점 기록 저장 실패 (무시하고 계속): %s", e)
 
         # ── Step 5-1: 금지 표현 사후 검증 ──
         # config의 forbidden_expressions가 정의만 되어 있고 아무도 호출하지 않아,
@@ -999,6 +1051,16 @@ def run_pipeline(report_type: str, send_email: bool, force: bool = False,
                         # 기록 실패가 발송 성공을 뒤집지는 않는다 — 다음 예비 실행이
                         # 중복 발송할 수 있다는 사실만 남긴다
                         logger.error("[DELIVERY_LOG_ERROR] 발송 기록 저장 실패: %s", e)
+                    # 성적표가 실제로 나갔다 — 들어간 기록을 표시해 다음 달에 다시 세지 않는다
+                    if ol_card and ol_tracker is not None:
+                        try:
+                            ol_tracker.commit_card(ol_card)
+                            ol_tracker.save()
+                            _gh_annotation("notice", f"전망 성적표 발송 — {ol_card['month']}"
+                                                     f" ({ol_card['from']}~{ol_card['through']},"
+                                                     f" 기록 {len(ol_card['ids'])}건)")
+                        except Exception as e:
+                            logger.error("[OUTLOOK_CARD_ERROR] 성적표 발송 표시 저장 실패: %s", e)
                 except Exception as e:
                     logger.error("[EMAIL_SEND_ERROR] 이메일 발송 실패: %s", e)
                     print(f"  ❌ 이메일 발송 실패: {e}")

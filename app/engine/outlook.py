@@ -13,6 +13,9 @@
     범위 = 현재가 × exp(∓ z·σ·√h),  z = 1.2816(정규분포 80%)
 범위의 '지난 2년 적중률'은 재구성 도구가 만든 config/outlook_calibration.json에서 읽는다
 (python -m app.engine.reconstruct --from-backup --publish). 이 파일이 없으면 적중률 없이 범위만 낸다.
+
+표에 나간 범위는 전망 채점(app/engine/outlook_tracker.py, 4단계)이 그대로 기록해 실제 일봉으로
+채점하고, 매달 첫 아침 브리핑에 성적표를 붙인다 — 그래서 표의 줄은 outlook_rows() 한 곳에서 만든다.
 """
 from __future__ import annotations
 
@@ -138,33 +141,57 @@ def _hit_line(cal: dict | None) -> list[str]:
     return lines
 
 
-def format_outlook_section(
-    stocks: list[dict], price_data: dict, target: dict, events: list[dict] | None,
-    calibration: dict | None, grade_verdict: str | None, today: date,
-) -> str:
-    """리포트 끝에 붙일 전망 섹션(마크다운). 계산값과 정해진 문장만 쓴다."""
-    ev = _events_by_stock(events, today)
+def outlook_rows(stocks: list[dict], price_data: dict, target: dict) -> list[dict]:
+    """전망 표의 줄 — 범위를 낸 종목(status "ok")과 내지 못한 이유(stale·withheld·short).
+
+    리포트 표와 전망 채점(outlook_tracker)이 같은 값을 쓰도록 한 곳에서 만든다 — 표에 나간
+    범위와 채점하는 범위가 어긋나면 채점이 의미를 잃는다.
+    """
     rows = []
     for s in stocks:
         sid = s["id"]
         p = price_data.get(sid)
         if not p or p.get("missing") or p.get("_mock") or not p.get("price"):
             continue
-        cur, is_etf = p.get("currency"), s.get("sector") == "ETF"
         want = target.get("kr_date" if sid.startswith("KR") else "us_date")
         sigma = p.get("sigma_60d")
+        row = {"stock_id": sid, "name": s.get("name", sid), "price": p["price"],
+               "currency": p.get("currency"), "is_etf": s.get("sector") == "ETF",
+               "data_date": p.get("data_date"), "sigma": sigma, "ranges": {}}
         if p.get("data_date") != want:
-            r5 = r20 = f"지연({p.get('data_date')})"
+            row["status"] = "stale"
         elif "range" in (p.get("withheld") or []):
-            r5 = r20 = "보류(일봉 빈 날)"
+            row["status"] = "withheld"
         elif not sigma:
-            r5 = r20 = "—(이력 부족)"
+            row["status"] = "short"
         else:
-            r5, r20 = (" ~ ".join(_fmt_price(x, cur, is_etf) for x in price_range(p["price"], sigma, h))
-                       for h in HORIZONS)
-        rows.append(f"| {s.get('name', sid)} | {_fmt_price(p['price'], cur, is_etf)} | {r5} | {r20} | "
-                    f"{' · '.join(ev.get(sid, [])) or ''} |")
-    if not rows:
+            row["status"] = "ok"
+            row["ranges"] = {h: price_range(p["price"], sigma, h) for h in HORIZONS}
+        rows.append(row)
+    return rows
+
+
+def format_outlook_section(
+    stocks: list[dict], price_data: dict, target: dict, events: list[dict] | None,
+    calibration: dict | None, grade_verdict: str | None, today: date,
+    rows: list[dict] | None = None,
+) -> str:
+    """리포트 끝에 붙일 전망 섹션(마크다운). 계산값과 정해진 문장만 쓴다.
+    rows — outlook_rows() 결과(채점 기록과 같은 값을 쓰려면 넘긴다). 없으면 여기서 만든다."""
+    ev = _events_by_stock(events, today)
+    reason = {"withheld": "보류(일봉 빈 날)", "short": "—(이력 부족)"}
+    lines = []
+    for row in (outlook_rows(stocks, price_data, target) if rows is None else rows):
+        cur, is_etf = row["currency"], row["is_etf"]
+        if row["status"] == "ok":
+            r5, r20 = (" ~ ".join(_fmt_price(x, cur, is_etf) for x in row["ranges"][h]) for h in HORIZONS)
+        elif row["status"] == "stale":
+            r5 = r20 = f"지연({row['data_date']})"
+        else:
+            r5 = r20 = reason[row["status"]]
+        lines.append(f"| {row['name']} | {_fmt_price(row['price'], cur, is_etf)} | {r5} | {r20} | "
+                     f"{' · '.join(ev.get(row['stock_id'], [])) or ''} |")
+    if not lines:
         return ""
 
     out = [
@@ -173,11 +200,13 @@ def format_outlook_section(
         " 맞았는지 함께 적습니다. 계산값 그대로이며 매매 지시가 아닙니다.", "",
         "| 종목 | 현재가 | 5거래일 범위 | 20거래일 범위 | 4주 안 일정 |",
         "|---|---|---|---|---|",
-        *rows, "",
+        *lines, "",
         "- 범위: 최근 60거래일 변동성으로 계산한 '80% 범위'(지금 가격에서 위아래 같은 비율).",
         *_hit_line(calibration),
         "- 실적 발표·배당락이 기간 안에 있으면 범위보다 크게 움직일 수 있습니다"
         " — 이 범위는 일정 효과를 따로 넣지 않았습니다. 일정은 야후 기준 예정일이며 미국 개별 종목만 있습니다.",
+        "- 표의 범위와 참고 가격대의 손절선 도달 확률은 기록해 두고 실제 일봉으로 채점합니다"
+        " — 성적표는 매달 첫 아침 브리핑에 붙습니다.",
         "",
     ]
     v = (calibration or {}).get("verdicts") or {}

@@ -460,6 +460,30 @@ def _truncate_to_target(hist, target_date: str):
     return hist.iloc[keep]
 
 
+def _bars_for_scoring(hist, provisional_low_date: str | None = None) -> dict:
+    """전망 채점(app/engine/outlook_tracker.py)에 넘길 일봉 — 날짜·저가·종가.
+
+    지표를 계산한 바로 그 창(대상일까지 확정된 마지막 HISTORY_BARS봉)이다. 저가가 비었거나
+    0 이하면 None(모름)으로 둔다. provisional_low_date 봉의 저가도 None — 공식 종가(info)로
+    만든 봉은 장중 저가가 없으면 종가로 채워져 있어, '손절선에 닿지 않음'을 결론 내는 데 쓰면
+    안 된다. 그 날은 다음 실행이 받는 일봉으로 다시 본다."""
+    dates: list[str] = []
+    lows: list[float | None] = []
+    closes: list[float] = []
+    if hist is None or "Close" not in getattr(hist, "columns", ()):
+        return {"dates": dates, "low": lows, "close": closes}
+    low_s = hist["Low"] if "Low" in hist.columns else [None] * len(hist)
+    for ix, c, lo in zip(hist.index, hist["Close"], low_s):
+        d = _extract_bar_date(ix)
+        if d is None or c is None or not (c == c) or c <= 0:
+            continue
+        ok_low = lo is not None and lo == lo and lo > 0 and d != provisional_low_date
+        dates.append(d)
+        lows.append(round(float(lo), 4) if ok_low else None)
+        closes.append(round(float(c), 4))
+    return {"dates": dates, "low": lows, "close": closes}
+
+
 def _missing_record(
     stock_id: str, ticker: str, name: str, currency: str,
     target_date: str | None, reason: str,
@@ -934,6 +958,8 @@ class PriceCollector:
         self.use_mock = os.getenv("USE_MOCK_DATA", "true").lower() == "true"
         # 마지막 수집에서 한 시장 전 종목에 똑같이 빠진 날 — 휴장일 달력 점검용
         self.calendar_suspects: dict[str, list[str]] = {}
+        # 마지막 수집의 종목별 일봉(날짜·저가·종가) — 전망 채점용. 리포트 JSON에는 넣지 않는다
+        self.bars: dict[str, dict] = {}
 
     def collect(
         self,
@@ -965,6 +991,7 @@ class PriceCollector:
             return self._collect_mock(stock_ids)
 
         result: dict[str, dict] = {}
+        self.bars = {}
 
         for sid in stock_ids:
             if sid not in YFINANCE_MAP:
@@ -1364,6 +1391,11 @@ class PriceCollector:
                             logger.debug("수급 데이터 수집 실패 (%s): %s → 없음으로 표시", sid, e)
                             investor_flow = {"_mock": True, "_failed": True}
 
+                try:     # 채점용 보조 자료 — 실패해도 이 종목 수집 결과는 그대로 둔다
+                    self.bars[sid] = _bars_for_scoring(
+                        hist, target_date if price_source == "info" else None)
+                except Exception as e:
+                    logger.warning("%s: 전망 채점용 일봉 정리 실패 (채점만 건너뜀): %s", sid, e)
                 result[sid] = {
                     "stock_id":      sid,
                     "ticker":        display_ticker,
