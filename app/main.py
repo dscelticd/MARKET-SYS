@@ -261,11 +261,41 @@ def attach_price_context(trade_levels: dict, price_data: dict) -> None:
                 lv["reason"] = note
 
 
+# GitHub은 한 단계(step)에 주석을 종류별로 처음 10개만 남기고 나머지는 버린다 — 실측 2026-12-03
+# 저녁: notice 12개 중 '참고 가격대 기록 복구'·'전망 채점'이 보이지 않았다. 종류별로 9개까지는
+# 바로 내고, 그 뒤는 모았다가 실행이 끝날 때(main) 남겨 둔 마지막 한 칸에 묶어 낸다.
+_ANNOTATION_CAP = 10
+_annotation_sent: dict[str, int] = {}
+_annotation_held: dict[str, list[str]] = {}
+
+
+def _escape_annotation(message: str) -> str:
+    """워크플로 명령 데이터 이스케이프 — %를 먼저 바꿔야 줄바꿈 표시(%0A)가 다시 바뀌지 않는다."""
+    return message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+
+
 def _gh_annotation(level: str, message: str) -> None:
     """GitHub Actions 실행 결과에 주석을 남긴다 — 로그는 로그인해야 보이고 7일 뒤
-    지워지지만, 주석은 실행 목록에서 바로 보인다. 로컬 실행에서는 아무것도 안 한다."""
-    if os.getenv("GITHUB_ACTIONS") == "true":
-        print(f"::{level}::{message}")
+    지워지지만, 주석은 실행 목록에서 바로 보인다. 로컬 실행에서는 아무것도 안 한다.
+    여러 줄 메시지도 주석 하나로 나간다."""
+    if os.getenv("GITHUB_ACTIONS") != "true":
+        return
+    sent = _annotation_sent.get(level, 0)
+    if sent < _ANNOTATION_CAP - 1:
+        _annotation_sent[level] = sent + 1
+        print(f"::{level}::{_escape_annotation(message)}")
+    else:
+        _annotation_held.setdefault(level, []).append(message)
+
+
+def _flush_held_annotations() -> None:
+    """상한 때문에 모아 둔 주석을 종류별로 하나에 묶어 낸다 — 버려지는 줄이 없게."""
+    for level, msgs in _annotation_held.items():
+        text = "\n".join([f"주석 {len(msgs)}건 묶음 — GitHub은 단계마다 종류별 "
+                          f"{_ANNOTATION_CAP}개까지만 남긴다", *msgs])
+        _annotation_sent[level] = _annotation_sent.get(level, 0) + 1
+        print(f"::{level}::{_escape_annotation(text)}")
+    _annotation_held.clear()
 
 
 def _report_missed_deliveries(notifier: TelegramNotifier) -> None:
@@ -746,10 +776,13 @@ def run_pipeline(report_type: str, send_email: bool, force: bool = False,
         accuracy_report: dict = {}
         try:
             accuracy_report = audit(tracker.get_all_history(days=3650), factor=split_registry.factor)
-            for line in summary_lines(accuracy_report):
+            acc_lines = summary_lines(accuracy_report)
+            for line in acc_lines:
                 print(f"  {line}")
                 logger.info("[ACCURACY_AUDIT] %s", line)
-                _gh_annotation("notice", line)
+            # 기간별 줄을 주석 하나에 — 줄마다 내면 매 실행 6칸을 써서 뒤쪽 주석이 상한에 걸렸다
+            if acc_lines:
+                _gh_annotation("notice", "\n".join(acc_lines))
         except Exception as e:
             logger.warning("[ACCURACY_AUDIT_ERROR] 정확도 점검 실패 (무시하고 계속): %s", e)
         factor_accuracy = accuracy_report
@@ -1135,8 +1168,11 @@ def main() -> None:
     _setup_logging()
     # GitHub이 예약(schedule)으로 띄운 실행은 예비 실행이다 — 정시 발송은 외부 스케줄러가 한다
     fallback = args.fallback or os.getenv("GITHUB_EVENT_NAME") == "schedule"
-    run_pipeline(report_type=args.report, send_email=args.send_email, force=args.force,
-                 fallback=fallback)
+    try:
+        run_pipeline(report_type=args.report, send_email=args.send_email, force=args.force,
+                     fallback=fallback)
+    finally:
+        _flush_held_annotations()      # 상한 때문에 모아 둔 주석 — 실패로 끝나도 낸다
 
 
 if __name__ == "__main__":
