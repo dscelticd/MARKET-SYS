@@ -41,8 +41,8 @@
       "target1": 135800.0,
       "risk_reward": 4.76,
       "status": "active",
-      "age": 13,
-      "last_eval": "2026-12-03",
+      "age": 14,
+      "last_eval": "2026-12-04",
       "filled_on": "2026-11-23",
       "fill_price": 0.0
     },
@@ -110,8 +110,8 @@
       "target1": 221000.0,
       "risk_reward": 8.57,
       "status": "active",
-      "age": 7,
-      "last_eval": "2026-12-03",
+      "age": 8,
+      "last_eval": "2026-12-04",
       "filled_on": "2026-11-25",
       "fill_price": 138100.0
     },
@@ -178,8 +178,8 @@
         "등급 하락(안전→주의)"
       ],
       "status": "pending",
-      "age": 6,
-      "last_eval": "2026-12-03"
+      "age": 7,
+      "last_eval": "2026-12-04"
     },
     {
       "stock_id": "KR_000660",
@@ -191,8 +191,8 @@
         "등급 하락(안전→주의)"
       ],
       "status": "pending",
-      "age": 6,
-      "last_eval": "2026-12-03"
+      "age": 7,
+      "last_eval": "2026-12-04"
     },
     {
       "stock_id": "KR_069500",
@@ -204,8 +204,8 @@
         "등급 하락(안전→주의)"
       ],
       "status": "pending",
-      "age": 6,
-      "last_eval": "2026-12-03"
+      "age": 7,
+      "last_eval": "2026-12-04"
     },
     {
       "stock_id": "US_QTUM",
@@ -247,9 +247,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 4,
+      "age": 5,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-03"
+      "last_eval": "2026-12-04"
     },
     {
       "stock_id": "KR_015760",
@@ -262,9 +262,9 @@
       "target1": 30550.0,
       "risk_reward": 3.83,
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-03"
+      "last_eval": "2026-12-04"
     },
     {
       "stock_id": "KR_138080",
@@ -277,9 +277,9 @@
       "target1": 30400.0,
       "risk_reward": 2.02,
       "status": "active",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-03",
+      "last_eval": "2026-12-04",
       "filled_on": "2026-12-01",
       "fill_price": 25400.0
     },
@@ -307,9 +307,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-03"
+      "last_eval": "2026-12-04"
     },
     {
       "stock_id": "US_SCHD",
@@ -335,9 +335,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 1,
+      "age": 2,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-03"
+      "last_eval": "2026-12-04"
     },
     {
       "stock_id": "KR_010120",
@@ -350,8 +350,9 @@
       "target1": 214000.0,
       "risk_reward": 4.55,
       "status": "pending",
-      "age": 0,
-      "logic": "d7aa7b389659"
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-04"
     },
     {
       "stock_id": "US_QQQ",
@@ -392,8 +393,9 @@
       "target1": 188200.0,
       "risk_reward": 2.4,
       "status": "pending",
-      "age": 0,
-      "logic": "d7aa7b389659"
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-04"
     },
     {
       "stock_id": "US_VST",
@@ -419,6 +421,46 @@
       "stop": 89.03,
       "target1": 225.92,
       "risk_reward": 10.62,
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "KR_005930",
+      "name": "삼성전자",
+      "kind": "exit",
+      "issued_on": "2026-12-04",
+      "price_at_signal": 188800.0,
+      "signals": [
+        "20일선(191,400원) 아래 마감",
+        "등급 하락(안전→보통)"
+      ],
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "KR_000660",
+      "name": "SK하이닉스",
+      "kind": "exit",
+      "issued_on": "2026-12-04",
+      "price_at_signal": 1253000.0,
+      "signals": [
+        "등급 하락(안전→보통)"
+      ],
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "KR_069500",
+      "name": "KODEX 200",
+      "kind": "exit",
+      "issued_on": "2026-12-04",
+      "price_at_signal": 82330.0,
+      "signals": [
+        "등급 하락(안전→보통)"
+      ],
       "status": "pending",
       "age": 0,
       "logic": "d7aa7b389659"
@@ -1993,27 +2035,37 @@
   ],
   "signal_state": {
     "KR_005930": {
-      "date": "2026-12-03",
-      "keys": [],
-      "since": {},
-      "prev": [
+      "date": "2026-12-04",
+      "keys": [
+        "ma20",
         "grade"
       ],
-      "prev_since": {
-        "grade": "2026-12-02"
-      }
+      "since": {
+        "ma20": "2026-12-04",
+        "grade": "2026-12-04"
+      },
+      "prev": [],
+      "prev_since": {}
     },
     "KR_000660": {
-      "date": "2026-12-03",
-      "keys": [],
-      "since": {},
+      "date": "2026-12-04",
+      "keys": [
+        "grade"
+      ],
+      "since": {
+        "grade": "2026-12-04"
+      },
       "prev": [],
       "prev_since": {}
     },
     "KR_069500": {
-      "date": "2026-12-03",
-      "keys": [],
-      "since": {},
+      "date": "2026-12-04",
+      "keys": [
+        "grade"
+      ],
+      "since": {
+        "grade": "2026-12-04"
+      },
       "prev": [],
       "prev_since": {}
     },
