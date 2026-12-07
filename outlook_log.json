@@ -46,7 +46,9 @@
    "level": 80600.0,
    "sigma": 0.034785,
    "prob": 0.6285,
-   "status": "open"
+   "status": "touched",
+   "resolved_on": "2026-12-07",
+   "low": 80450.0
   },
   {
    "kind": "touch",
@@ -61,7 +63,8 @@
    "level": 135700.0,
    "sigma": 0.055097,
    "prob": 0.6883,
-   "status": "open"
+   "status": "open",
+   "triggered_on": "2026-12-07"
   },
   {
    "kind": "touch",
@@ -1011,7 +1014,8 @@
    "level": 135200.0,
    "sigma": 0.055928,
    "prob": 0.6789,
-   "status": "open"
+   "status": "open",
+   "triggered_on": "2026-12-07"
   },
   {
    "kind": "touch",
@@ -1056,7 +1060,8 @@
    "level": 21800.0,
    "sigma": 0.064557,
    "prob": 0.699,
-   "status": "open"
+   "status": "open",
+   "triggered_on": "2026-12-07"
   },
   {
    "kind": "touch",
@@ -1756,6 +1761,141 @@
    "sigma": 0.073094,
    "lo": 57026.4682,
    "hi": 131814.0546,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "exit",
+   "stock_id": "KR_005930",
+   "name": "삼성전자",
+   "issued_on": "2026-12-07",
+   "report_date": "2026-12-07",
+   "price": 185500.0,
+   "start": 185500.0,
+   "level": 179700.0,
+   "sigma": 0.041238,
+   "prob": 0.8632,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "exit",
+   "stock_id": "KR_000660",
+   "name": "SK하이닉스",
+   "issued_on": "2026-12-07",
+   "report_date": "2026-12-07",
+   "price": 1234000.0,
+   "start": 1234000.0,
+   "level": 1140000.0,
+   "sigma": 0.052298,
+   "prob": 0.7348,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "exit",
+   "stock_id": "KR_069500",
+   "name": "KODEX 200",
+   "issued_on": "2026-12-07",
+   "report_date": "2026-12-07",
+   "price": 81760.0,
+   "start": 81760.0,
+   "level": 76890.0,
+   "sigma": 0.034734,
+   "prob": 0.6926,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "entry",
+   "stock_id": "KR_010120",
+   "name": "LS ELECTRIC",
+   "issued_on": "2026-12-07",
+   "report_date": "2026-12-07",
+   "price": 153000.0,
+   "start": 150000.0,
+   "level": 134800.0,
+   "sigma": 0.05584,
+   "prob": 0.6688,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "entry",
+   "stock_id": "KR_015760",
+   "name": "한국전력",
+   "issued_on": "2026-12-07",
+   "report_date": "2026-12-07",
+   "price": 25850.0,
+   "start": 24450.0,
+   "level": 23250.0,
+   "sigma": 0.024864,
+   "prob": 0.6508,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "entry",
+   "stock_id": "KR_066570",
+   "name": "LG전자",
+   "issued_on": "2026-12-07",
+   "report_date": "2026-12-07",
+   "price": 150100.0,
+   "start": 132650.0,
+   "level": 119900.0,
+   "sigma": 0.042585,
+   "prob": 0.5957,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "entry",
+   "stock_id": "KR_138080",
+   "name": "오이솔루션",
+   "issued_on": "2026-12-07",
+   "report_date": "2026-12-07",
+   "price": 25150.0,
+   "start": 24725.0,
+   "level": 21800.0,
+   "sigma": 0.064607,
+   "prob": 0.663,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "entry",
+   "stock_id": "KR_042700",
+   "name": "한미반도체",
+   "issued_on": "2026-12-07",
+   "report_date": "2026-12-07",
+   "price": 167500.0,
+   "start": 149350.0,
+   "level": 132200.0,
+   "sigma": 0.052868,
+   "prob": 0.6059,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "entry",
+   "stock_id": "KR_319660",
+   "name": "피에스케이",
+   "issued_on": "2026-12-07",
+   "report_date": "2026-12-07",
+   "price": 83000.0,
+   "start": 76200.0,
+   "level": 65600.0,
+   "sigma": 0.073227,
+   "prob": 0.6474,
    "status": "open"
   }
  ],
