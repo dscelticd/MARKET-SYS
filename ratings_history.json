@@ -66620,5 +66620,575 @@
         "generated_at": "2026-12-08T07:12:11.695712"
       }
     }
+  },
+  "2026-12-08_evening": {
+    "schema_version": "1.4",
+    "date": "2026-12-08",
+    "kr_date": "2026-12-08",
+    "us_date": "2026-12-07",
+    "run_date": "2026-12-08",
+    "report_type": "evening",
+    "generated_at": "2026-12-08T20:32:15.186300",
+    "is_trading_day": true,
+    "data_date": "2026-12-08",
+    "logic": {
+      "tag": "2026-11-27",
+      "fingerprint": "d7aa7b389659"
+    },
+    "grades": {
+      "KR_005930": "보통",
+      "KR_000660": "보통",
+      "KR_042700": "보통",
+      "KR_319660": "보통",
+      "KR_069500": "보통",
+      "KR_010120": "보통",
+      "KR_015760": "안전",
+      "KR_066570": "보통",
+      "US_QQQ": "보통",
+      "US_VOO": "보통",
+      "US_QTUM": "보통",
+      "US_VST": "보통",
+      "US_SCHD": "보통",
+      "TW_TSM": "주의",
+      "US_SNDK": "주의",
+      "US_NVDA": "보통",
+      "US_COHR": "보통",
+      "US_CIEN": "보통",
+      "KR_138080": "안전",
+      "US_SPCX": "보통"
+    },
+    "raw_grades": {
+      "KR_005930": "보통",
+      "KR_000660": "보통",
+      "KR_042700": "보통",
+      "KR_319660": "보통",
+      "KR_069500": "보통",
+      "KR_010120": "보통",
+      "KR_015760": "안전",
+      "KR_066570": "보통",
+      "US_QQQ": "보통",
+      "US_VOO": "보통",
+      "US_QTUM": "보통",
+      "US_VST": "보통",
+      "US_SCHD": "보통",
+      "TW_TSM": "주의",
+      "US_SNDK": "주의",
+      "US_NVDA": "보통",
+      "US_COHR": "보통",
+      "US_CIEN": "보통",
+      "KR_138080": "안전",
+      "US_SPCX": "보통"
+    },
+    "grade_capped": {
+      "KR_005930": false,
+      "KR_000660": false,
+      "KR_042700": false,
+      "KR_319660": false,
+      "KR_069500": false,
+      "KR_010120": false,
+      "KR_015760": false,
+      "KR_066570": false,
+      "US_QQQ": false,
+      "US_VOO": false,
+      "US_QTUM": false,
+      "US_VST": false,
+      "US_SCHD": false,
+      "TW_TSM": false,
+      "US_SNDK": false,
+      "US_NVDA": false,
+      "US_COHR": false,
+      "US_CIEN": false,
+      "KR_138080": false,
+      "US_SPCX": false
+    },
+    "cap_reasons": {
+      "KR_005930": "",
+      "KR_000660": "",
+      "KR_042700": "",
+      "KR_319660": "",
+      "KR_069500": "",
+      "KR_010120": "",
+      "KR_015760": "",
+      "KR_066570": "",
+      "US_QQQ": "",
+      "US_VOO": "",
+      "US_QTUM": "",
+      "US_VST": "",
+      "US_SCHD": "",
+      "TW_TSM": "",
+      "US_SNDK": "",
+      "US_NVDA": "",
+      "US_COHR": "",
+      "US_CIEN": "",
+      "KR_138080": "",
+      "US_SPCX": ""
+    },
+    "scores": {
+      "KR_005930": 45.5,
+      "KR_000660": 51.3,
+      "KR_042700": 49.2,
+      "KR_319660": 44.9,
+      "KR_069500": 53.9,
+      "KR_010120": 54.0,
+      "KR_015760": 55.5,
+      "KR_066570": 53.4,
+      "US_QQQ": 41.9,
+      "US_VOO": 43.4,
+      "US_QTUM": 45.6,
+      "US_VST": 53.9,
+      "US_SCHD": 49.7,
+      "TW_TSM": 31.8,
+      "US_SNDK": 34.0,
+      "US_NVDA": 36.0,
+      "US_COHR": 48.1,
+      "US_CIEN": 45.2,
+      "KR_138080": 65.3,
+      "US_SPCX": 41.1
+    },
+    "components": {
+      "KR_005930": {
+        "price_momentum": 60.1,
+        "news_sentiment": 43.3,
+        "macro_alignment": 20.0,
+        "sector_strength": 50.0,
+        "volume_signal": 40.0,
+        "technical_signal": 50.0,
+        "analyst_signal": 50.0
+      },
+      "KR_000660": {
+        "price_momentum": 86.5,
+        "news_sentiment": 30.0,
+        "macro_alignment": 20.0,
+        "sector_strength": 50.0,
+        "volume_signal": 50.0,
+        "technical_signal": 60.0,
+        "analyst_signal": 50.0
+      },
+      "KR_042700": {
+        "price_momentum": 76.1,
+        "news_sentiment": 30.0,
+        "macro_alignment": 20.0,
+        "sector_strength": 50.0,
+        "volume_signal": 50.0,
+        "technical_signal": 60.0,
+        "analyst_signal": 50.0
+      },
+      "KR_319660": {
+        "price_momentum": 47.0,
+        "news_sentiment": 50.0,
+        "macro_alignment": 20.0,
+        "sector_strength": 50.0,
+        "volume_signal": 50.0,
+        "technical_signal": 50.0,
+        "analyst_signal": 50.0
+      },
+      "KR_069500": {
+        "price_momentum": 72.8,
+        "news_sentiment": 60.0,
+        "macro_alignment": 32.0,
+        "sector_strength": 50.0,
+        "volume_signal": 40.0,
+        "technical_signal": 60.0,
+        "analyst_signal": 50.0
+      },
+      "KR_010120": {
+        "price_momentum": 53.2,
+        "news_sentiment": 80.0,
+        "macro_alignment": 32.0,
+        "sector_strength": 62.0,
+        "volume_signal": 40.0,
+        "technical_signal": 55.0,
+        "analyst_signal": 50.0
+      },
+      "KR_015760": {
+        "price_momentum": 93.5,
+        "news_sentiment": 40.0,
+        "macro_alignment": 32.0,
+        "sector_strength": 62.0,
+        "volume_signal": 50.0,
+        "technical_signal": 45.0,
+        "analyst_signal": 50.0
+      },
+      "KR_066570": {
+        "price_momentum": 66.6,
+        "news_sentiment": 60.0,
+        "macro_alignment": 32.0,
+        "sector_strength": 55.0,
+        "volume_signal": 40.0,
+        "technical_signal": 60.0,
+        "analyst_signal": 50.0
+      },
+      "US_QQQ": {
+        "price_momentum": 30.4,
+        "news_sentiment": 40.0,
+        "macro_alignment": 32.0,
+        "sector_strength": 50.0,
+        "volume_signal": 50.0,
+        "technical_signal": 50.0,
+        "analyst_signal": 50.0
+      },
+      "US_VOO": {
+        "price_momentum": 37.9,
+        "news_sentiment": 50.0,
+        "macro_alignment": 32.0,
+        "sector_strength": 50.0,
+        "volume_signal": 50.0,
+        "technical_signal": 40.0,
+        "analyst_signal": 50.0
+      },
+      "US_QTUM": {
+        "price_momentum": 19.0,
+        "news_sentiment": 70.0,
+        "macro_alignment": 32.0,
+        "sector_strength": 50.0,
+        "volume_signal": 50.0,
+        "technical_signal": 60.0,
+        "analyst_signal": 50.0
+      },
+      "US_VST": {
+        "price_momentum": 51.5,
+        "news_sentiment": 50.0,
+        "macro_alignment": 32.0,
+        "sector_strength": 62.0,
+        "volume_signal": 50.0,
+        "technical_signal": 60.0,
+        "analyst_signal": 80.0
+      },
+      "US_SCHD": {
+        "price_momentum": 41.6,
+        "news_sentiment": 60.0,
+        "macro_alignment": 32.0,
+        "sector_strength": 47.0,
+        "volume_signal": 50.0,
+        "technical_signal": 70.0,
+        "analyst_signal": 50.0
+      },
+      "TW_TSM": {
+        "price_momentum": 0,
+        "news_sentiment": 30.0,
+        "macro_alignment": 20.0,
+        "sector_strength": 50.0,
+        "volume_signal": 38.0,
+        "technical_signal": 40.0,
+        "analyst_signal": 70.0
+      },
+      "US_SNDK": {
+        "price_momentum": 0,
+        "news_sentiment": 30.0,
+        "macro_alignment": 20.0,
+        "sector_strength": 50.0,
+        "volume_signal": 50.0,
+        "technical_signal": 40.0,
+        "analyst_signal": 80.0
+      },
+      "US_NVDA": {
+        "price_momentum": 0,
+        "news_sentiment": 40.0,
+        "macro_alignment": 20.0,
+        "sector_strength": 50.0,
+        "volume_signal": 50.0,
+        "technical_signal": 47.0,
+        "analyst_signal": 75.0
+      },
+      "US_COHR": {
+        "price_momentum": 22.6,
+        "news_sentiment": 50.0,
+        "macro_alignment": 32.0,
+        "sector_strength": 65.0,
+        "volume_signal": 50.0,
+        "technical_signal": 60.0,
+        "analyst_signal": 75.0
+      },
+      "US_CIEN": {
+        "price_momentum": 15.8,
+        "news_sentiment": 40.0,
+        "macro_alignment": 32.0,
+        "sector_strength": 65.0,
+        "volume_signal": 50.0,
+        "technical_signal": 60.0,
+        "analyst_signal": 75.0
+      },
+      "KR_138080": {
+        "price_momentum": 100,
+        "news_sentiment": 83.3,
+        "macro_alignment": 32.0,
+        "sector_strength": 65.0,
+        "volume_signal": 50.0,
+        "technical_signal": 55.0,
+        "analyst_signal": 50.0
+      },
+      "US_SPCX": {
+        "price_momentum": 13.9,
+        "news_sentiment": 50.0,
+        "macro_alignment": 32.0,
+        "sector_strength": 50.0,
+        "volume_signal": 50.0,
+        "technical_signal": 40.0,
+        "analyst_signal": 75.0
+      }
+    },
+    "risk_scores": {
+      "KR_005930": 57.0,
+      "KR_000660": 64.0,
+      "KR_042700": 64.0,
+      "KR_319660": 50.0,
+      "KR_069500": 50.0,
+      "KR_010120": 50.0,
+      "KR_015760": 57.0,
+      "KR_066570": 57.0,
+      "US_QQQ": 67.0,
+      "US_VOO": 50.0,
+      "US_QTUM": 60.0,
+      "US_VST": 50.0,
+      "US_SCHD": 50.0,
+      "TW_TSM": 84.0,
+      "US_SNDK": 84.0,
+      "US_NVDA": 77.0,
+      "US_COHR": 60.0,
+      "US_CIEN": 67.0,
+      "KR_138080": 50.0,
+      "US_SPCX": 60.0
+    },
+    "data_confidence": {
+      "KR_005930": 100,
+      "KR_000660": 100,
+      "KR_042700": 100,
+      "KR_319660": 85.0,
+      "KR_069500": 100,
+      "KR_010120": 100,
+      "KR_015760": 100,
+      "KR_066570": 100,
+      "US_QQQ": 100,
+      "US_VOO": 100,
+      "US_QTUM": 100,
+      "US_VST": 100,
+      "US_SCHD": 100,
+      "TW_TSM": 100,
+      "US_SNDK": 100,
+      "US_NVDA": 100,
+      "US_COHR": 85.0,
+      "US_CIEN": 100,
+      "KR_138080": 94.0,
+      "US_SPCX": 100
+    },
+    "closing_prices": {
+      "KR_005930": 187000.0,
+      "KR_000660": 1270000.0,
+      "KR_069500": 83250.0,
+      "KR_010120": 153400.0,
+      "KR_015760": 26750.0,
+      "KR_066570": 152100.0,
+      "US_QQQ": 644.16,
+      "US_VOO": 662.89,
+      "US_QTUM": 125.18,
+      "US_VST": 129.21,
+      "US_SCHD": 35.47,
+      "TW_TSM": 340.8,
+      "US_SNDK": 90.83,
+      "US_NVDA": 130.87,
+      "US_COHR": 238.95,
+      "US_CIEN": 270.39,
+      "KR_138080": 27050.0,
+      "US_SPCX": 128.2,
+      "KR_042700": 171000.0,
+      "KR_319660": 82800.0
+    },
+    "price_changes": {
+      "KR_005930": 0.81,
+      "KR_000660": 2.92,
+      "KR_069500": 1.82,
+      "KR_010120": 0.26,
+      "KR_015760": 3.48,
+      "KR_066570": 1.33,
+      "US_QQQ": -1.57,
+      "US_VOO": -0.97,
+      "US_QTUM": -2.48,
+      "US_VST": 0.12,
+      "US_SCHD": -0.67,
+      "TW_TSM": -4.91,
+      "US_SNDK": -11.35,
+      "US_NVDA": -5.72,
+      "US_COHR": -2.19,
+      "US_CIEN": -2.74,
+      "KR_138080": 7.55,
+      "US_SPCX": -2.89,
+      "KR_042700": 2.09,
+      "KR_319660": -0.24
+    },
+    "volumes": {
+      "KR_005930": 12428867,
+      "KR_000660": 3214110,
+      "KR_069500": 15872326,
+      "KR_010120": 685485,
+      "KR_015760": 2252680,
+      "KR_066570": 490513,
+      "US_QQQ": 39286000,
+      "US_VOO": 11284100,
+      "US_QTUM": 349900,
+      "US_VST": 4549600,
+      "US_SCHD": 27075400,
+      "TW_TSM": 20349300,
+      "US_SNDK": 117175200,
+      "US_NVDA": 328936700,
+      "US_COHR": 7477300,
+      "US_CIEN": 2545000,
+      "KR_138080": 285393,
+      "US_SPCX": 84370000,
+      "KR_042700": 489941,
+      "KR_319660": 251038
+    },
+    "price_dates": {
+      "KR_005930": "2026-12-08",
+      "KR_000660": "2026-12-08",
+      "KR_069500": "2026-12-08",
+      "KR_010120": "2026-12-08",
+      "KR_015760": "2026-12-08",
+      "KR_066570": "2026-12-08",
+      "US_QQQ": "2026-12-07",
+      "US_VOO": "2026-12-07",
+      "US_QTUM": "2026-12-07",
+      "US_VST": "2026-12-07",
+      "US_SCHD": "2026-12-07",
+      "TW_TSM": "2026-12-07",
+      "US_SNDK": "2026-12-07",
+      "US_NVDA": "2026-12-07",
+      "US_COHR": "2026-12-07",
+      "US_CIEN": "2026-12-07",
+      "KR_138080": "2026-12-08",
+      "US_SPCX": "2026-12-07",
+      "KR_042700": "2026-12-08",
+      "KR_319660": "2026-12-08"
+    },
+    "bar_gaps": {},
+    "top_news": {
+      "KR_005930": {
+        "headline": "목표가 반토막에도 삼성전자 담은 초고수 [주식 초고수는 지금]",
+        "sentiment": 0.0,
+        "source": "매일경제"
+      },
+      "KR_000660": {
+        "headline": "“SK하이닉스 -50% 물렸다”는 서동주…존 리 “50% 할인된 것”",
+        "sentiment": 0.0,
+        "source": "디지털데일리"
+      },
+      "KR_069500": {
+        "headline": "삼성운용, 만기매칭형 회사채 ETF 2종 합산 순자산 1조원 돌파",
+        "sentiment": 1.0,
+        "source": "FETV"
+      },
+      "KR_010120": {
+        "headline": "[리포트 브리핑]LS ELECTRIC, '실적 추정치 상향은 이제 시작' 목표가 300,000원 - 유안타증권",
+        "sentiment": 1.0,
+        "source": "뉴스핌"
+      },
+      "KR_015760": {
+        "headline": "[속보] 하남시 동서울변환소 증설사업 합의안 주민투표 '부결'",
+        "sentiment": 0.0,
+        "source": "뉴스핌"
+      },
+      "KR_066570": {
+        "headline": "中 BOE, LG전자 TV 사업 인수설 공식 부인…\"논의한 적 없다\"",
+        "sentiment": 0.0,
+        "source": "뉴스핌"
+      },
+      "KR_138080": {
+        "headline": "CS 주가 21% 폭등… 오이솔루션·인텔리안테크도 통신 인프라 기대",
+        "sentiment": 1.0,
+        "source": "핀포인트뉴스"
+      },
+      "KR_042700": {
+        "headline": "한미반도체 주가 하락 중",
+        "sentiment": -1.0,
+        "source": "아시아뉴스통신"
+      },
+      "US_QQQ": {
+        "headline": "Beyond Tech, 4 ETF Areas Hovering Around a 52-Week High",
+        "sentiment": 0.0,
+        "source": "Nasdaq"
+      },
+      "US_VOO": {
+        "headline": "If You'd Invested $5,000 in the Vanguard S&P 500 ETF (VOO) in 2016, Here's What You'd Have Today",
+        "sentiment": 0.0,
+        "source": "Nasdaq"
+      },
+      "US_QTUM": {
+        "headline": "Defiance Quantum Etf (QTUM) Stock Price | Quotes & News",
+        "sentiment": 0.0,
+        "source": "Moomoo"
+      },
+      "US_VST": {
+        "headline": "Vistra Corp. (VST) stock price, news, quote and history",
+        "sentiment": 0.0,
+        "source": "Yahoo Finance Singapore"
+      },
+      "US_SCHD": {
+        "headline": "The 1 Dividend ETF I'm Buying in 2027 and Holding for Decades",
+        "sentiment": 0.0,
+        "source": "The Motley Fool"
+      },
+      "TW_TSM": {
+        "headline": "TSMC: The Risks Are Piling Up, Literally",
+        "sentiment": 0.0,
+        "source": "Seeking Alpha"
+      },
+      "US_SNDK": {
+        "headline": "Sandisk Stock Tops an Unwanted List and Is Primed for More Volatility.",
+        "sentiment": 0.0,
+        "source": "Barron's"
+      },
+      "US_NVDA": {
+        "headline": "Why Nvidia Stock Is Finding Overnight Trading a New Catalyst",
+        "sentiment": 0.0,
+        "source": "Barron's"
+      },
+      "US_CIEN": {
+        "headline": "How Upcoming Earnings Will Impact Ciena Stock",
+        "sentiment": 0.0,
+        "source": "Yahoo Finance"
+      },
+      "US_SPCX": {
+        "headline": "Your Child Could Get Free SpaceX Stock This Month. Here’s How to Make Sure Their Trump Account Qualifies.",
+        "sentiment": 0.0,
+        "source": "Nasdaq"
+      }
+    },
+    "data_quality": {
+      "price": {
+        "total": 20,
+        "real": 20,
+        "mock": 0,
+        "missing": [],
+        "stale": [],
+        "gaps": [],
+        "holes": [],
+        "status": "정상"
+      },
+      "news": {
+        "total": 88,
+        "unique": 86,
+        "duplicates_removed": 2,
+        "avg_per_stock": 4.4,
+        "covered_stocks": 18,
+        "status": "정상"
+      },
+      "macro": {
+        "is_mock": false,
+        "basis": "yfinance 실제 데이터",
+        "fields_present": 5,
+        "fields_total": 5,
+        "status": "정상"
+      },
+      "disclosures": {
+        "connected": true
+      },
+      "overall": {
+        "confidence": 100.0,
+        "status": "높음",
+        "issues": [],
+        "critical_data_error": false,
+        "critical_error_reasons": [],
+        "generated_at": "2026-12-08T20:32:15.168253"
+      }
+    }
   }
 }
