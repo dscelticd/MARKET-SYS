@@ -11,8 +11,8 @@
       "target1": 368.24,
       "risk_reward": 3.87,
       "status": "active",
-      "age": 18,
-      "last_eval": "2026-12-09",
+      "age": 19,
+      "last_eval": "2026-12-10",
       "filled_on": "2026-11-20",
       "fill_price": 239.59
     },
@@ -43,8 +43,8 @@
       "target1": 246.9,
       "risk_reward": 2.62,
       "status": "pending",
-      "age": 16,
-      "last_eval": "2026-12-09"
+      "age": 17,
+      "last_eval": "2026-12-10"
     },
     {
       "stock_id": "KR_066570",
@@ -73,26 +73,9 @@
       "target1": 135.74,
       "risk_reward": 2.42,
       "status": "pending",
-      "age": 8,
+      "age": 9,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-09"
-    },
-    {
-      "stock_id": "TW_TSM",
-      "name": "TSMC",
-      "kind": "entry",
-      "issued_on": "2026-11-27",
-      "entry_low": 351.19,
-      "entry_high": 353.34,
-      "stop": 327.19,
-      "target1": 416.8,
-      "risk_reward": 2.57,
-      "status": "active",
-      "age": 8,
-      "logic": "d7aa7b389659",
-      "last_eval": "2026-12-09",
-      "filled_on": "2026-12-07",
-      "fill_price": 342.9700012207031
+      "last_eval": "2026-12-10"
     },
     {
       "stock_id": "KR_069500",
@@ -150,9 +133,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 7,
+      "age": 8,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-09"
+      "last_eval": "2026-12-10"
     },
     {
       "stock_id": "KR_069500",
@@ -178,9 +161,9 @@
         "20일선($35.35) 아래 마감"
       ],
       "status": "pending",
-      "age": 6,
+      "age": 7,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-09"
+      "last_eval": "2026-12-10"
     },
     {
       "stock_id": "KR_005930",
@@ -223,9 +206,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 5,
+      "age": 6,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-09"
+      "last_eval": "2026-12-10"
     },
     {
       "stock_id": "US_NVDA",
@@ -237,9 +220,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 5,
+      "age": 6,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-09"
+      "last_eval": "2026-12-10"
     },
     {
       "stock_id": "KR_042700",
@@ -309,9 +292,9 @@
         "20일선($659.77) 아래 마감"
       ],
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-09"
+      "last_eval": "2026-12-10"
     },
     {
       "stock_id": "US_VOO",
@@ -323,9 +306,9 @@
         "20일선($674.84) 아래 마감"
       ],
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-09"
+      "last_eval": "2026-12-10"
     },
     {
       "stock_id": "US_SCHD",
@@ -337,9 +320,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-09"
+      "last_eval": "2026-12-10"
     },
     {
       "stock_id": "US_SPCX",
@@ -352,9 +335,9 @@
       "target1": 147.6,
       "risk_reward": 1.85,
       "status": "active",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-09",
+      "last_eval": "2026-12-10",
       "filled_on": "2026-12-07",
       "fill_price": 131.64500427246094
     },
@@ -369,9 +352,9 @@
       "target1": 136.73,
       "risk_reward": 2.8,
       "status": "pending",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-09"
+      "last_eval": "2026-12-10"
     },
     {
       "stock_id": "US_SNDK",
@@ -384,9 +367,9 @@
       "target1": 225.92,
       "risk_reward": 10.74,
       "status": "pending",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-09"
+      "last_eval": "2026-12-10"
     },
     {
       "stock_id": "US_NVDA",
@@ -398,9 +381,9 @@
         "등급 하락(보통→주의)"
       ],
       "status": "pending",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-09"
+      "last_eval": "2026-12-10"
     },
     {
       "stock_id": "KR_000660",
@@ -440,8 +423,97 @@
         "20일선($35.31) 아래 마감"
       ],
       "status": "pending",
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-10"
+    },
+    {
+      "stock_id": "US_QQQ",
+      "name": "Invesco QQQ",
+      "kind": "exit",
+      "issued_on": "2026-12-10",
+      "price_at_signal": 632.6,
+      "signals": [
+        "추적 손절선($635.48) 이탈"
+      ],
+      "status": "pending",
       "age": 0,
       "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "US_VOO",
+      "name": "Vanguard S&P500 ETF",
+      "kind": "exit",
+      "issued_on": "2026-12-10",
+      "price_at_signal": 646.73,
+      "signals": [
+        "추적 손절선($660.69) 이탈"
+      ],
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "US_SCHD",
+      "name": "Schwab US Dividend ETF",
+      "kind": "exit",
+      "issued_on": "2026-12-10",
+      "price_at_signal": 34.35,
+      "signals": [
+        "추적 손절선($34.39) 이탈",
+        "20일선($34.98) 아래 마감",
+        "저항 구간 도달(남은 여력 +0.9%)"
+      ],
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "TW_TSM",
+      "name": "TSMC",
+      "kind": "entry",
+      "issued_on": "2026-12-10",
+      "entry_low": 318.48,
+      "entry_high": 324.26,
+      "stop": 297.16,
+      "target1": 381.87,
+      "risk_reward": 2.5,
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "US_NVDA",
+      "name": "NVIDIA",
+      "kind": "exit",
+      "issued_on": "2026-12-10",
+      "price_at_signal": 125.57,
+      "signals": [
+        "등급 하락(안전→보통)"
+      ],
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "TW_TSM",
+      "name": "TSMC",
+      "kind": "entry",
+      "issued_on": "2026-11-27",
+      "entry_low": 351.19,
+      "entry_high": 353.34,
+      "stop": 327.19,
+      "target1": 416.8,
+      "risk_reward": 2.57,
+      "status": "loss",
+      "age": 9,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-10",
+      "filled_on": "2026-12-07",
+      "fill_price": 342.9700012207031,
+      "resolved_on": "2026-12-10",
+      "exit_price": 327.19,
+      "r_multiple": -1.0
     },
     {
       "stock_id": "US_QQQ",
@@ -2256,11 +2328,13 @@
       }
     },
     "US_QQQ": {
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "keys": [
+        "trail",
         "ma20"
       ],
       "since": {
+        "trail": "2026-12-10",
         "ma20": "2026-12-04"
       },
       "prev": [
@@ -2271,11 +2345,13 @@
       }
     },
     "US_VOO": {
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "keys": [
+        "trail",
         "ma20"
       ],
       "since": {
+        "trail": "2026-12-10",
         "ma20": "2026-12-04"
       },
       "prev": [
@@ -2286,21 +2362,31 @@
       }
     },
     "US_SCHD": {
-      "date": "2026-12-09",
-      "keys": [],
-      "since": {},
+      "date": "2026-12-10",
+      "keys": [
+        "trail",
+        "ma20",
+        "resistance"
+      ],
+      "since": {
+        "trail": "2026-12-10",
+        "ma20": "2026-12-10",
+        "resistance": "2026-12-10"
+      },
       "prev": [],
       "prev_since": {}
     },
     "US_NVDA": {
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "keys": [
         "trail",
-        "ma20"
+        "ma20",
+        "grade"
       ],
       "since": {
         "trail": null,
-        "ma20": null
+        "ma20": null,
+        "grade": "2026-12-10"
       },
       "prev": [
         "trail",
