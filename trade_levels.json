@@ -1,22 +1,6 @@
 {
   "records": [
     {
-      "stock_id": "US_CIEN",
-      "name": "Ciena",
-      "kind": "entry",
-      "issued_on": "2026-11-12",
-      "entry_low": 225.57,
-      "entry_high": 239.59,
-      "stop": 197.53,
-      "target1": 368.24,
-      "risk_reward": 3.87,
-      "status": "active",
-      "age": 19,
-      "last_eval": "2026-12-10",
-      "filled_on": "2026-11-20",
-      "fill_price": 239.59
-    },
-    {
       "stock_id": "KR_319660",
       "name": "피에스케이",
       "kind": "entry",
@@ -43,8 +27,8 @@
       "target1": 246.9,
       "risk_reward": 2.62,
       "status": "pending",
-      "age": 17,
-      "last_eval": "2026-12-10"
+      "age": 18,
+      "last_eval": "2026-12-11"
     },
     {
       "stock_id": "KR_066570",
@@ -73,9 +57,9 @@
       "target1": 135.74,
       "risk_reward": 2.42,
       "status": "pending",
-      "age": 9,
+      "age": 10,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-10"
+      "last_eval": "2026-12-11"
     },
     {
       "stock_id": "KR_015760",
@@ -119,9 +103,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 8,
+      "age": 9,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-10"
+      "last_eval": "2026-12-11"
     },
     {
       "stock_id": "KR_069500",
@@ -147,9 +131,9 @@
         "20일선($35.35) 아래 마감"
       ],
       "status": "pending",
-      "age": 7,
+      "age": 8,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-10"
+      "last_eval": "2026-12-11"
     },
     {
       "stock_id": "KR_005930",
@@ -192,9 +176,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 6,
+      "age": 7,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-10"
+      "last_eval": "2026-12-11"
     },
     {
       "stock_id": "US_NVDA",
@@ -206,9 +190,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 6,
+      "age": 7,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-10"
+      "last_eval": "2026-12-11"
     },
     {
       "stock_id": "KR_042700",
@@ -278,9 +262,9 @@
         "20일선($659.77) 아래 마감"
       ],
       "status": "pending",
-      "age": 4,
+      "age": 5,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-10"
+      "last_eval": "2026-12-11"
     },
     {
       "stock_id": "US_VOO",
@@ -292,9 +276,9 @@
         "20일선($674.84) 아래 마감"
       ],
       "status": "pending",
-      "age": 4,
+      "age": 5,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-10"
+      "last_eval": "2026-12-11"
     },
     {
       "stock_id": "US_SCHD",
@@ -306,9 +290,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 4,
+      "age": 5,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-10"
+      "last_eval": "2026-12-11"
     },
     {
       "stock_id": "US_SPCX",
@@ -321,9 +305,9 @@
       "target1": 147.6,
       "risk_reward": 1.85,
       "status": "active",
-      "age": 4,
+      "age": 5,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-10",
+      "last_eval": "2026-12-11",
       "filled_on": "2026-12-07",
       "fill_price": 131.64500427246094
     },
@@ -338,9 +322,9 @@
       "target1": 136.73,
       "risk_reward": 2.8,
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-10"
+      "last_eval": "2026-12-11"
     },
     {
       "stock_id": "US_SNDK",
@@ -353,9 +337,9 @@
       "target1": 225.92,
       "risk_reward": 10.74,
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-10"
+      "last_eval": "2026-12-11"
     },
     {
       "stock_id": "US_NVDA",
@@ -367,9 +351,9 @@
         "등급 하락(보통→주의)"
       ],
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-10"
+      "last_eval": "2026-12-11"
     },
     {
       "stock_id": "KR_000660",
@@ -409,9 +393,9 @@
         "20일선($35.31) 아래 마감"
       ],
       "status": "pending",
-      "age": 1,
+      "age": 2,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-10"
+      "last_eval": "2026-12-11"
     },
     {
       "stock_id": "US_QQQ",
@@ -423,8 +407,9 @@
         "추적 손절선($635.48) 이탈"
       ],
       "status": "pending",
-      "age": 0,
-      "logic": "d7aa7b389659"
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-11"
     },
     {
       "stock_id": "US_VOO",
@@ -436,8 +421,9 @@
         "추적 손절선($660.69) 이탈"
       ],
       "status": "pending",
-      "age": 0,
-      "logic": "d7aa7b389659"
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-11"
     },
     {
       "stock_id": "US_SCHD",
@@ -451,8 +437,9 @@
         "저항 구간 도달(남은 여력 +0.9%)"
       ],
       "status": "pending",
-      "age": 0,
-      "logic": "d7aa7b389659"
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-11"
     },
     {
       "stock_id": "TW_TSM",
@@ -464,9 +451,12 @@
       "stop": 297.16,
       "target1": 381.87,
       "risk_reward": 2.5,
-      "status": "pending",
-      "age": 0,
-      "logic": "d7aa7b389659"
+      "status": "active",
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-11",
+      "filled_on": "2026-12-11",
+      "fill_price": 323.2099914550781
     },
     {
       "stock_id": "US_NVDA",
@@ -478,8 +468,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 0,
-      "logic": "d7aa7b389659"
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-11"
     },
     {
       "stock_id": "KR_005930",
@@ -522,6 +513,39 @@
       "status": "pending",
       "age": 0,
       "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "US_CIEN",
+      "name": "Ciena",
+      "kind": "entry",
+      "issued_on": "2026-12-11",
+      "entry_low": 225.57,
+      "entry_high": 236.37,
+      "stop": 203.97,
+      "target1": 303.25,
+      "risk_reward": 2.68,
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "US_CIEN",
+      "name": "Ciena",
+      "kind": "entry",
+      "issued_on": "2026-11-12",
+      "entry_low": 225.57,
+      "entry_high": 239.59,
+      "stop": 197.53,
+      "target1": 368.24,
+      "risk_reward": 3.87,
+      "status": "expired_open",
+      "age": 20,
+      "last_eval": "2026-12-11",
+      "filled_on": "2026-11-20",
+      "fill_price": 239.59,
+      "resolved_on": "2026-12-11",
+      "exit_price": 243.00999450683594,
+      "r_multiple": 0.08
     },
     {
       "stock_id": "KR_069500",
@@ -2338,13 +2362,11 @@
       "date": "2026-12-11",
       "keys": [
         "trail",
-        "ma20",
-        "grade"
+        "ma20"
       ],
       "since": {
         "trail": "2026-12-11",
-        "ma20": "2026-12-04",
-        "grade": "2026-12-11"
+        "ma20": "2026-12-04"
       },
       "prev": [
         "ma20"
@@ -2356,12 +2378,10 @@
     "KR_000660": {
       "date": "2026-12-11",
       "keys": [
-        "ma20",
-        "grade"
+        "ma20"
       ],
       "since": {
-        "ma20": "2026-12-11",
-        "grade": "2026-12-11"
+        "ma20": "2026-12-11"
       },
       "prev": [],
       "prev_since": {}
@@ -2369,18 +2389,16 @@
     "KR_069500": {
       "date": "2026-12-11",
       "keys": [
-        "ma20",
-        "grade"
+        "ma20"
       ],
       "since": {
-        "ma20": "2026-12-11",
-        "grade": "2026-12-11"
+        "ma20": "2026-12-11"
       },
       "prev": [],
       "prev_since": {}
     },
     "US_QQQ": {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "keys": [
         "trail",
         "ma20"
@@ -2390,14 +2408,16 @@
         "ma20": "2026-12-04"
       },
       "prev": [
+        "trail",
         "ma20"
       ],
       "prev_since": {
+        "trail": "2026-12-10",
         "ma20": "2026-12-04"
       }
     },
     "US_VOO": {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "keys": [
         "trail",
         "ma20"
@@ -2407,46 +2427,54 @@
         "ma20": "2026-12-04"
       },
       "prev": [
+        "trail",
         "ma20"
       ],
       "prev_since": {
+        "trail": "2026-12-10",
         "ma20": "2026-12-04"
       }
     },
     "US_SCHD": {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "keys": [
+        "trail",
+        "ma20"
+      ],
+      "since": {
+        "trail": "2026-12-10",
+        "ma20": "2026-12-10"
+      },
+      "prev": [
         "trail",
         "ma20",
         "resistance"
       ],
-      "since": {
+      "prev_since": {
         "trail": "2026-12-10",
         "ma20": "2026-12-10",
         "resistance": "2026-12-10"
-      },
-      "prev": [],
-      "prev_since": {}
+      }
     },
     "US_NVDA": {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "keys": [
+        "trail",
+        "ma20"
+      ],
+      "since": {
+        "trail": null,
+        "ma20": null
+      },
+      "prev": [
         "trail",
         "ma20",
         "grade"
       ],
-      "since": {
+      "prev_since": {
         "trail": null,
         "ma20": null,
         "grade": "2026-12-10"
-      },
-      "prev": [
-        "trail",
-        "ma20"
-      ],
-      "prev_since": {
-        "trail": null,
-        "ma20": null
       }
     }
   },
