@@ -70534,9 +70534,9 @@
     "date": "2026-12-11",
     "kr_date": "2026-12-11",
     "us_date": "2026-12-11",
-    "run_date": "2026-12-12",
+    "run_date": "2026-12-14",
     "report_type": "morning",
-    "generated_at": "2026-12-12T07:12:08.573628",
+    "generated_at": "2026-12-14T07:11:53.594372",
     "is_trading_day": true,
     "data_date": "2026-12-11",
     "logic": {
@@ -70637,18 +70637,18 @@
       "KR_042700": 46.6,
       "KR_319660": 42.5,
       "KR_069500": 38.8,
-      "KR_010120": 46.6,
-      "KR_015760": 47.5,
-      "KR_066570": 40.8,
-      "US_QQQ": 53.1,
-      "US_VOO": 46.1,
-      "US_QTUM": 50.1,
+      "KR_010120": 45.5,
+      "KR_015760": 46.0,
+      "KR_066570": 39.3,
+      "US_QQQ": 51.6,
+      "US_VOO": 43.1,
+      "US_QTUM": 53.1,
       "US_VST": 43.6,
-      "US_SCHD": 44.5,
-      "TW_TSM": 60.4,
-      "US_SNDK": 57.2,
+      "US_SCHD": 47.5,
+      "TW_TSM": 63.4,
+      "US_SNDK": 60.2,
       "US_NVDA": 61.6,
-      "US_COHR": 69.0,
+      "US_COHR": 66.0,
       "US_CIEN": 66.4,
       "KR_138080": 50.7,
       "US_SPCX": 67.1
@@ -70701,7 +70701,7 @@
       },
       "KR_010120": {
         "price_momentum": 0,
-        "news_sentiment": 70.0,
+        "news_sentiment": 62.5,
         "macro_alignment": 57.0,
         "sector_strength": 62.0,
         "volume_signal": 50.0,
@@ -70710,7 +70710,7 @@
       },
       "KR_015760": {
         "price_momentum": 15.6,
-        "news_sentiment": 70.0,
+        "news_sentiment": 60.0,
         "macro_alignment": 42.0,
         "sector_strength": 62.0,
         "volume_signal": 50.0,
@@ -70719,7 +70719,7 @@
       },
       "KR_066570": {
         "price_momentum": 0,
-        "news_sentiment": 60.0,
+        "news_sentiment": 50.0,
         "macro_alignment": 42.0,
         "sector_strength": 55.0,
         "volume_signal": 40.0,
@@ -70728,7 +70728,7 @@
       },
       "US_QQQ": {
         "price_momentum": 65.8,
-        "news_sentiment": 60.0,
+        "news_sentiment": 50.0,
         "macro_alignment": 42.0,
         "sector_strength": 58.0,
         "volume_signal": 50.0,
@@ -70737,7 +70737,7 @@
       },
       "US_VOO": {
         "price_momentum": 53.2,
-        "news_sentiment": 40.0,
+        "news_sentiment": 20.0,
         "macro_alignment": 42.0,
         "sector_strength": 58.0,
         "volume_signal": 50.0,
@@ -70746,7 +70746,7 @@
       },
       "US_QTUM": {
         "price_momentum": 56.5,
-        "news_sentiment": 40.0,
+        "news_sentiment": 60.0,
         "macro_alignment": 57.0,
         "sector_strength": 50.0,
         "volume_signal": 50.0,
@@ -70764,7 +70764,7 @@
       },
       "US_SCHD": {
         "price_momentum": 38.0,
-        "news_sentiment": 50.0,
+        "news_sentiment": 70.0,
         "macro_alignment": 42.0,
         "sector_strength": 47.0,
         "volume_signal": 50.0,
@@ -70773,7 +70773,7 @@
       },
       "TW_TSM": {
         "price_momentum": 75.9,
-        "news_sentiment": 50.0,
+        "news_sentiment": 70.0,
         "macro_alignment": 67.0,
         "sector_strength": 68.0,
         "volume_signal": 50.0,
@@ -70782,7 +70782,7 @@
       },
       "US_SNDK": {
         "price_momentum": 52.4,
-        "news_sentiment": 50.0,
+        "news_sentiment": 70.0,
         "macro_alignment": 67.0,
         "sector_strength": 68.0,
         "volume_signal": 50.0,
@@ -70800,7 +70800,7 @@
       },
       "US_COHR": {
         "price_momentum": 100,
-        "news_sentiment": 70.0,
+        "news_sentiment": 50.0,
         "macro_alignment": 57.0,
         "sector_strength": 65.0,
         "volume_signal": 50.0,
@@ -70812,7 +70812,7 @@
         "news_sentiment": 50.0,
         "macro_alignment": 57.0,
         "sector_strength": 65.0,
-        "volume_signal": 86.0,
+        "volume_signal": 86.2,
         "technical_signal": 30.0,
         "analyst_signal": 75.0
       },
@@ -70830,7 +70830,7 @@
         "news_sentiment": 50.0,
         "macro_alignment": 57.0,
         "sector_strength": 50.0,
-        "volume_signal": 78.6,
+        "volume_signal": 78.8,
         "technical_signal": 55.0,
         "analyst_signal": 75.0
       }
@@ -70843,10 +70843,10 @@
       "KR_069500": 70.0,
       "KR_010120": 70.0,
       "KR_015760": 67.0,
-      "KR_066570": 70.0,
+      "KR_066570": 77.0,
       "US_QQQ": 50.0,
-      "US_VOO": 57.0,
-      "US_QTUM": 57.0,
+      "US_VOO": 70.0,
+      "US_QTUM": 50.0,
       "US_VST": 77.0,
       "US_SCHD": 50.0,
       "TW_TSM": 50.0,
@@ -70854,14 +70854,14 @@
       "US_NVDA": 50.0,
       "US_COHR": 50.0,
       "US_CIEN": 50.0,
-      "KR_138080": 57.0,
+      "KR_138080": 50.0,
       "US_SPCX": 50.0
     },
     "data_confidence": {
       "KR_005930": 100,
       "KR_000660": 100,
       "KR_042700": 100,
-      "KR_319660": 91.0,
+      "KR_319660": 85.0,
       "KR_069500": 100,
       "KR_010120": 100,
       "KR_015760": 100,
@@ -70871,12 +70871,12 @@
       "US_QTUM": 100,
       "US_VST": 100,
       "US_SCHD": 100,
-      "TW_TSM": 85.0,
-      "US_SNDK": 85.0,
+      "TW_TSM": 100,
+      "US_SNDK": 100,
       "US_NVDA": 100,
       "US_COHR": 100,
       "US_CIEN": 100,
-      "KR_138080": 97.0,
+      "KR_138080": 91.0,
       "US_SPCX": 100
     },
     "closing_prices": {
@@ -70930,18 +70930,18 @@
       "KR_010120": 623330,
       "KR_015760": 1640583,
       "KR_066570": 584090,
-      "US_QQQ": 54139329,
-      "US_VOO": 9930952,
-      "US_QTUM": 230172,
-      "US_VST": 6831870,
-      "US_SCHD": 32198562,
-      "TW_TSM": 12935209,
-      "US_SNDK": 91638690,
-      "US_NVDA": 271591579,
-      "US_COHR": 8100438,
-      "US_CIEN": 9755189,
+      "US_QQQ": 54839500,
+      "US_VOO": 9938100,
+      "US_QTUM": 230300,
+      "US_VST": 6833300,
+      "US_SCHD": 32251300,
+      "TW_TSM": 13396500,
+      "US_SNDK": 91912000,
+      "US_NVDA": 272607300,
+      "US_COHR": 8120900,
+      "US_CIEN": 9774500,
       "KR_138080": 262868,
-      "US_SPCX": 219468697,
+      "US_SPCX": 220444400,
       "KR_042700": 1430516,
       "KR_319660": 433577
     },
@@ -70970,24 +70970,24 @@
     "bar_gaps": {},
     "top_news": {
       "KR_005930": {
-        "headline": "삼성전자 주가 전망 2026: 증권가 목표주가 27만 ~ 67만 원, 시각차가 벌어진 이유",
+        "headline": "5조원 굴리는 남자가 말했다, 삼전엔 1월 돼야 산타가 온다",
         "sentiment": 0.0,
-        "source": "Mitrade"
+        "source": "조선일보"
       },
       "KR_000660": {
-        "headline": "AI주식상승확률분석 : SK하이닉스 (000660) 주가 전망과 상승확률 분석",
-        "sentiment": 1.0,
-        "source": "Investing.com 한국어"
+        "headline": "\"외국인도 기관도 개미도 다 던졌다\"…하이닉스에 무슨 일이, 4조4000억의 공포",
+        "sentiment": 0.0,
+        "source": "파이낸셜뉴스"
       },
       "KR_069500": {
-        "headline": "삼성자산운용, KODEX 200타겟위클리커버드콜 분배율 2.06%",
+        "headline": "삼성자산운용, 'KODEX 200타겟위클리커버드콜' 특별배당 반영 월중분배 실시",
         "sentiment": 0.0,
-        "source": "서울타임즈뉴스"
+        "source": "일간투데이"
       },
       "KR_010120": {
-        "headline": "차익 실현 압박 뚫은 일진홀딩스·LS ELECTRIC…전력망 강세 이어지나",
-        "sentiment": 1.0,
-        "source": "핀포인트뉴스"
+        "headline": "LS ELECTRIC 010120 관련 산업 동향 | 리틀빗",
+        "sentiment": 0.0,
+        "source": "데일리바이트"
       },
       "KR_015760": {
         "headline": "[리포트 브리핑]한국전력, '단기적인 실적 변동성 확대 가능' 목표가 43,000원 - 현대차증권",
@@ -70995,12 +70995,12 @@
         "source": "뉴스핌"
       },
       "KR_066570": {
-        "headline": "삼성전자도 제치고 ‘LG전자’ 앞다퉈 담아 [주식 초고수는 지금]",
+        "headline": "LG전자, TV 아트 플랫폼 '갤러리 플러스'에 인도 컬렉션 추가",
         "sentiment": 0.0,
-        "source": "매일경제"
+        "source": "뉴스핌"
       },
       "KR_138080": {
-        "headline": "AI 데이터센터가 키운 통신 인프라… 대한광통신·RFHIC '폭등쇼'",
+        "headline": "AI 데이터센터가 키운 광통신 수요…오이솔루션·빛과전자도 주목",
         "sentiment": 0.0,
         "source": "핀포인트뉴스"
       },
@@ -71009,45 +71009,50 @@
         "sentiment": 0.0,
         "source": "파이낸셜뉴스"
       },
-      "KR_319660": {
-        "headline": "09일, 기관 코스닥에서 심텍(-3.79%), 고영(-5.65%) 등 순매도",
-        "sentiment": 0.0,
-        "source": "한국경제"
-      },
       "US_QQQ": {
         "headline": "Here's Where Wall Street Analysts Think QQQ Is Headed Next Year",
         "sentiment": 0.0,
         "source": "Nasdaq"
       },
       "US_VOO": {
-        "headline": "This ETF Could Help Cushion Retirement Portfolios When the S&P 500 Falls",
-        "sentiment": -1.0,
-        "source": "24/7 Wall St."
-      },
-      "US_QTUM": {
-        "headline": "Defiance’s QTUM ETF Holds IBM As One Of 86 Stocks",
-        "sentiment": 0.0,
-        "source": "Quantum Zeitgeist"
-      },
-      "US_VST": {
-        "headline": "Vistra Stock Lags Its Industry Over the Past Month: Buy Now or Wait?",
-        "sentiment": 0.0,
-        "source": "Nasdaq"
-      },
-      "US_SCHD": {
-        "headline": "Schwab U.S. Dividend Equity ETF (SCHD) Stock Price, News, Quote & History",
+        "headline": "Vanguard S&P 500 ETF (VOO) Stock Price, News, Quote & History",
         "sentiment": 0.0,
         "source": "Yahoo! Finance Canada"
       },
-      "US_NVDA": {
-        "headline": "Nvidia stock pops as chip sector attempts to rebound",
+      "US_QTUM": {
+        "headline": "Defiance Quantum ETF (QTUM) Stock Price, News, Quote & History",
         "sentiment": 0.0,
-        "source": "Yahoo Finance"
+        "source": "Yahoo! Finance Canada"
+      },
+      "US_VST": {
+        "headline": "Vistra Energy Stock Price Forecast. Should You Buy VST?",
+        "sentiment": 0.0,
+        "source": "StockInvest.us"
+      },
+      "US_SCHD": {
+        "headline": "SCHD ETF Leads as Value Stocks Beat Growth by the Widest Margin in 26 Years",
+        "sentiment": 1.0,
+        "source": "Benzinga"
+      },
+      "TW_TSM": {
+        "headline": "TSMC market share rises to 74%",
+        "sentiment": 0.0,
+        "source": "Taipei Times"
+      },
+      "US_SNDK": {
+        "headline": "Sandisk Stock Has Moved 10% or More in a Day 43 Times in 2026. Here's How Big a Position I Think Makes Sense.",
+        "sentiment": 0.0,
+        "source": "Nasdaq"
+      },
+      "US_NVDA": {
+        "headline": "Here Are My 2 Scenarios for Nvidia’s Stock Price by the End of 2027.",
+        "sentiment": 0.0,
+        "source": "Nasdaq"
       },
       "US_COHR": {
-        "headline": "Coherent: Why I'm More Bullish Than Ever Entering 2027 (NYSE:COHR)",
-        "sentiment": 1.0,
-        "source": "Seeking Alpha"
+        "headline": "Coherent Corp. (COHR) Stock Price, News, Quote & History",
+        "sentiment": 0.0,
+        "source": "Yahoo! Finance Canada"
       },
       "US_CIEN": {
         "headline": "Ciena Stock Fell On All 4 Raised Outlooks This Year. Buy Or Sell?",
@@ -71055,9 +71060,9 @@
         "source": "Trefis"
       },
       "US_SPCX": {
-        "headline": "Why SpaceX Stock Is Behaving Like a Haven",
+        "headline": "Wall Street's Prediction: This Will Be SpaceX's Stock Price by Year-End 2027",
         "sentiment": 0.0,
-        "source": "Barron's"
+        "source": "The Motley Fool"
       }
     },
     "data_quality": {
@@ -71072,11 +71077,11 @@
         "status": "정상"
       },
       "news": {
-        "total": 86,
-        "unique": 84,
-        "duplicates_removed": 2,
-        "avg_per_stock": 4.3,
-        "covered_stocks": 18,
+        "total": 92,
+        "unique": 89,
+        "duplicates_removed": 3,
+        "avg_per_stock": 4.6,
+        "covered_stocks": 19,
         "status": "정상"
       },
       "macro": {
@@ -71097,7 +71102,7 @@
         ],
         "critical_data_error": false,
         "critical_error_reasons": [],
-        "generated_at": "2026-12-12T07:12:08.554756"
+        "generated_at": "2026-12-14T07:11:53.576449"
       }
     }
   }

@@ -14,7 +14,7 @@
       "age": 19,
       "last_eval": "2026-12-11",
       "filled_on": "2026-11-23",
-      "fill_price": 0.0
+      "fill_price": 77000.0
     },
     {
       "stock_id": "US_COHR",
@@ -384,20 +384,6 @@
       "last_eval": "2026-12-11"
     },
     {
-      "stock_id": "US_SCHD",
-      "name": "Schwab US Dividend ETF",
-      "kind": "exit",
-      "issued_on": "2026-12-09",
-      "price_at_signal": 35.18,
-      "signals": [
-        "20일선($35.31) 아래 마감"
-      ],
-      "status": "pending",
-      "age": 2,
-      "logic": "d7aa7b389659",
-      "last_eval": "2026-12-11"
-    },
-    {
       "stock_id": "US_QQQ",
       "name": "Invesco QQQ",
       "kind": "exit",
@@ -527,6 +513,22 @@
       "status": "pending",
       "age": 0,
       "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "US_SCHD",
+      "name": "Schwab US Dividend ETF",
+      "kind": "exit",
+      "issued_on": "2026-12-09",
+      "price_at_signal": 35.18,
+      "signals": [
+        "20일선($35.31) 아래 마감"
+      ],
+      "status": "void",
+      "age": 2,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-11",
+      "voided_status": "pending",
+      "void_reason": "배당락일(12/9) 밤 야후가 배당 반영 전 가격을 줘 20일선을 $35.31로 계산한 신호 — 반영 가격으로는 20일선 $35.05, 종가 $35.18이 위"
     },
     {
       "stock_id": "US_CIEN",
@@ -2479,6 +2481,8 @@
     }
   },
   "repairs": [
-    "2026-12-03 미국 12/2 장중 평가 되돌림"
+    "2026-12-03 미국 12/2 장중 평가 되돌림",
+    "2026-12-13 SCHD 12/9 청산 신호 무효 — 배당 반영 전 가격",
+    "2026-12-13 피에스케이 11/23 진입가 0원 → 77,000원"
   ]
 }
