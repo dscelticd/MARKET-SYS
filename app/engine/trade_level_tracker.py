@@ -25,6 +25,10 @@
 같은 거래일은 한 번만 평가한다. 저녁 결산(한국 D일)과 다음날 아침 브리핑(한국 D일)이
 같은 데이터를 보기 때문이다. 기록은 data/history/에 두어 등급 이력과 함께 실행
 사이에 이어지고, 시험 실행(dry_run)에서는 저장되지 않는다.
+
+미국 종목은 같은 장을 아침 브리핑에서 처음, 그날 저녁 결산에서 다시 계산한다. 다시 계산해서
+사라진 가격 신호는 처음 계산의 가격이 나중에 정정된 것(배당락일 밤의 배당 반영 전 가격 등)이라
+기록에서 뺀다(recheck_price_signals).
 """
 from __future__ import annotations
 
@@ -62,6 +66,64 @@ def _session_closed(sid: str, d: str, now: datetime) -> bool:
 # 다시 보지 않게 되므로, 그 평가를 한 번만 되돌린다(repairs에 남아 다시 돌지 않는다).
 INTRADAY_REPAIR = {"tag": "2026-12-03 미국 12/2 장중 평가 되돌림", "market": "US",
                    "day": "2026-12-02", "prev_day": "2026-12-01"}
+
+# 2026-12-13 정밀 점검에서 찾은 기록 두 건 — 한 번만 고친다(repairs에 남아 다시 돌지 않는다).
+# ① SCHD 12/9 청산 신호: 배당락일(12/9) 밤 실행(한국 12/10 07:10)에 야후가 배당($0.28) 반영 전
+#    가격을 줘서 20일선을 $35.31로 계산했다. 반영 가격으로는 $35.05이고 종가 $35.18이 위라
+#    신호가 없었다(같은 날짜를 다시 본 12/10 저녁 실행의 지표 = 재구성). 재발은 recheck_price_signals가 막는다.
+# ② 피에스케이 11/16 진입 기록: 11/23 저녁 실행이 시가 0인 깨진 일봉(야후 한국 당일 봉)으로 진입
+#    처리해 진입가가 0원으로 남았다. 같은 날 LG전자 손절(청산가 0원)은 11/25 _void_invalid가
+#    무효로 돌렸지만 이 건은 열린 기록이라 빠졌다. 확정 일봉(야후, 12/13 조회: 시가 77,000 ·
+#    저가 76,500 ≤ 구간 상단 77,600)으로는 진입이 맞고 진입가만 틀렸으므로 진입가를 고친다.
+RECORD_FIXES = (
+    {"tag": "2026-12-13 SCHD 12/9 청산 신호 무효 — 배당 반영 전 가격",
+     "match": {"stock_id": "US_SCHD", "kind": "exit", "issued_on": "2026-12-09"},
+     "void": "배당락일(12/9) 밤 야후가 배당 반영 전 가격을 줘 20일선을 $35.31로 계산한 신호"
+             " — 반영 가격으로는 20일선 $35.05, 종가 $35.18이 위"},
+    {"tag": "2026-12-13 피에스케이 11/23 진입가 0원 → 77,000원",
+     "match": {"stock_id": "KR_319660", "kind": "entry", "issued_on": "2026-11-16",
+               "filled_on": "2026-11-23"},
+     "fill_open": 77000.0},
+)
+
+# 가격만으로 정해지는 청산 신호 종류(trade_levels.compute_exit_signals) — 같은 봉을 같은 출처로
+# 다시 계산하면 같은 답이 나와야 한다. 등급 하락('grade')은 뉴스·거시처럼 실행마다 바뀌는
+# 입력이 섞여 있어 넣지 않는다.
+PRICE_SIGNAL_KEYS = ("trail", "ma20", "resistance", "rsi_hot")
+# 신호 종류를 기록에 남기기 전(2026-12-13 이전)의 기록은 문구 앞머리로 종류를 찾는다
+_SIGNAL_PREFIXES = (("추적 손절선", "trail"), ("20일선", "ma20"), ("저항 구간", "resistance"),
+                    ("RSI 과열", "rsi_hot"), ("등급 하락", "grade"))
+
+
+def _signal_key(key, text: str) -> str | None:
+    """기록된 청산 신호 하나의 종류. 모르면 None — 가격 신호로 치지 않는다."""
+    if key in PRICE_SIGNAL_KEYS or key == "grade":
+        return key
+    for prefix, k in _SIGNAL_PREFIXES:
+        if str(text).startswith(prefix):
+            return k
+    return None
+
+
+def _indicator_ready(key: str, p: dict, lv: dict) -> bool:
+    """다시 계산한 쪽에 그 신호의 지표가 실제로 있는가 — 지표가 비어서 신호가 '사라진' 것을
+    가격이 정정돼 사라진 것과 섞지 않는다."""
+    tech = p.get("technical") or {}
+    if key == "trail":
+        return lv.get("trailing_stop") is not None
+    if key == "ma20":
+        return tech.get("ma20") is not None
+    if key == "rsi_hot":
+        return tech.get("rsi_14") is not None and bool((p.get("candle_pattern") or {}).get("direction"))
+    if key == "resistance":
+        return (p.get("support_resistance") or {}).get("nearest_resistance_pct") is not None
+    return False
+
+
+def _r_multiple(fill: float, stop: float, exit_price: float) -> float | None:
+    """R 배수 = (청산가 − 체결가) ÷ (체결가 − 손절). 위험 폭이 0 이하면 None."""
+    risk = fill - stop
+    return round((exit_price - fill) / risk, 2) if risk > 0 else None
 
 
 def _valid_ohlc(o: dict) -> bool:
@@ -180,9 +242,8 @@ class TradeLevelTracker:
 
     @staticmethod
     def _resolve(r: dict, status: str, d: str, exit_price: float) -> None:
-        risk = r["fill_price"] - r["stop"]
         r.update(status=status, resolved_on=d, exit_price=exit_price,
-                 r_multiple=round((exit_price - r["fill_price"]) / risk, 2) if risk > 0 else None)
+                 r_multiple=_r_multiple(r["fill_price"], r["stop"], exit_price))
 
     def _eval_entry(self, r: dict, d: str, o: dict) -> None:
         if r["status"] == "pending":
@@ -247,6 +308,56 @@ class TradeLevelTracker:
             self.signal_state[sid] = {"date": d, "keys": keys, "since": since,
                                       "prev": prev, "prev_since": prev_since}
 
+    # ── 같은 거래일 재확인 ──────────────────────────────────────────────────
+
+    def recheck_price_signals(self, levels: dict[str, dict], price_data: dict) -> list[str]:
+        """같은 미국 거래일을 다시 계산할 때, 처음 계산으로 낸 청산 기록의 가격 신호를 맞춰 본다.
+
+        미국 종목은 아침 브리핑이 그 장을 처음 계산하고, 그날 저녁 결산(토요일 아침 것은 월요일
+        아침)이 같은 장을 같은 야후 일봉으로 다시 계산한다. 배당락일 밤에는 야후가 배당 반영 전
+        가격을 줘서 지난 종가가 높게 잡힌 채 20일선·추적 손절선을 계산한다(RECORD_FIXES ①).
+        같은 봉을 같은 출처로 다시 계산해 사라진 가격 신호는 처음 계산의 가격이 나중에 정정된
+        것이므로 기록에서 빼고, 남는 신호가 없으면 기록을 무효로 돌린다.
+
+        - 한국 종목은 하지 않는다 — 저녁(야후)과 아침(KIS) 출처가 달라 어느 쪽이 맞는지 모른다.
+        - 등급 하락은 하지 않는다 — 실행마다 바뀌는 뉴스·거시 입력이 섞여 있다.
+        - 지표를 보류한 날(withheld)이나 다시 계산한 쪽에 그 지표가 없으면 건드리지 않는다.
+        - 다시 계산해서 새로 생긴 신호는 더하지 않는다 — 기록은 처음 리포트에 나간 신호다.
+        반환: 고친 기록마다 한 줄.
+        """
+        notes: list[str] = []
+        for r in self.records:
+            if r["kind"] != "exit" or r["status"] != "pending" or stock_market(r["stock_id"]) != "US":
+                continue
+            lv = levels.get(r["stock_id"]) or {}
+            p = price_data.get(r["stock_id"]) or {}
+            if (lv.get("kind") != "exit" or lv.get("withheld")
+                    or lv.get("data_date") != r["issued_on"] or p.get("data_date") != r["issued_on"]):
+                continue
+            now_keys = set(lv.get("signal_keys") or [])
+            texts = list(r.get("signals") or [])
+            stored = list(r.get("signal_keys") or [])
+            keys = [_signal_key(stored[i] if i < len(stored) else None, t) for i, t in enumerate(texts)]
+            gone = {i for i, k in enumerate(keys)
+                    if k in PRICE_SIGNAL_KEYS and k not in now_keys and _indicator_ready(k, p, lv)}
+            if not gone:
+                continue
+            dropped = [texts[i] for i in sorted(gone)]
+            r["signals"] = [t for i, t in enumerate(texts) if i not in gone]
+            if stored:
+                r["signal_keys"] = [k for i, k in enumerate(stored) if i not in gone]
+            r["dropped_signals"] = list(r.get("dropped_signals") or []) + dropped
+            if not r["signals"]:
+                r["voided_status"] = r["status"]
+                r["status"] = "void"
+                r["void_reason"] = ("같은 거래일을 다시 계산하자 사라진 가격 신호 — 처음 계산 때 가격이"
+                                    " 정정 전이었다(배당 반영 등)")
+            what = " · ".join(dropped)
+            outcome = "기록 무효" if r["status"] == "void" else "신호에서 뺌"
+            notes.append(f"{r.get('name') or r['stock_id']} {r['issued_on']} {what} → {outcome}")
+            _logger.warning("[TRADE_LEVEL_RECHECK] %s", notes[-1])
+        return notes
+
     # ── 발행 ────────────────────────────────────────────────────────────────
 
     def issue(self, levels: dict[str, dict], now: datetime | None = None) -> int:
@@ -275,12 +386,14 @@ class TradeLevelTracker:
             elif lv["kind"] == "exit":
                 keys = lv.get("signal_keys") or list(lv.get("signals", []))   # 종류가 없으면 문구로
                 new = set(lv.get("new_signal_keys", keys))   # 판별 전이면 전부 신규로 본다
-                fresh = [t for k, t in zip(keys, lv.get("signals", [])) if k in new]
+                fresh = [(k, t) for k, t in zip(keys, lv.get("signals", [])) if k in new]
                 if not fresh:
                     continue
                 self.records.append({
                     "stock_id": sid, "name": lv.get("name"), "kind": "exit", "issued_on": d,
-                    "price_at_signal": lv["price"], "signals": fresh,
+                    "price_at_signal": lv["price"], "signals": [t for _k, t in fresh],
+                    # 신호 종류 — 같은 거래일을 다시 계산할 때 가격 신호를 가려낸다(recheck_price_signals)
+                    "signal_keys": [k for k, _t in fresh],
                     "status": "pending", "age": 0,
                     "logic": logic_version.fingerprint(),
                 })
@@ -396,3 +509,34 @@ def undo_unfinished_session_evals(tracker: "TradeLevelTracker", repair: dict = I
     tracker.repairs.append(repair["tag"])
     _logger.warning("[TRADE_LEVEL_REPAIR] %s — %d건", repair["tag"], n)
     return n
+
+
+def apply_record_fixes(tracker: "TradeLevelTracker", fixes=RECORD_FIXES) -> list[str]:
+    """정밀 점검에서 찾은 개별 기록을 한 번만 고친다(RECORD_FIXES). 반환: 고친 건의 꼬리표.
+
+    - void: 기록을 무효로 돌리고 사유를 남긴다(원래 상태는 voided_status) — 통계에서 빠진다.
+    - fill_open: 진입가가 0 이하로 남은 진입 기록의 진입가를 그날 실제 시가로 다시 낸다
+      (진입가 = min(구간 상단, 시가)). 이미 결론 났으면 R도 다시 계산한다.
+    맞는 기록이 없어도 꼬리표는 남긴다 — 다음 실행이 다시 찾지 않게.
+    """
+    done: list[str] = []
+    for fx in fixes:
+        if fx["tag"] in tracker.repairs:
+            continue
+        for r in tracker.records:
+            if any(r.get(k) != v for k, v in fx["match"].items()):
+                continue
+            if fx.get("void") and r["status"] != "void":
+                r["voided_status"] = r["status"]
+                r["status"] = "void"
+                r["void_reason"] = fx["void"]
+                done.append(fx["tag"])
+            if fx.get("fill_open") and r.get("fill_price") is not None and r["fill_price"] <= 0:
+                r["fill_price"] = min(r["entry_high"], fx["fill_open"])
+                if r.get("exit_price") is not None:
+                    r["r_multiple"] = _r_multiple(r["fill_price"], r["stop"], r["exit_price"])
+                done.append(fx["tag"])
+        tracker.repairs.append(fx["tag"])
+        _logger.warning("[TRADE_LEVEL_REPAIR] %s — %s", fx["tag"],
+                        "고침" if fx["tag"] in done else "맞는 기록 없음")
+    return done

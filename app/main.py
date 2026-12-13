@@ -52,7 +52,8 @@ from app.engine.rating_analyzer import RatingAnalyzer, apply_grade_cap
 from app.engine.history_tracker import HistoryTracker, CHANGE_EMOJI, volume_revisions
 from app.engine.portfolio_analyzer import build_portfolio_summary
 from app.engine.trade_levels import build_trade_levels
-from app.engine.trade_level_tracker import TradeLevelTracker, exit_base_rate, undo_unfinished_session_evals
+from app.engine.trade_level_tracker import (TradeLevelTracker, apply_record_fixes, exit_base_rate,
+                                            undo_unfinished_session_evals)
 from app.engine.accuracy_audit import audit, summary_lines, verdict as accuracy_verdict
 from app.engine.outlook import (
     format_outlook_section, load_calibration, outlook_rows, recent_calibration,
@@ -801,10 +802,19 @@ def run_pipeline(report_type: str, send_email: bool, force: bool = False,
             if undone:
                 _gh_annotation("notice", f"참고 가격대 기록 복구: 미국 12/2 장중 값으로 한 평가·발행 {undone}건을 "
                                          "되돌림 — 이번 실행이 12/2 하루 전체 일봉으로 다시 평가")
+            # 한 번만: 2026-12-13 정밀 점검에서 찾은 기록(SCHD 12/9 신호 무효 · 피에스케이 진입가)
+            fixed = apply_record_fixes(lv_tracker)
+            if fixed:
+                _gh_annotation("notice", "참고 가격대 기록 고침(한 번만): " + " · ".join(fixed))
             evaluated = lv_tracker.update(price_data, factor=split_registry.factor)
             trade_levels = build_trade_levels(stocks, price_data, changes, load_holdings(), target)
             attach_price_context(trade_levels, price_data)
             lv_tracker.annotate_signals(trade_levels)
+            # 같은 미국 거래일을 다시 계산하는 실행 — 사라진 가격 신호(배당 반영 등)를 기록에서 뺀다
+            rechecked = lv_tracker.recheck_price_signals(trade_levels, price_data)
+            if rechecked:
+                _gh_annotation("notice", "청산 신호 재확인 — 같은 거래일을 다시 계산하자 사라진 가격 신호: "
+                                         + " / ".join(rechecked))
             issued = lv_tracker.issue(trade_levels)
             lv_tracker.save()
             lv_records = lv_tracker.records
