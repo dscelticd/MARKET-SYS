@@ -2279,7 +2279,11 @@
    "sigma": 0.041238,
    "lo": 164823.9157,
    "hi": 208769.7641,
-   "status": "open"
+   "status": "hit",
+   "resolved_on": "2026-12-14",
+   "close": 175500.0,
+   "move": -0.05542,
+   "width": 0.11818
   },
   {
    "kind": "range",
@@ -2305,7 +2309,11 @@
    "sigma": 0.052298,
    "lo": 1062248.7037,
    "hi": 1433521.1657,
-   "status": "open"
+   "status": "hit",
+   "resolved_on": "2026-12-14",
+   "close": 1191000.0,
+   "move": -0.03547,
+   "width": 0.14987
   },
   {
    "kind": "range",
@@ -2331,7 +2339,11 @@
    "sigma": 0.034707,
    "lo": 74019.3895,
    "hi": 90310.0883,
-   "status": "open"
+   "status": "hit",
+   "resolved_on": "2026-12-14",
+   "close": 79655.0,
+   "move": -0.02608,
+   "width": 0.09946
   },
   {
    "kind": "range",
@@ -2357,7 +2369,11 @@
    "sigma": 0.05584,
    "lo": 130374.8475,
    "hi": 179551.5044,
-   "status": "open"
+   "status": "hit",
+   "resolved_on": "2026-12-14",
+   "close": 143900.0,
+   "move": -0.06132,
+   "width": 0.16002
   },
   {
    "kind": "range",
@@ -2383,7 +2399,11 @@
    "sigma": 0.024864,
    "lo": 24072.1865,
    "hi": 27759.1112,
-   "status": "open"
+   "status": "above",
+   "resolved_on": "2026-12-14",
+   "close": 28300.0,
+   "move": 0.09055,
+   "width": 0.07125
   },
   {
    "kind": "range",
@@ -2409,7 +2429,11 @@
    "sigma": 0.042585,
    "lo": 132855.5754,
    "hi": 169582.7211,
-   "status": "open"
+   "status": "hit",
+   "resolved_on": "2026-12-14",
+   "close": 151600.0,
+   "move": 0.00994,
+   "width": 0.12204
   },
   {
    "kind": "range",
@@ -2695,7 +2719,11 @@
    "sigma": 0.064607,
    "lo": 20899.2101,
    "hi": 30265.3784,
-   "status": "open"
+   "status": "hit",
+   "resolved_on": "2026-12-14",
+   "close": 27350.0,
+   "move": 0.08386,
+   "width": 0.18515
   },
   {
    "kind": "range",
@@ -2747,7 +2775,11 @@
    "sigma": 0.052868,
    "lo": 143951.4797,
    "hi": 194900.7405,
-   "status": "open"
+   "status": "hit",
+   "resolved_on": "2026-12-14",
+   "close": 164900.0,
+   "move": -0.01564,
+   "width": 0.15151
   },
   {
    "kind": "range",
@@ -2773,7 +2805,11 @@
    "sigma": 0.073227,
    "lo": 67288.5308,
    "hi": 102380.0033,
-   "status": "open"
+   "status": "hit",
+   "resolved_on": "2026-12-14",
+   "close": 80200.0,
+   "move": -0.03432,
+   "width": 0.20985
   },
   {
    "kind": "range",
@@ -5936,6 +5972,126 @@
    "sigma": 0.07264,
    "lo": 51503.6252,
    "hi": 118430.6925,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "exit",
+   "stock_id": "KR_000660",
+   "name": "SK하이닉스",
+   "issued_on": "2026-12-14",
+   "report_date": "2026-12-14",
+   "price": 1191000.0,
+   "start": 1191000.0,
+   "level": 1152000.0,
+   "sigma": 0.053073,
+   "prob": 0.8884,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "exit",
+   "stock_id": "KR_069500",
+   "name": "KODEX 200",
+   "issued_on": "2026-12-14",
+   "report_date": "2026-12-14",
+   "price": 79655.0,
+   "start": 79655.0,
+   "level": 78230.0,
+   "sigma": 0.035383,
+   "prob": 0.9092,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "entry",
+   "stock_id": "KR_010120",
+   "name": "LS ELECTRIC",
+   "issued_on": "2026-12-14",
+   "report_date": "2026-12-14",
+   "price": 143900.0,
+   "start": 112900.0,
+   "level": 98400.0,
+   "sigma": 0.055852,
+   "prob": 0.5821,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "entry",
+   "stock_id": "KR_015760",
+   "name": "한국전력",
+   "issued_on": "2026-12-14",
+   "report_date": "2026-12-14",
+   "price": 28300.0,
+   "start": 27775.0,
+   "level": 26650.0,
+   "sigma": 0.026488,
+   "prob": 0.7271,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "entry",
+   "stock_id": "KR_066570",
+   "name": "LG전자",
+   "issued_on": "2026-12-14",
+   "report_date": "2026-12-14",
+   "price": 151600.0,
+   "start": 132450.0,
+   "level": 120800.0,
+   "sigma": 0.043785,
+   "prob": 0.6382,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "entry",
+   "stock_id": "KR_138080",
+   "name": "오이솔루션",
+   "issued_on": "2026-12-14",
+   "report_date": "2026-12-14",
+   "price": 27350.0,
+   "start": 24900.0,
+   "level": 21850.0,
+   "sigma": 0.064322,
+   "prob": 0.6497,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "entry",
+   "stock_id": "KR_042700",
+   "name": "한미반도체",
+   "issued_on": "2026-12-14",
+   "report_date": "2026-12-14",
+   "price": 164900.0,
+   "start": 149150.0,
+   "level": 132900.0,
+   "sigma": 0.052521,
+   "prob": 0.6233,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "entry",
+   "stock_id": "KR_319660",
+   "name": "피에스케이",
+   "issued_on": "2026-12-14",
+   "report_date": "2026-12-14",
+   "price": 80200.0,
+   "start": 75750.0,
+   "level": 67500.0,
+   "sigma": 0.072693,
+   "prob": 0.7228,
    "status": "open"
   }
  ],
