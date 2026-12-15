@@ -1096,7 +1096,9 @@
    "level": 1144000.0,
    "sigma": 0.052306,
    "prob": 0.6972,
-   "status": "open"
+   "status": "touched",
+   "resolved_on": "2026-12-15",
+   "low": 1115000.0
   },
   {
    "kind": "touch",
@@ -1111,7 +1113,9 @@
    "level": 77195.0,
    "sigma": 0.034765,
    "prob": 0.6787,
-   "status": "open"
+   "status": "touched",
+   "resolved_on": "2026-12-15",
+   "low": 75985.0
   },
   {
    "kind": "touch",
@@ -2000,7 +2004,9 @@
    "level": 1140000.0,
    "sigma": 0.052298,
    "prob": 0.7348,
-   "status": "open"
+   "status": "touched",
+   "resolved_on": "2026-12-15",
+   "low": 1115000.0
   },
   {
    "kind": "touch",
@@ -2015,7 +2021,9 @@
    "level": 76890.0,
    "sigma": 0.034734,
    "prob": 0.6926,
-   "status": "open"
+   "status": "touched",
+   "resolved_on": "2026-12-15",
+   "low": 75985.0
   },
   {
    "kind": "touch",
@@ -2898,7 +2906,9 @@
    "level": 1138000.0,
    "sigma": 0.052227,
    "prob": 0.6385,
-   "status": "open"
+   "status": "touched",
+   "resolved_on": "2026-12-15",
+   "low": 1115000.0
   },
   {
    "kind": "touch",
@@ -2913,7 +2923,9 @@
    "level": 76840.0,
    "sigma": 0.03473,
    "prob": 0.606,
-   "status": "open"
+   "status": "touched",
+   "resolved_on": "2026-12-15",
+   "low": 75985.0
   },
   {
    "kind": "touch",
@@ -3178,7 +3190,11 @@
    "sigma": 0.041272,
    "lo": 166140.6777,
    "hi": 210478.2555,
-   "status": "open"
+   "status": "hit",
+   "resolved_on": "2026-12-15",
+   "close": 171700.0,
+   "move": -0.08536,
+   "width": 0.11828
   },
   {
    "kind": "range",
@@ -3204,7 +3220,11 @@
    "sigma": 0.052227,
    "lo": 1093460.7488,
    "hi": 1475041.5154,
-   "status": "open"
+   "status": "hit",
+   "resolved_on": "2026-12-15",
+   "close": 1155000.0,
+   "move": -0.09492,
+   "width": 0.14967
   },
   {
    "kind": "range",
@@ -3230,7 +3250,11 @@
    "sigma": 0.034788,
    "lo": 75350.7376,
    "hi": 91977.3678,
-   "status": "open"
+   "status": "hit",
+   "resolved_on": "2026-12-15",
+   "close": 77510.0,
+   "move": -0.07144,
+   "width": 0.09969
   },
   {
    "kind": "range",
@@ -3256,7 +3280,11 @@
    "sigma": 0.05533,
    "lo": 130906.9739,
    "hi": 179757.8792,
-   "status": "open"
+   "status": "hit",
+   "resolved_on": "2026-12-15",
+   "close": 145600.0,
+   "move": -0.05219,
+   "width": 0.15856
   },
   {
    "kind": "range",
@@ -3282,7 +3310,11 @@
    "sigma": 0.025351,
    "lo": 24875.5442,
    "hi": 28765.7024,
-   "status": "open"
+   "status": "hit",
+   "resolved_on": "2026-12-15",
+   "close": 27800.0,
+   "move": 0.0385,
+   "width": 0.07265
   },
   {
    "kind": "range",
@@ -3308,7 +3340,11 @@
    "sigma": 0.042651,
    "lo": 134600.6386,
    "hi": 171874.4446,
-   "status": "open"
+   "status": "hit",
+   "resolved_on": "2026-12-15",
+   "close": 151400.0,
+   "move": -0.00461,
+   "width": 0.12223
   },
   {
    "kind": "range",
@@ -3594,7 +3630,11 @@
    "sigma": 0.063147,
    "lo": 22572.3255,
    "hi": 32415.9112,
-   "status": "open"
+   "status": "hit",
+   "resolved_on": "2026-12-15",
+   "close": 26700.0,
+   "move": -0.01302,
+   "width": 0.18096
   },
   {
    "kind": "range",
@@ -3646,7 +3686,11 @@
    "sigma": 0.052835,
    "lo": 146973.2801,
    "hi": 198954.5309,
-   "status": "open"
+   "status": "hit",
+   "resolved_on": "2026-12-15",
+   "close": 162900.0,
+   "move": -0.04853,
+   "width": 0.15141
   },
   {
    "kind": "range",
@@ -3672,7 +3716,11 @@
    "sigma": 0.072862,
    "lo": 67196.6289,
    "hi": 102026.5467,
-   "status": "open"
+   "status": "hit",
+   "resolved_on": "2026-12-15",
+   "close": 80800.0,
+   "move": -0.02445,
+   "width": 0.2088
   },
   {
    "kind": "range",
@@ -3717,7 +3765,9 @@
    "level": 1144000.0,
    "sigma": 0.052335,
    "prob": 0.7594,
-   "status": "open"
+   "status": "touched",
+   "resolved_on": "2026-12-15",
+   "low": 1115000.0
   },
   {
    "kind": "touch",
@@ -3732,7 +3782,9 @@
    "level": 77085.0,
    "sigma": 0.034809,
    "prob": 0.6899,
-   "status": "open"
+   "status": "touched",
+   "resolved_on": "2026-12-15",
+   "low": 75985.0
   },
   {
    "kind": "touch",
@@ -4538,7 +4590,9 @@
    "level": 1145000.0,
    "sigma": 0.052522,
    "prob": 0.664,
-   "status": "open"
+   "status": "touched",
+   "resolved_on": "2026-12-15",
+   "low": 1115000.0
   },
   {
    "kind": "touch",
@@ -4553,7 +4607,9 @@
    "level": 77475.0,
    "sigma": 0.034895,
    "prob": 0.6207,
-   "status": "open"
+   "status": "touched",
+   "resolved_on": "2026-12-15",
+   "low": 75985.0
   },
   {
    "kind": "touch",
@@ -5286,7 +5342,9 @@
    "level": 1137000.0,
    "sigma": 0.052947,
    "prob": 0.9182,
-   "status": "open"
+   "status": "touched",
+   "resolved_on": "2026-12-15",
+   "low": 1115000.0
   },
   {
    "kind": "touch",
@@ -5301,7 +5359,9 @@
    "level": 77350.0,
    "sigma": 0.035343,
    "prob": 0.9011,
-   "status": "open"
+   "status": "touched",
+   "resolved_on": "2026-12-15",
+   "low": 75985.0
   },
   {
    "kind": "touch",
@@ -6033,7 +6093,9 @@
    "level": 1152000.0,
    "sigma": 0.053073,
    "prob": 0.8884,
-   "status": "open"
+   "status": "touched",
+   "resolved_on": "2026-12-15",
+   "low": 1115000.0
   },
   {
    "kind": "touch",
@@ -6048,7 +6110,9 @@
    "level": 78230.0,
    "sigma": 0.035383,
    "prob": 0.9092,
-   "status": "open"
+   "status": "touched",
+   "resolved_on": "2026-12-15",
+   "low": 75985.0
   },
   {
    "kind": "touch",
@@ -6078,7 +6142,8 @@
    "level": 26650.0,
    "sigma": 0.026488,
    "prob": 0.7271,
-   "status": "open"
+   "status": "open",
+   "triggered_on": "2026-12-15"
   },
   {
    "kind": "touch",
@@ -6763,6 +6828,96 @@
    "sigma": 0.072693,
    "lo": 52872.4665,
    "hi": 121651.9754,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "entry",
+   "stock_id": "KR_010120",
+   "name": "LS ELECTRIC",
+   "issued_on": "2026-12-15",
+   "report_date": "2026-12-15",
+   "price": 145600.0,
+   "start": 112800.0,
+   "level": 98800.0,
+   "sigma": 0.055768,
+   "prob": 0.5952,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "entry",
+   "stock_id": "KR_015760",
+   "name": "한국전력",
+   "issued_on": "2026-12-15",
+   "report_date": "2026-12-15",
+   "price": 27800.0,
+   "start": 27675.0,
+   "level": 26650.0,
+   "sigma": 0.026505,
+   "prob": 0.7502,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "entry",
+   "stock_id": "KR_066570",
+   "name": "LG전자",
+   "issued_on": "2026-12-15",
+   "report_date": "2026-12-15",
+   "price": 151400.0,
+   "start": 132400.0,
+   "level": 120900.0,
+   "sigma": 0.043782,
+   "prob": 0.6426,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "entry",
+   "stock_id": "KR_138080",
+   "name": "오이솔루션",
+   "issued_on": "2026-12-15",
+   "report_date": "2026-12-15",
+   "price": 26700.0,
+   "start": 24900.0,
+   "level": 21950.0,
+   "sigma": 0.063438,
+   "prob": 0.6567,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "entry",
+   "stock_id": "KR_042700",
+   "name": "한미반도체",
+   "issued_on": "2026-12-15",
+   "report_date": "2026-12-15",
+   "price": 162900.0,
+   "start": 149000.0,
+   "level": 133500.0,
+   "sigma": 0.052459,
+   "prob": 0.6396,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "entry",
+   "stock_id": "KR_319660",
+   "name": "피에스케이",
+   "issued_on": "2026-12-15",
+   "report_date": "2026-12-15",
+   "price": 80800.0,
+   "start": 75700.0,
+   "level": 67800.0,
+   "sigma": 0.071599,
+   "prob": 0.7307,
    "status": "open"
   }
  ],
