@@ -1,20 +1,6 @@
 {
   "records": [
     {
-      "stock_id": "US_COHR",
-      "name": "Coherent Corp",
-      "kind": "entry",
-      "issued_on": "2026-11-16",
-      "entry_low": 160.23,
-      "entry_high": 172.51,
-      "stop": 135.67,
-      "target1": 246.9,
-      "risk_reward": 2.62,
-      "status": "pending",
-      "age": 19,
-      "last_eval": "2026-12-14"
-    },
-    {
       "stock_id": "KR_066570",
       "name": "LG전자",
       "kind": "entry",
@@ -41,9 +27,9 @@
       "target1": 135.74,
       "risk_reward": 2.42,
       "status": "pending",
-      "age": 11,
+      "age": 12,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-14"
+      "last_eval": "2026-12-15"
     },
     {
       "stock_id": "KR_015760",
@@ -76,20 +62,6 @@
       "last_eval": "2026-12-15",
       "filled_on": "2026-12-01",
       "fill_price": 25400.0
-    },
-    {
-      "stock_id": "US_SCHD",
-      "name": "Schwab US Dividend ETF",
-      "kind": "exit",
-      "issued_on": "2026-12-01",
-      "price_at_signal": 35.33,
-      "signals": [
-        "20일선($35.35) 아래 마감"
-      ],
-      "status": "pending",
-      "age": 9,
-      "logic": "d7aa7b389659",
-      "last_eval": "2026-12-14"
     },
     {
       "stock_id": "KR_005930",
@@ -132,9 +104,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 8,
+      "age": 9,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-14"
+      "last_eval": "2026-12-15"
     },
     {
       "stock_id": "US_NVDA",
@@ -146,9 +118,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 8,
+      "age": 9,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-14"
+      "last_eval": "2026-12-15"
     },
     {
       "stock_id": "KR_042700",
@@ -218,9 +190,9 @@
         "20일선($659.77) 아래 마감"
       ],
       "status": "pending",
-      "age": 6,
+      "age": 7,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-14"
+      "last_eval": "2026-12-15"
     },
     {
       "stock_id": "US_VOO",
@@ -232,9 +204,9 @@
         "20일선($674.84) 아래 마감"
       ],
       "status": "pending",
-      "age": 6,
+      "age": 7,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-14"
+      "last_eval": "2026-12-15"
     },
     {
       "stock_id": "US_SCHD",
@@ -246,9 +218,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 6,
+      "age": 7,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-14"
+      "last_eval": "2026-12-15"
     },
     {
       "stock_id": "US_VST",
@@ -261,9 +233,9 @@
       "target1": 136.73,
       "risk_reward": 2.8,
       "status": "pending",
-      "age": 5,
+      "age": 6,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-14"
+      "last_eval": "2026-12-15"
     },
     {
       "stock_id": "US_SNDK",
@@ -276,9 +248,9 @@
       "target1": 225.92,
       "risk_reward": 10.74,
       "status": "pending",
-      "age": 5,
+      "age": 6,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-14"
+      "last_eval": "2026-12-15"
     },
     {
       "stock_id": "US_NVDA",
@@ -290,9 +262,9 @@
         "등급 하락(보통→주의)"
       ],
       "status": "pending",
-      "age": 5,
+      "age": 6,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-14"
+      "last_eval": "2026-12-15"
     },
     {
       "stock_id": "KR_000660",
@@ -332,9 +304,9 @@
         "추적 손절선($635.48) 이탈"
       ],
       "status": "pending",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-14"
+      "last_eval": "2026-12-15"
     },
     {
       "stock_id": "US_VOO",
@@ -346,9 +318,9 @@
         "추적 손절선($660.69) 이탈"
       ],
       "status": "pending",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-14"
+      "last_eval": "2026-12-15"
     },
     {
       "stock_id": "US_SCHD",
@@ -362,9 +334,9 @@
         "저항 구간 도달(남은 여력 +0.9%)"
       ],
       "status": "pending",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-14"
+      "last_eval": "2026-12-15"
     },
     {
       "stock_id": "TW_TSM",
@@ -377,9 +349,9 @@
       "target1": 381.87,
       "risk_reward": 2.5,
       "status": "active",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-14",
+      "last_eval": "2026-12-15",
       "filled_on": "2026-12-11",
       "fill_price": 323.2099914550781
     },
@@ -393,9 +365,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-14"
+      "last_eval": "2026-12-15"
     },
     {
       "stock_id": "KR_005930",
@@ -453,9 +425,9 @@
       "target1": 303.25,
       "risk_reward": 2.68,
       "status": "active",
-      "age": 1,
+      "age": 2,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-14",
+      "last_eval": "2026-12-15",
       "filled_on": "2026-12-14",
       "fill_price": 236.37
     },
@@ -487,8 +459,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 0,
-      "logic": "d7aa7b389659"
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-15"
     },
     {
       "stock_id": "US_SPCX",
@@ -500,9 +473,12 @@
       "stop": 137.97,
       "target1": 147.6,
       "risk_reward": 0.18,
-      "status": "pending",
-      "age": 0,
-      "logic": "d7aa7b389659"
+      "status": "active",
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-15",
+      "filled_on": "2026-12-15",
+      "fill_price": 146.95
     },
     {
       "stock_id": "KR_000660",
@@ -541,6 +517,51 @@
       "status": "pending",
       "age": 0,
       "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "US_COHR",
+      "name": "Coherent Corp",
+      "kind": "entry",
+      "issued_on": "2026-12-15",
+      "entry_low": 218.67,
+      "entry_high": 229.63,
+      "stop": 196.74,
+      "target1": 276.75,
+      "risk_reward": 1.92,
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "US_COHR",
+      "name": "Coherent Corp",
+      "kind": "entry",
+      "issued_on": "2026-11-16",
+      "entry_low": 160.23,
+      "entry_high": 172.51,
+      "stop": 135.67,
+      "target1": 246.9,
+      "risk_reward": 2.62,
+      "status": "expired_unfilled",
+      "age": 20,
+      "last_eval": "2026-12-15",
+      "resolved_on": "2026-12-15"
+    },
+    {
+      "stock_id": "US_SCHD",
+      "name": "Schwab US Dividend ETF",
+      "kind": "exit",
+      "issued_on": "2026-12-01",
+      "price_at_signal": 35.33,
+      "signals": [
+        "20일선($35.35) 아래 마감"
+      ],
+      "status": "exit_hit",
+      "age": 10,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-15",
+      "resolved_on": "2026-12-15",
+      "change_pct": -6.48
     },
     {
       "stock_id": "KR_069500",
@@ -2482,13 +2503,11 @@
       "date": "2026-12-15",
       "keys": [
         "trail",
-        "ma20",
-        "grade"
+        "ma20"
       ],
       "since": {
         "trail": "2026-12-15",
-        "ma20": "2026-12-15",
-        "grade": "2026-12-15"
+        "ma20": "2026-12-15"
       },
       "prev": [],
       "prev_since": {}
@@ -2497,13 +2516,11 @@
       "date": "2026-12-15",
       "keys": [
         "trail",
-        "ma20",
-        "grade"
+        "ma20"
       ],
       "since": {
         "trail": "2026-12-15",
-        "ma20": "2026-12-11",
-        "grade": "2026-12-15"
+        "ma20": "2026-12-11"
       },
       "prev": [
         "ma20"
@@ -2513,7 +2530,7 @@
       }
     },
     "US_QQQ": {
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "keys": [
         "trail",
         "ma20"
@@ -2532,7 +2549,7 @@
       }
     },
     "US_VOO": {
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "keys": [
         "trail",
         "ma20"
@@ -2551,7 +2568,7 @@
       }
     },
     "US_SCHD": {
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "keys": [
         "trail",
         "ma20"
@@ -2570,7 +2587,7 @@
       }
     },
     "US_NVDA": {
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "keys": [
         "trail",
         "ma20",
@@ -2583,11 +2600,13 @@
       },
       "prev": [
         "trail",
-        "ma20"
+        "ma20",
+        "grade"
       ],
       "prev_since": {
         "trail": null,
-        "ma20": null
+        "ma20": null,
+        "grade": "2026-12-14"
       }
     }
   },
