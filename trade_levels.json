@@ -11,8 +11,8 @@
       "target1": 221000.0,
       "risk_reward": 8.57,
       "status": "active",
-      "age": 15,
-      "last_eval": "2026-12-15",
+      "age": 16,
+      "last_eval": "2026-12-16",
       "filled_on": "2026-11-25",
       "fill_price": 138100.0
     },
@@ -42,9 +42,9 @@
       "target1": 30550.0,
       "risk_reward": 3.83,
       "status": "pending",
-      "age": 11,
+      "age": 12,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15"
+      "last_eval": "2026-12-16"
     },
     {
       "stock_id": "KR_138080",
@@ -57,25 +57,11 @@
       "target1": 30400.0,
       "risk_reward": 2.02,
       "status": "active",
-      "age": 11,
+      "age": 12,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15",
+      "last_eval": "2026-12-16",
       "filled_on": "2026-12-01",
       "fill_price": 25400.0
-    },
-    {
-      "stock_id": "KR_005930",
-      "name": "삼성전자",
-      "kind": "exit",
-      "issued_on": "2026-12-02",
-      "price_at_signal": 195500.0,
-      "signals": [
-        "등급 하락(안전→보통)"
-      ],
-      "status": "pending",
-      "age": 9,
-      "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15"
     },
     {
       "stock_id": "KR_010120",
@@ -88,9 +74,9 @@
       "target1": 214000.0,
       "risk_reward": 4.55,
       "status": "active",
-      "age": 8,
+      "age": 9,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15",
+      "last_eval": "2026-12-16",
       "filled_on": "2026-12-07",
       "fill_price": 152600.0
     },
@@ -133,9 +119,9 @@
       "target1": 188200.0,
       "risk_reward": 2.4,
       "status": "pending",
-      "age": 8,
+      "age": 9,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15"
+      "last_eval": "2026-12-16"
     },
     {
       "stock_id": "KR_005930",
@@ -148,9 +134,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 7,
+      "age": 8,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15"
+      "last_eval": "2026-12-16"
     },
     {
       "stock_id": "KR_000660",
@@ -162,9 +148,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 7,
+      "age": 8,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15"
+      "last_eval": "2026-12-16"
     },
     {
       "stock_id": "KR_069500",
@@ -176,9 +162,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 7,
+      "age": 8,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15"
+      "last_eval": "2026-12-16"
     },
     {
       "stock_id": "US_QQQ",
@@ -276,9 +262,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 4,
+      "age": 5,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15"
+      "last_eval": "2026-12-16"
     },
     {
       "stock_id": "KR_069500",
@@ -290,9 +276,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 4,
+      "age": 5,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15"
+      "last_eval": "2026-12-16"
     },
     {
       "stock_id": "US_QQQ",
@@ -380,9 +366,9 @@
         "등급 하락(안전→주의)"
       ],
       "status": "pending",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15"
+      "last_eval": "2026-12-16"
     },
     {
       "stock_id": "KR_000660",
@@ -395,9 +381,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15"
+      "last_eval": "2026-12-16"
     },
     {
       "stock_id": "KR_069500",
@@ -410,9 +396,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15"
+      "last_eval": "2026-12-16"
     },
     {
       "stock_id": "US_CIEN",
@@ -441,10 +427,12 @@
       "stop": 67500.0,
       "target1": 98600.0,
       "risk_reward": 2.77,
-      "status": "pending",
-      "age": 1,
+      "status": "active",
+      "age": 2,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15"
+      "last_eval": "2026-12-16",
+      "filled_on": "2026-12-16",
+      "fill_price": 77400.0
     },
     {
       "stock_id": "US_NVDA",
@@ -497,8 +485,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 0,
-      "logic": "d7aa7b389659"
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-16"
     },
     {
       "stock_id": "KR_069500",
@@ -515,8 +504,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 0,
-      "logic": "d7aa7b389659"
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-16"
     },
     {
       "stock_id": "US_COHR",
@@ -531,6 +521,22 @@
       "status": "pending",
       "age": 0,
       "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "KR_005930",
+      "name": "삼성전자",
+      "kind": "exit",
+      "issued_on": "2026-12-02",
+      "price_at_signal": 195500.0,
+      "signals": [
+        "등급 하락(안전→보통)"
+      ],
+      "status": "exit_hit",
+      "age": 10,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-16",
+      "resolved_on": "2026-12-16",
+      "change_pct": -11.0
     },
     {
       "stock_id": "US_COHR",
@@ -2481,7 +2487,7 @@
   ],
   "signal_state": {
     "KR_005930": {
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "keys": [
         "trail",
         "ma20"
@@ -2500,20 +2506,24 @@
       }
     },
     "KR_000660": {
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "keys": [
-        "trail",
         "ma20"
       ],
       "since": {
-        "trail": "2026-12-15",
         "ma20": "2026-12-15"
       },
-      "prev": [],
-      "prev_since": {}
+      "prev": [
+        "trail",
+        "ma20"
+      ],
+      "prev_since": {
+        "trail": "2026-12-15",
+        "ma20": "2026-12-15"
+      }
     },
     "KR_069500": {
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "keys": [
         "trail",
         "ma20"
@@ -2523,9 +2533,11 @@
         "ma20": "2026-12-11"
       },
       "prev": [
+        "trail",
         "ma20"
       ],
       "prev_since": {
+        "trail": "2026-12-15",
         "ma20": "2026-12-11"
       }
     },
