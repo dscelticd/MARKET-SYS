@@ -27,9 +27,9 @@
       "target1": 135.74,
       "risk_reward": 2.42,
       "status": "pending",
-      "age": 12,
+      "age": 13,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15"
+      "last_eval": "2026-12-16"
     },
     {
       "stock_id": "KR_015760",
@@ -79,34 +79,6 @@
       "last_eval": "2026-12-16",
       "filled_on": "2026-12-07",
       "fill_price": 152600.0
-    },
-    {
-      "stock_id": "US_QQQ",
-      "name": "Invesco QQQ",
-      "kind": "exit",
-      "issued_on": "2026-12-02",
-      "price_at_signal": 666.26,
-      "signals": [
-        "등급 하락(안전→보통)"
-      ],
-      "status": "pending",
-      "age": 9,
-      "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15"
-    },
-    {
-      "stock_id": "US_NVDA",
-      "name": "NVIDIA",
-      "kind": "exit",
-      "issued_on": "2026-12-02",
-      "price_at_signal": 151.72,
-      "signals": [
-        "등급 하락(안전→보통)"
-      ],
-      "status": "pending",
-      "age": 9,
-      "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15"
     },
     {
       "stock_id": "KR_042700",
@@ -176,9 +148,9 @@
         "20일선($659.77) 아래 마감"
       ],
       "status": "pending",
-      "age": 7,
+      "age": 8,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15"
+      "last_eval": "2026-12-16"
     },
     {
       "stock_id": "US_VOO",
@@ -190,9 +162,9 @@
         "20일선($674.84) 아래 마감"
       ],
       "status": "pending",
-      "age": 7,
+      "age": 8,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15"
+      "last_eval": "2026-12-16"
     },
     {
       "stock_id": "US_SCHD",
@@ -204,9 +176,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 7,
+      "age": 8,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15"
+      "last_eval": "2026-12-16"
     },
     {
       "stock_id": "US_VST",
@@ -219,9 +191,9 @@
       "target1": 136.73,
       "risk_reward": 2.8,
       "status": "pending",
-      "age": 6,
+      "age": 7,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15"
+      "last_eval": "2026-12-16"
     },
     {
       "stock_id": "US_SNDK",
@@ -234,9 +206,9 @@
       "target1": 225.92,
       "risk_reward": 10.74,
       "status": "pending",
-      "age": 6,
+      "age": 7,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15"
+      "last_eval": "2026-12-16"
     },
     {
       "stock_id": "US_NVDA",
@@ -248,9 +220,9 @@
         "등급 하락(보통→주의)"
       ],
       "status": "pending",
-      "age": 6,
+      "age": 7,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15"
+      "last_eval": "2026-12-16"
     },
     {
       "stock_id": "KR_000660",
@@ -290,9 +262,9 @@
         "추적 손절선($635.48) 이탈"
       ],
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15"
+      "last_eval": "2026-12-16"
     },
     {
       "stock_id": "US_VOO",
@@ -304,9 +276,9 @@
         "추적 손절선($660.69) 이탈"
       ],
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15"
+      "last_eval": "2026-12-16"
     },
     {
       "stock_id": "US_SCHD",
@@ -320,9 +292,9 @@
         "저항 구간 도달(남은 여력 +0.9%)"
       ],
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15"
+      "last_eval": "2026-12-16"
     },
     {
       "stock_id": "TW_TSM",
@@ -335,9 +307,9 @@
       "target1": 381.87,
       "risk_reward": 2.5,
       "status": "active",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15",
+      "last_eval": "2026-12-16",
       "filled_on": "2026-12-11",
       "fill_price": 323.2099914550781
     },
@@ -351,9 +323,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15"
+      "last_eval": "2026-12-16"
     },
     {
       "stock_id": "KR_005930",
@@ -411,9 +383,9 @@
       "target1": 303.25,
       "risk_reward": 2.68,
       "status": "active",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15",
+      "last_eval": "2026-12-16",
       "filled_on": "2026-12-14",
       "fill_price": 236.37
     },
@@ -447,26 +419,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 1,
+      "age": 2,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15"
-    },
-    {
-      "stock_id": "US_SPCX",
-      "name": "SpaceX",
-      "kind": "entry",
-      "issued_on": "2026-12-14",
-      "entry_low": 145.36,
-      "entry_high": 146.95,
-      "stop": 137.97,
-      "target1": 147.6,
-      "risk_reward": 0.18,
-      "status": "active",
-      "age": 1,
-      "logic": "d7aa7b389659",
-      "last_eval": "2026-12-15",
-      "filled_on": "2026-12-15",
-      "fill_price": 146.95
+      "last_eval": "2026-12-16"
     },
     {
       "stock_id": "KR_000660",
@@ -519,8 +474,75 @@
       "target1": 276.75,
       "risk_reward": 1.92,
       "status": "pending",
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-16"
+    },
+    {
+      "stock_id": "US_SPCX",
+      "name": "SpaceX",
+      "kind": "entry",
+      "issued_on": "2026-12-16",
+      "entry_low": 145.36,
+      "entry_high": 147.21,
+      "stop": 138.98,
+      "target1": 147.6,
+      "risk_reward": 0.18,
+      "status": "pending",
       "age": 0,
       "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "US_QQQ",
+      "name": "Invesco QQQ",
+      "kind": "exit",
+      "issued_on": "2026-12-02",
+      "price_at_signal": 666.26,
+      "signals": [
+        "등급 하락(안전→보통)"
+      ],
+      "status": "exit_hit",
+      "age": 10,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-16",
+      "resolved_on": "2026-12-16",
+      "change_pct": -4.1
+    },
+    {
+      "stock_id": "US_NVDA",
+      "name": "NVIDIA",
+      "kind": "exit",
+      "issued_on": "2026-12-02",
+      "price_at_signal": 151.72,
+      "signals": [
+        "등급 하락(안전→보통)"
+      ],
+      "status": "exit_hit",
+      "age": 10,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-16",
+      "resolved_on": "2026-12-16",
+      "change_pct": -18.75
+    },
+    {
+      "stock_id": "US_SPCX",
+      "name": "SpaceX",
+      "kind": "entry",
+      "issued_on": "2026-12-14",
+      "entry_low": 145.36,
+      "entry_high": 146.95,
+      "stop": 137.97,
+      "target1": 147.6,
+      "risk_reward": 0.18,
+      "status": "win",
+      "age": 2,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-16",
+      "filled_on": "2026-12-15",
+      "fill_price": 146.95,
+      "resolved_on": "2026-12-16",
+      "exit_price": 150.52499389648438,
+      "r_multiple": 0.4
     },
     {
       "stock_id": "KR_005930",
@@ -2542,13 +2564,11 @@
       }
     },
     "US_QQQ": {
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "keys": [
-        "trail",
         "ma20"
       ],
       "since": {
-        "trail": "2026-12-10",
         "ma20": "2026-12-04"
       },
       "prev": [
@@ -2561,7 +2581,7 @@
       }
     },
     "US_VOO": {
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "keys": [
         "trail",
         "ma20"
@@ -2580,7 +2600,7 @@
       }
     },
     "US_SCHD": {
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "keys": [
         "trail",
         "ma20"
@@ -2599,16 +2619,14 @@
       }
     },
     "US_NVDA": {
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "keys": [
         "trail",
-        "ma20",
-        "grade"
+        "ma20"
       ],
       "since": {
         "trail": null,
-        "ma20": null,
-        "grade": "2026-12-14"
+        "ma20": null
       },
       "prev": [
         "trail",
