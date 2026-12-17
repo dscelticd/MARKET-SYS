@@ -11,8 +11,8 @@
       "target1": 221000.0,
       "risk_reward": 8.57,
       "status": "active",
-      "age": 16,
-      "last_eval": "2026-12-16",
+      "age": 17,
+      "last_eval": "2026-12-17",
       "filled_on": "2026-11-25",
       "fill_price": 138100.0
     },
@@ -42,9 +42,9 @@
       "target1": 30550.0,
       "risk_reward": 3.83,
       "status": "pending",
-      "age": 12,
+      "age": 13,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-16"
+      "last_eval": "2026-12-17"
     },
     {
       "stock_id": "KR_138080",
@@ -57,9 +57,9 @@
       "target1": 30400.0,
       "risk_reward": 2.02,
       "status": "active",
-      "age": 12,
+      "age": 13,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-16",
+      "last_eval": "2026-12-17",
       "filled_on": "2026-12-01",
       "fill_price": 25400.0
     },
@@ -74,9 +74,9 @@
       "target1": 214000.0,
       "risk_reward": 4.55,
       "status": "active",
-      "age": 9,
+      "age": 10,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-16",
+      "last_eval": "2026-12-17",
       "filled_on": "2026-12-07",
       "fill_price": 152600.0
     },
@@ -91,9 +91,9 @@
       "target1": 188200.0,
       "risk_reward": 2.4,
       "status": "pending",
-      "age": 9,
+      "age": 10,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-16"
+      "last_eval": "2026-12-17"
     },
     {
       "stock_id": "KR_005930",
@@ -106,9 +106,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 8,
+      "age": 9,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-16"
+      "last_eval": "2026-12-17"
     },
     {
       "stock_id": "KR_000660",
@@ -120,9 +120,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 8,
+      "age": 9,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-16"
+      "last_eval": "2026-12-17"
     },
     {
       "stock_id": "KR_069500",
@@ -134,9 +134,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 8,
+      "age": 9,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-16"
+      "last_eval": "2026-12-17"
     },
     {
       "stock_id": "US_QQQ",
@@ -234,9 +234,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 5,
+      "age": 6,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-16"
+      "last_eval": "2026-12-17"
     },
     {
       "stock_id": "KR_069500",
@@ -248,9 +248,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 5,
+      "age": 6,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-16"
+      "last_eval": "2026-12-17"
     },
     {
       "stock_id": "US_QQQ",
@@ -338,9 +338,9 @@
         "등급 하락(안전→주의)"
       ],
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-16"
+      "last_eval": "2026-12-17"
     },
     {
       "stock_id": "KR_000660",
@@ -353,9 +353,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-16"
+      "last_eval": "2026-12-17"
     },
     {
       "stock_id": "KR_069500",
@@ -368,9 +368,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-16"
+      "last_eval": "2026-12-17"
     },
     {
       "stock_id": "US_CIEN",
@@ -400,9 +400,9 @@
       "target1": 98600.0,
       "risk_reward": 2.77,
       "status": "active",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-16",
+      "last_eval": "2026-12-17",
       "filled_on": "2026-12-16",
       "fill_price": 77400.0
     },
@@ -440,9 +440,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 1,
+      "age": 2,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-16"
+      "last_eval": "2026-12-17"
     },
     {
       "stock_id": "KR_069500",
@@ -459,9 +459,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 1,
+      "age": 2,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-16"
+      "last_eval": "2026-12-17"
     },
     {
       "stock_id": "US_COHR",
@@ -2509,7 +2509,7 @@
   ],
   "signal_state": {
     "KR_005930": {
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "keys": [
         "trail",
         "ma20"
@@ -2528,32 +2528,20 @@
       }
     },
     "KR_000660": {
-      "date": "2026-12-16",
-      "keys": [
-        "ma20"
-      ],
-      "since": {
-        "ma20": "2026-12-15"
-      },
+      "date": "2026-12-17",
+      "keys": [],
+      "since": {},
       "prev": [
-        "trail",
         "ma20"
       ],
       "prev_since": {
-        "trail": "2026-12-15",
         "ma20": "2026-12-15"
       }
     },
     "KR_069500": {
-      "date": "2026-12-16",
-      "keys": [
-        "trail",
-        "ma20"
-      ],
-      "since": {
-        "trail": "2026-12-15",
-        "ma20": "2026-12-11"
-      },
+      "date": "2026-12-17",
+      "keys": [],
+      "since": {},
       "prev": [
         "trail",
         "ma20"
