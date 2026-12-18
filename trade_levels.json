@@ -11,8 +11,8 @@
       "target1": 221000.0,
       "risk_reward": 8.57,
       "status": "active",
-      "age": 17,
-      "last_eval": "2026-12-17",
+      "age": 18,
+      "last_eval": "2026-12-18",
       "filled_on": "2026-11-25",
       "fill_price": 138100.0
     },
@@ -42,9 +42,9 @@
       "target1": 30550.0,
       "risk_reward": 3.83,
       "status": "pending",
-      "age": 13,
+      "age": 14,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17"
+      "last_eval": "2026-12-18"
     },
     {
       "stock_id": "KR_138080",
@@ -57,9 +57,9 @@
       "target1": 30400.0,
       "risk_reward": 2.02,
       "status": "active",
-      "age": 13,
+      "age": 14,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17",
+      "last_eval": "2026-12-18",
       "filled_on": "2026-12-01",
       "fill_price": 25400.0
     },
@@ -74,9 +74,9 @@
       "target1": 214000.0,
       "risk_reward": 4.55,
       "status": "active",
-      "age": 10,
+      "age": 11,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17",
+      "last_eval": "2026-12-18",
       "filled_on": "2026-12-07",
       "fill_price": 152600.0
     },
@@ -91,52 +91,9 @@
       "target1": 188200.0,
       "risk_reward": 2.4,
       "status": "pending",
-      "age": 10,
+      "age": 11,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17"
-    },
-    {
-      "stock_id": "KR_005930",
-      "name": "삼성전자",
-      "kind": "exit",
-      "issued_on": "2026-12-04",
-      "price_at_signal": 188800.0,
-      "signals": [
-        "20일선(191,400원) 아래 마감",
-        "등급 하락(안전→보통)"
-      ],
-      "status": "pending",
-      "age": 9,
-      "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17"
-    },
-    {
-      "stock_id": "KR_000660",
-      "name": "SK하이닉스",
-      "kind": "exit",
-      "issued_on": "2026-12-04",
-      "price_at_signal": 1253000.0,
-      "signals": [
-        "등급 하락(안전→보통)"
-      ],
-      "status": "pending",
-      "age": 9,
-      "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17"
-    },
-    {
-      "stock_id": "KR_069500",
-      "name": "KODEX 200",
-      "kind": "exit",
-      "issued_on": "2026-12-04",
-      "price_at_signal": 82330.0,
-      "signals": [
-        "등급 하락(안전→보통)"
-      ],
-      "status": "pending",
-      "age": 9,
-      "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17"
+      "last_eval": "2026-12-18"
     },
     {
       "stock_id": "US_QQQ",
@@ -234,9 +191,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 6,
+      "age": 7,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17"
+      "last_eval": "2026-12-18"
     },
     {
       "stock_id": "KR_069500",
@@ -248,9 +205,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 6,
+      "age": 7,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17"
+      "last_eval": "2026-12-18"
     },
     {
       "stock_id": "US_QQQ",
@@ -338,9 +295,9 @@
         "등급 하락(안전→주의)"
       ],
       "status": "pending",
-      "age": 4,
+      "age": 5,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17"
+      "last_eval": "2026-12-18"
     },
     {
       "stock_id": "KR_000660",
@@ -353,9 +310,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 4,
+      "age": 5,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17"
+      "last_eval": "2026-12-18"
     },
     {
       "stock_id": "KR_069500",
@@ -368,9 +325,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 4,
+      "age": 5,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17"
+      "last_eval": "2026-12-18"
     },
     {
       "stock_id": "US_CIEN",
@@ -400,9 +357,9 @@
       "target1": 98600.0,
       "risk_reward": 2.77,
       "status": "active",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17",
+      "last_eval": "2026-12-18",
       "filled_on": "2026-12-16",
       "fill_price": 77400.0
     },
@@ -440,9 +397,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17"
+      "last_eval": "2026-12-18"
     },
     {
       "stock_id": "KR_069500",
@@ -459,9 +416,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17"
+      "last_eval": "2026-12-18"
     },
     {
       "stock_id": "US_COHR",
@@ -494,6 +451,55 @@
       "last_eval": "2026-12-17",
       "filled_on": "2026-12-17",
       "fill_price": 147.21
+    },
+    {
+      "stock_id": "KR_005930",
+      "name": "삼성전자",
+      "kind": "exit",
+      "issued_on": "2026-12-04",
+      "price_at_signal": 188800.0,
+      "signals": [
+        "20일선(191,400원) 아래 마감",
+        "등급 하락(안전→보통)"
+      ],
+      "status": "exit_hit",
+      "age": 10,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-18",
+      "resolved_on": "2026-12-18",
+      "change_pct": -5.67
+    },
+    {
+      "stock_id": "KR_000660",
+      "name": "SK하이닉스",
+      "kind": "exit",
+      "issued_on": "2026-12-04",
+      "price_at_signal": 1253000.0,
+      "signals": [
+        "등급 하락(안전→보통)"
+      ],
+      "status": "exit_hit",
+      "age": 10,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-18",
+      "resolved_on": "2026-12-18",
+      "change_pct": -2.23
+    },
+    {
+      "stock_id": "KR_069500",
+      "name": "KODEX 200",
+      "kind": "exit",
+      "issued_on": "2026-12-04",
+      "price_at_signal": 82330.0,
+      "signals": [
+        "등급 하락(안전→보통)"
+      ],
+      "status": "exit_hit",
+      "age": 10,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-18",
+      "resolved_on": "2026-12-18",
+      "change_pct": -2.74
     },
     {
       "stock_id": "US_QQQ",
@@ -2512,7 +2518,7 @@
   ],
   "signal_state": {
     "KR_005930": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "keys": [
         "trail",
         "ma20"
@@ -2531,28 +2537,18 @@
       }
     },
     "KR_000660": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "keys": [],
       "since": {},
-      "prev": [
-        "ma20"
-      ],
-      "prev_since": {
-        "ma20": "2026-12-15"
-      }
+      "prev": [],
+      "prev_since": {}
     },
     "KR_069500": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "keys": [],
       "since": {},
-      "prev": [
-        "trail",
-        "ma20"
-      ],
-      "prev_since": {
-        "trail": "2026-12-15",
-        "ma20": "2026-12-11"
-      }
+      "prev": [],
+      "prev_since": {}
     },
     "US_QQQ": {
       "date": "2026-12-17",
