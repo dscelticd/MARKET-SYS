@@ -27,9 +27,9 @@
       "target1": 135.74,
       "risk_reward": 2.42,
       "status": "pending",
-      "age": 14,
+      "age": 15,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17"
+      "last_eval": "2026-12-18"
     },
     {
       "stock_id": "KR_015760",
@@ -96,48 +96,6 @@
       "last_eval": "2026-12-18"
     },
     {
-      "stock_id": "US_QQQ",
-      "name": "Invesco QQQ",
-      "kind": "exit",
-      "issued_on": "2026-12-04",
-      "price_at_signal": 654.41,
-      "signals": [
-        "20일선($659.77) 아래 마감"
-      ],
-      "status": "pending",
-      "age": 9,
-      "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17"
-    },
-    {
-      "stock_id": "US_VOO",
-      "name": "Vanguard S&P500 ETF",
-      "kind": "exit",
-      "issued_on": "2026-12-04",
-      "price_at_signal": 669.37,
-      "signals": [
-        "20일선($674.84) 아래 마감"
-      ],
-      "status": "pending",
-      "age": 9,
-      "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17"
-    },
-    {
-      "stock_id": "US_SCHD",
-      "name": "Schwab US Dividend ETF",
-      "kind": "exit",
-      "issued_on": "2026-12-04",
-      "price_at_signal": 35.71,
-      "signals": [
-        "등급 하락(안전→보통)"
-      ],
-      "status": "pending",
-      "age": 9,
-      "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17"
-    },
-    {
       "stock_id": "US_VST",
       "name": "Vistra Energy",
       "kind": "entry",
@@ -148,9 +106,9 @@
       "target1": 136.73,
       "risk_reward": 2.8,
       "status": "pending",
-      "age": 8,
+      "age": 9,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17"
+      "last_eval": "2026-12-18"
     },
     {
       "stock_id": "US_SNDK",
@@ -163,9 +121,9 @@
       "target1": 225.92,
       "risk_reward": 10.74,
       "status": "pending",
-      "age": 8,
+      "age": 9,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17"
+      "last_eval": "2026-12-18"
     },
     {
       "stock_id": "US_NVDA",
@@ -177,9 +135,9 @@
         "등급 하락(보통→주의)"
       ],
       "status": "pending",
-      "age": 8,
+      "age": 9,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17"
+      "last_eval": "2026-12-18"
     },
     {
       "stock_id": "KR_000660",
@@ -219,9 +177,9 @@
         "추적 손절선($635.48) 이탈"
       ],
       "status": "pending",
-      "age": 5,
+      "age": 6,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17"
+      "last_eval": "2026-12-18"
     },
     {
       "stock_id": "US_VOO",
@@ -233,9 +191,9 @@
         "추적 손절선($660.69) 이탈"
       ],
       "status": "pending",
-      "age": 5,
+      "age": 6,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17"
+      "last_eval": "2026-12-18"
     },
     {
       "stock_id": "US_SCHD",
@@ -249,9 +207,9 @@
         "저항 구간 도달(남은 여력 +0.9%)"
       ],
       "status": "pending",
-      "age": 5,
+      "age": 6,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17"
+      "last_eval": "2026-12-18"
     },
     {
       "stock_id": "TW_TSM",
@@ -264,9 +222,9 @@
       "target1": 381.87,
       "risk_reward": 2.5,
       "status": "active",
-      "age": 5,
+      "age": 6,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17",
+      "last_eval": "2026-12-18",
       "filled_on": "2026-12-11",
       "fill_price": 323.2099914550781
     },
@@ -280,9 +238,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 5,
+      "age": 6,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17"
+      "last_eval": "2026-12-18"
     },
     {
       "stock_id": "KR_005930",
@@ -340,9 +298,9 @@
       "target1": 303.25,
       "risk_reward": 2.68,
       "status": "active",
-      "age": 4,
+      "age": 5,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17",
+      "last_eval": "2026-12-18",
       "filled_on": "2026-12-14",
       "fill_price": 236.37
     },
@@ -376,9 +334,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17"
+      "last_eval": "2026-12-18"
     },
     {
       "stock_id": "KR_000660",
@@ -431,9 +389,135 @@
       "target1": 276.75,
       "risk_reward": 1.92,
       "status": "pending",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17"
+      "last_eval": "2026-12-18"
+    },
+    {
+      "stock_id": "KR_005930",
+      "name": "삼성전자",
+      "kind": "exit",
+      "issued_on": "2026-12-18",
+      "price_at_signal": 178100.0,
+      "signals": [
+        "등급 하락(안전→보통)"
+      ],
+      "signal_keys": [
+        "grade"
+      ],
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "KR_000660",
+      "name": "SK하이닉스",
+      "kind": "exit",
+      "issued_on": "2026-12-18",
+      "price_at_signal": 1225000.0,
+      "signals": [
+        "등급 하락(안전→보통)"
+      ],
+      "signal_keys": [
+        "grade"
+      ],
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "KR_069500",
+      "name": "KODEX 200",
+      "kind": "exit",
+      "issued_on": "2026-12-18",
+      "price_at_signal": 80075.0,
+      "signals": [
+        "등급 하락(안전→보통)"
+      ],
+      "signal_keys": [
+        "grade"
+      ],
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "US_SCHD",
+      "name": "Schwab US Dividend ETF",
+      "kind": "exit",
+      "issued_on": "2026-12-18",
+      "price_at_signal": 34.19,
+      "signals": [
+        "등급 하락(안전→보통)"
+      ],
+      "signal_keys": [
+        "grade"
+      ],
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "US_SPCX",
+      "name": "SpaceX",
+      "kind": "entry",
+      "issued_on": "2026-12-18",
+      "entry_low": 145.36,
+      "entry_high": 148.49,
+      "stop": 139.1,
+      "target1": 155.0,
+      "risk_reward": 1.03,
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "US_QQQ",
+      "name": "Invesco QQQ",
+      "kind": "exit",
+      "issued_on": "2026-12-04",
+      "price_at_signal": 654.41,
+      "signals": [
+        "20일선($659.77) 아래 마감"
+      ],
+      "status": "exit_miss",
+      "age": 10,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-18",
+      "resolved_on": "2026-12-18",
+      "change_pct": 3.59
+    },
+    {
+      "stock_id": "US_VOO",
+      "name": "Vanguard S&P500 ETF",
+      "kind": "exit",
+      "issued_on": "2026-12-04",
+      "price_at_signal": 669.37,
+      "signals": [
+        "20일선($674.84) 아래 마감"
+      ],
+      "status": "exit_miss",
+      "age": 10,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-18",
+      "resolved_on": "2026-12-18",
+      "change_pct": 0.2
+    },
+    {
+      "stock_id": "US_SCHD",
+      "name": "Schwab US Dividend ETF",
+      "kind": "exit",
+      "issued_on": "2026-12-04",
+      "price_at_signal": 35.71,
+      "signals": [
+        "등급 하락(안전→보통)"
+      ],
+      "status": "exit_hit",
+      "age": 10,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-18",
+      "resolved_on": "2026-12-18",
+      "change_pct": -4.26
     },
     {
       "stock_id": "US_SPCX",
@@ -445,12 +529,15 @@
       "stop": 138.98,
       "target1": 147.6,
       "risk_reward": 0.18,
-      "status": "active",
-      "age": 1,
+      "status": "win",
+      "age": 2,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-17",
+      "last_eval": "2026-12-18",
       "filled_on": "2026-12-17",
-      "fill_price": 147.21
+      "fill_price": 147.21,
+      "resolved_on": "2026-12-18",
+      "exit_price": 151.4600067138672,
+      "r_multiple": 0.52
     },
     {
       "stock_id": "KR_005930",
@@ -2521,11 +2608,13 @@
       "date": "2026-12-18",
       "keys": [
         "trail",
-        "ma20"
+        "ma20",
+        "grade"
       ],
       "since": {
         "trail": "2026-12-11",
-        "ma20": "2026-12-04"
+        "ma20": "2026-12-04",
+        "grade": "2026-12-18"
       },
       "prev": [
         "trail",
@@ -2538,51 +2627,51 @@
     },
     "KR_000660": {
       "date": "2026-12-18",
-      "keys": [],
-      "since": {},
+      "keys": [
+        "grade"
+      ],
+      "since": {
+        "grade": "2026-12-18"
+      },
       "prev": [],
       "prev_since": {}
     },
     "KR_069500": {
+      "date": "2026-12-18",
+      "keys": [
+        "grade"
+      ],
+      "since": {
+        "grade": "2026-12-18"
+      },
+      "prev": [],
+      "prev_since": {}
+    },
+    "US_QQQ": {
       "date": "2026-12-18",
       "keys": [],
       "since": {},
       "prev": [],
       "prev_since": {}
     },
-    "US_QQQ": {
-      "date": "2026-12-17",
-      "keys": [],
-      "since": {},
-      "prev": [
-        "ma20"
-      ],
-      "prev_since": {
-        "ma20": "2026-12-04"
-      }
-    },
     "US_VOO": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "keys": [],
       "since": {},
-      "prev": [
-        "trail",
-        "ma20"
-      ],
-      "prev_since": {
-        "trail": "2026-12-10",
-        "ma20": "2026-12-04"
-      }
+      "prev": [],
+      "prev_since": {}
     },
     "US_SCHD": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "keys": [
         "trail",
-        "ma20"
+        "ma20",
+        "grade"
       ],
       "since": {
         "trail": "2026-12-10",
-        "ma20": "2026-12-10"
+        "ma20": "2026-12-10",
+        "grade": "2026-12-18"
       },
       "prev": [
         "trail",
@@ -2594,14 +2683,12 @@
       }
     },
     "US_NVDA": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "keys": [
-        "trail",
-        "ma20"
+        "trail"
       ],
       "since": {
-        "trail": null,
-        "ma20": null
+        "trail": null
       },
       "prev": [
         "trail",
