@@ -11,8 +11,8 @@
       "target1": 221000.0,
       "risk_reward": 8.57,
       "status": "active",
-      "age": 18,
-      "last_eval": "2026-12-18",
+      "age": 19,
+      "last_eval": "2026-12-21",
       "filled_on": "2026-11-25",
       "fill_price": 138100.0
     },
@@ -42,9 +42,9 @@
       "target1": 30550.0,
       "risk_reward": 3.83,
       "status": "pending",
-      "age": 14,
+      "age": 15,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-18"
+      "last_eval": "2026-12-21"
     },
     {
       "stock_id": "KR_138080",
@@ -57,9 +57,9 @@
       "target1": 30400.0,
       "risk_reward": 2.02,
       "status": "active",
-      "age": 14,
+      "age": 15,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-18",
+      "last_eval": "2026-12-21",
       "filled_on": "2026-12-01",
       "fill_price": 25400.0
     },
@@ -74,9 +74,9 @@
       "target1": 214000.0,
       "risk_reward": 4.55,
       "status": "active",
-      "age": 11,
+      "age": 12,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-18",
+      "last_eval": "2026-12-21",
       "filled_on": "2026-12-07",
       "fill_price": 152600.0
     },
@@ -91,9 +91,9 @@
       "target1": 188200.0,
       "risk_reward": 2.4,
       "status": "pending",
-      "age": 11,
+      "age": 12,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-18"
+      "last_eval": "2026-12-21"
     },
     {
       "stock_id": "US_VST",
@@ -149,9 +149,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 7,
+      "age": 8,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-18"
+      "last_eval": "2026-12-21"
     },
     {
       "stock_id": "KR_069500",
@@ -163,9 +163,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 7,
+      "age": 8,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-18"
+      "last_eval": "2026-12-21"
     },
     {
       "stock_id": "US_QQQ",
@@ -253,9 +253,9 @@
         "등급 하락(안전→주의)"
       ],
       "status": "pending",
-      "age": 5,
+      "age": 6,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-18"
+      "last_eval": "2026-12-21"
     },
     {
       "stock_id": "KR_000660",
@@ -268,9 +268,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 5,
+      "age": 6,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-18"
+      "last_eval": "2026-12-21"
     },
     {
       "stock_id": "KR_069500",
@@ -283,9 +283,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 5,
+      "age": 6,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-18"
+      "last_eval": "2026-12-21"
     },
     {
       "stock_id": "US_CIEN",
@@ -303,23 +303,6 @@
       "last_eval": "2026-12-18",
       "filled_on": "2026-12-14",
       "fill_price": 236.37
-    },
-    {
-      "stock_id": "KR_319660",
-      "name": "피에스케이",
-      "kind": "entry",
-      "issued_on": "2026-12-14",
-      "entry_low": 74100.0,
-      "entry_high": 77400.0,
-      "stop": 67500.0,
-      "target1": 98600.0,
-      "risk_reward": 2.77,
-      "status": "active",
-      "age": 4,
-      "logic": "d7aa7b389659",
-      "last_eval": "2026-12-18",
-      "filled_on": "2026-12-16",
-      "fill_price": 77400.0
     },
     {
       "stock_id": "US_NVDA",
@@ -355,9 +338,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-18"
+      "last_eval": "2026-12-21"
     },
     {
       "stock_id": "KR_069500",
@@ -374,9 +357,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-18"
+      "last_eval": "2026-12-21"
     },
     {
       "stock_id": "US_COHR",
@@ -406,8 +389,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 0,
-      "logic": "d7aa7b389659"
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-21"
     },
     {
       "stock_id": "KR_000660",
@@ -422,8 +406,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 0,
-      "logic": "d7aa7b389659"
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-21"
     },
     {
       "stock_id": "KR_069500",
@@ -438,8 +423,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 0,
-      "logic": "d7aa7b389659"
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-21"
     },
     {
       "stock_id": "US_SCHD",
@@ -470,6 +456,40 @@
       "status": "pending",
       "age": 0,
       "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "KR_319660",
+      "name": "피에스케이",
+      "kind": "entry",
+      "issued_on": "2026-12-21",
+      "entry_low": 74100.0,
+      "entry_high": 77400.0,
+      "stop": 67500.0,
+      "target1": 98600.0,
+      "risk_reward": 2.77,
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "KR_319660",
+      "name": "피에스케이",
+      "kind": "entry",
+      "issued_on": "2026-12-14",
+      "entry_low": 74100.0,
+      "entry_high": 77400.0,
+      "stop": 67500.0,
+      "target1": 98600.0,
+      "risk_reward": 2.77,
+      "status": "win",
+      "age": 5,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-21",
+      "filled_on": "2026-12-16",
+      "fill_price": 77400.0,
+      "resolved_on": "2026-12-21",
+      "exit_price": 98600.0,
+      "r_multiple": 2.14
     },
     {
       "stock_id": "US_QQQ",
@@ -2605,15 +2625,9 @@
   ],
   "signal_state": {
     "KR_005930": {
-      "date": "2026-12-18",
-      "keys": [
-        "trail",
-        "ma20"
-      ],
-      "since": {
-        "trail": "2026-12-11",
-        "ma20": "2026-12-04"
-      },
+      "date": "2026-12-21",
+      "keys": [],
+      "since": {},
       "prev": [
         "trail",
         "ma20"
@@ -2624,14 +2638,14 @@
       }
     },
     "KR_000660": {
-      "date": "2026-12-18",
+      "date": "2026-12-21",
       "keys": [],
       "since": {},
       "prev": [],
       "prev_since": {}
     },
     "KR_069500": {
-      "date": "2026-12-18",
+      "date": "2026-12-21",
       "keys": [],
       "since": {},
       "prev": [],
@@ -2655,11 +2669,13 @@
       "date": "2026-12-18",
       "keys": [
         "trail",
-        "ma20"
+        "ma20",
+        "grade"
       ],
       "since": {
         "trail": "2026-12-10",
-        "ma20": "2026-12-10"
+        "ma20": "2026-12-10",
+        "grade": "2026-12-18"
       },
       "prev": [
         "trail",
