@@ -1,22 +1,6 @@
 {
   "records": [
     {
-      "stock_id": "KR_066570",
-      "name": "LG전자",
-      "kind": "entry",
-      "issued_on": "2026-11-24",
-      "entry_low": 141900.0,
-      "entry_high": 143200.0,
-      "stop": 133400.0,
-      "target1": 221000.0,
-      "risk_reward": 8.57,
-      "status": "active",
-      "age": 19,
-      "last_eval": "2026-12-21",
-      "filled_on": "2026-11-25",
-      "fill_price": 138100.0
-    },
-    {
       "stock_id": "US_QTUM",
       "name": "Defiance Quantum ETF",
       "kind": "entry",
@@ -42,9 +26,9 @@
       "target1": 30550.0,
       "risk_reward": 3.83,
       "status": "pending",
-      "age": 15,
+      "age": 16,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-21"
+      "last_eval": "2026-12-22"
     },
     {
       "stock_id": "KR_138080",
@@ -57,9 +41,9 @@
       "target1": 30400.0,
       "risk_reward": 2.02,
       "status": "active",
-      "age": 15,
+      "age": 16,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-21",
+      "last_eval": "2026-12-22",
       "filled_on": "2026-12-01",
       "fill_price": 25400.0
     },
@@ -74,9 +58,9 @@
       "target1": 214000.0,
       "risk_reward": 4.55,
       "status": "active",
-      "age": 12,
+      "age": 13,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-21",
+      "last_eval": "2026-12-22",
       "filled_on": "2026-12-07",
       "fill_price": 152600.0
     },
@@ -91,9 +75,9 @@
       "target1": 188200.0,
       "risk_reward": 2.4,
       "status": "pending",
-      "age": 12,
+      "age": 13,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-21"
+      "last_eval": "2026-12-22"
     },
     {
       "stock_id": "US_VST",
@@ -135,9 +119,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 8,
+      "age": 9,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-21"
+      "last_eval": "2026-12-22"
     },
     {
       "stock_id": "KR_069500",
@@ -149,9 +133,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 8,
+      "age": 9,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-21"
+      "last_eval": "2026-12-22"
     },
     {
       "stock_id": "US_QQQ",
@@ -239,9 +223,9 @@
         "등급 하락(안전→주의)"
       ],
       "status": "pending",
-      "age": 6,
+      "age": 7,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-21"
+      "last_eval": "2026-12-22"
     },
     {
       "stock_id": "KR_000660",
@@ -254,9 +238,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 6,
+      "age": 7,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-21"
+      "last_eval": "2026-12-22"
     },
     {
       "stock_id": "KR_069500",
@@ -269,9 +253,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 6,
+      "age": 7,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-21"
+      "last_eval": "2026-12-22"
     },
     {
       "stock_id": "US_CIEN",
@@ -324,9 +308,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 4,
+      "age": 5,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-21"
+      "last_eval": "2026-12-22"
     },
     {
       "stock_id": "KR_069500",
@@ -343,9 +327,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 4,
+      "age": 5,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-21"
+      "last_eval": "2026-12-22"
     },
     {
       "stock_id": "US_COHR",
@@ -375,9 +359,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 1,
+      "age": 2,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-21"
+      "last_eval": "2026-12-22"
     },
     {
       "stock_id": "KR_000660",
@@ -392,9 +376,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 1,
+      "age": 2,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-21"
+      "last_eval": "2026-12-22"
     },
     {
       "stock_id": "KR_069500",
@@ -409,9 +393,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 1,
+      "age": 2,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-21"
+      "last_eval": "2026-12-22"
     },
     {
       "stock_id": "US_SCHD",
@@ -456,8 +440,9 @@
       "target1": 98600.0,
       "risk_reward": 2.77,
       "status": "pending",
-      "age": 0,
-      "logic": "d7aa7b389659"
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-22"
     },
     {
       "stock_id": "US_QQQ",
@@ -506,6 +491,95 @@
       "status": "pending",
       "age": 0,
       "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "KR_005930",
+      "name": "삼성전자",
+      "kind": "exit",
+      "issued_on": "2026-12-22",
+      "price_at_signal": 178900.0,
+      "signals": [
+        "추적 손절선(184,100원) 이탈",
+        "20일선(182,600원) 아래 마감",
+        "등급 하락(안전→보통)"
+      ],
+      "signal_keys": [
+        "trail",
+        "ma20",
+        "grade"
+      ],
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "KR_000660",
+      "name": "SK하이닉스",
+      "kind": "exit",
+      "issued_on": "2026-12-22",
+      "price_at_signal": 1182000.0,
+      "signals": [
+        "20일선(1,207,000원) 아래 마감",
+        "등급 하락(안전→보통)"
+      ],
+      "signal_keys": [
+        "ma20",
+        "grade"
+      ],
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "KR_069500",
+      "name": "KODEX 200",
+      "kind": "exit",
+      "issued_on": "2026-12-22",
+      "price_at_signal": 80160.0,
+      "signals": [
+        "20일선(80,465원) 아래 마감",
+        "등급 하락(안전→보통)"
+      ],
+      "signal_keys": [
+        "ma20",
+        "grade"
+      ],
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "KR_066570",
+      "name": "LG전자",
+      "kind": "entry",
+      "issued_on": "2026-12-22",
+      "entry_low": 143600.0,
+      "entry_high": 148500.0,
+      "stop": 133800.0,
+      "target1": 168200.0,
+      "risk_reward": 1.81,
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "KR_066570",
+      "name": "LG전자",
+      "kind": "entry",
+      "issued_on": "2026-11-24",
+      "entry_low": 141900.0,
+      "entry_high": 143200.0,
+      "stop": 133400.0,
+      "target1": 221000.0,
+      "risk_reward": 8.57,
+      "status": "expired_open",
+      "age": 20,
+      "last_eval": "2026-12-22",
+      "filled_on": "2026-11-25",
+      "fill_price": 138100.0,
+      "resolved_on": "2026-12-22",
+      "exit_price": 167600.0,
+      "r_multiple": 6.28
     },
     {
       "stock_id": "US_NVDA",
@@ -2677,29 +2751,43 @@
   ],
   "signal_state": {
     "KR_005930": {
-      "date": "2026-12-21",
-      "keys": [],
-      "since": {},
-      "prev": [
+      "date": "2026-12-22",
+      "keys": [
         "trail",
-        "ma20"
+        "ma20",
+        "grade"
       ],
-      "prev_since": {
-        "trail": "2026-12-11",
-        "ma20": "2026-12-04"
-      }
+      "since": {
+        "trail": "2026-12-22",
+        "ma20": "2026-12-22",
+        "grade": "2026-12-22"
+      },
+      "prev": [],
+      "prev_since": {}
     },
     "KR_000660": {
-      "date": "2026-12-21",
-      "keys": [],
-      "since": {},
+      "date": "2026-12-22",
+      "keys": [
+        "ma20",
+        "grade"
+      ],
+      "since": {
+        "ma20": "2026-12-22",
+        "grade": "2026-12-22"
+      },
       "prev": [],
       "prev_since": {}
     },
     "KR_069500": {
-      "date": "2026-12-21",
-      "keys": [],
-      "since": {},
+      "date": "2026-12-22",
+      "keys": [
+        "ma20",
+        "grade"
+      ],
+      "since": {
+        "ma20": "2026-12-22",
+        "grade": "2026-12-22"
+      },
       "prev": [],
       "prev_since": {}
     },
@@ -2717,9 +2805,11 @@
     "US_VOO": {
       "date": "2026-12-21",
       "keys": [
+        "resistance",
         "grade"
       ],
       "since": {
+        "resistance": "2026-12-21",
         "grade": "2026-12-21"
       },
       "prev": [],
