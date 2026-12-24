@@ -26,9 +26,9 @@
       "target1": 30550.0,
       "risk_reward": 3.83,
       "status": "pending",
-      "age": 17,
+      "age": 18,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
+      "last_eval": "2026-12-24"
     },
     {
       "stock_id": "KR_138080",
@@ -41,9 +41,9 @@
       "target1": 30400.0,
       "risk_reward": 2.02,
       "status": "active",
-      "age": 17,
+      "age": 18,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23",
+      "last_eval": "2026-12-24",
       "filled_on": "2026-12-01",
       "fill_price": 25400.0
     },
@@ -58,9 +58,9 @@
       "target1": 214000.0,
       "risk_reward": 4.55,
       "status": "active",
-      "age": 14,
+      "age": 15,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23",
+      "last_eval": "2026-12-24",
       "filled_on": "2026-12-07",
       "fill_price": 152600.0
     },
@@ -75,9 +75,9 @@
       "target1": 188200.0,
       "risk_reward": 2.4,
       "status": "pending",
-      "age": 14,
+      "age": 15,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
+      "last_eval": "2026-12-24"
     },
     {
       "stock_id": "US_VST",
@@ -195,9 +195,9 @@
         "등급 하락(안전→주의)"
       ],
       "status": "pending",
-      "age": 8,
+      "age": 9,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
+      "last_eval": "2026-12-24"
     },
     {
       "stock_id": "KR_000660",
@@ -210,9 +210,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 8,
+      "age": 9,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
+      "last_eval": "2026-12-24"
     },
     {
       "stock_id": "KR_069500",
@@ -225,9 +225,9 @@
         "등급 하락(안전→보통)"
       ],
       "status": "pending",
-      "age": 8,
+      "age": 9,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
+      "last_eval": "2026-12-24"
     },
     {
       "stock_id": "US_CIEN",
@@ -280,9 +280,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 6,
+      "age": 7,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
+      "last_eval": "2026-12-24"
     },
     {
       "stock_id": "KR_069500",
@@ -299,9 +299,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 6,
+      "age": 7,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
+      "last_eval": "2026-12-24"
     },
     {
       "stock_id": "US_COHR",
@@ -331,9 +331,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
+      "last_eval": "2026-12-24"
     },
     {
       "stock_id": "KR_000660",
@@ -348,9 +348,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
+      "last_eval": "2026-12-24"
     },
     {
       "stock_id": "KR_069500",
@@ -365,9 +365,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
+      "last_eval": "2026-12-24"
     },
     {
       "stock_id": "US_SCHD",
@@ -397,9 +397,9 @@
       "target1": 98600.0,
       "risk_reward": 2.77,
       "status": "pending",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
+      "last_eval": "2026-12-24"
     },
     {
       "stock_id": "US_QQQ",
@@ -469,9 +469,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 1,
+      "age": 2,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
+      "last_eval": "2026-12-24"
     },
     {
       "stock_id": "KR_000660",
@@ -488,9 +488,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 1,
+      "age": 2,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
+      "last_eval": "2026-12-24"
     },
     {
       "stock_id": "KR_069500",
@@ -507,9 +507,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 1,
+      "age": 2,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
+      "last_eval": "2026-12-24"
     },
     {
       "stock_id": "KR_066570",
@@ -522,9 +522,9 @@
       "target1": 168200.0,
       "risk_reward": 1.81,
       "status": "pending",
-      "age": 1,
+      "age": 2,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
+      "last_eval": "2026-12-24"
     },
     {
       "stock_id": "US_QQQ",
@@ -590,8 +590,9 @@
         "trail"
       ],
       "status": "pending",
-      "age": 0,
-      "logic": "d7aa7b389659"
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-24"
     },
     {
       "stock_id": "US_VOO",
@@ -2864,7 +2865,7 @@
   ],
   "signal_state": {
     "KR_005930": {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "keys": [
         "trail",
         "ma20"
@@ -2875,17 +2876,15 @@
       },
       "prev": [
         "trail",
-        "ma20",
-        "grade"
+        "ma20"
       ],
       "prev_since": {
         "trail": "2026-12-22",
-        "ma20": "2026-12-22",
-        "grade": "2026-12-22"
+        "ma20": "2026-12-22"
       }
     },
     "KR_000660": {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "keys": [
         "trail",
         "ma20"
@@ -2895,29 +2894,23 @@
         "ma20": "2026-12-22"
       },
       "prev": [
-        "ma20",
-        "grade"
+        "trail",
+        "ma20"
       ],
       "prev_since": {
-        "ma20": "2026-12-22",
-        "grade": "2026-12-22"
+        "trail": "2026-12-23",
+        "ma20": "2026-12-22"
       }
     },
     "KR_069500": {
-      "date": "2026-12-23",
-      "keys": [
+      "date": "2026-12-24",
+      "keys": [],
+      "since": {},
+      "prev": [
         "ma20"
       ],
-      "since": {
-        "ma20": "2026-12-22"
-      },
-      "prev": [
-        "ma20",
-        "grade"
-      ],
       "prev_since": {
-        "ma20": "2026-12-22",
-        "grade": "2026-12-22"
+        "ma20": "2026-12-22"
       }
     },
     "US_QQQ": {
