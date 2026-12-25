@@ -569,6 +569,70 @@
       "last_eval": "2026-12-24"
     },
     {
+      "stock_id": "KR_005930",
+      "name": "삼성전자",
+      "kind": "exit",
+      "issued_on": "2026-12-24",
+      "price_at_signal": 183700.0,
+      "signals": [
+        "등급 하락(안전→보통)"
+      ],
+      "signal_keys": [
+        "grade"
+      ],
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "US_QQQ",
+      "name": "Invesco QQQ",
+      "kind": "exit",
+      "issued_on": "2026-12-24",
+      "price_at_signal": 680.84,
+      "signals": [
+        "등급 하락(안전→보통)"
+      ],
+      "signal_keys": [
+        "grade"
+      ],
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "US_SCHD",
+      "name": "Schwab US Dividend ETF",
+      "kind": "exit",
+      "issued_on": "2026-12-24",
+      "price_at_signal": 34.82,
+      "signals": [
+        "등급 하락(안전→보통)"
+      ],
+      "signal_keys": [
+        "grade"
+      ],
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "US_NVDA",
+      "name": "NVIDIA",
+      "kind": "exit",
+      "issued_on": "2026-12-24",
+      "price_at_signal": 141.83,
+      "signals": [
+        "등급 하락(안전→보통)"
+      ],
+      "signal_keys": [
+        "grade"
+      ],
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
       "stock_id": "US_QQQ",
       "name": "Invesco QQQ",
       "kind": "exit",
@@ -2878,11 +2942,13 @@
       "date": "2026-12-24",
       "keys": [
         "trail",
-        "ma20"
+        "ma20",
+        "grade"
       ],
       "since": {
         "trail": "2026-12-22",
-        "ma20": "2026-12-22"
+        "ma20": "2026-12-22",
+        "grade": "2026-12-24"
       },
       "prev": [
         "trail",
@@ -2925,8 +2991,12 @@
     },
     "US_QQQ": {
       "date": "2026-12-24",
-      "keys": [],
-      "since": {},
+      "keys": [
+        "grade"
+      ],
+      "since": {
+        "grade": "2026-12-24"
+      },
       "prev": [],
       "prev_since": {}
     },
@@ -2943,8 +3013,12 @@
     },
     "US_SCHD": {
       "date": "2026-12-24",
-      "keys": [],
-      "since": {},
+      "keys": [
+        "grade"
+      ],
+      "since": {
+        "grade": "2026-12-24"
+      },
       "prev": [
         "ma20",
         "resistance"
@@ -2956,8 +3030,12 @@
     },
     "US_NVDA": {
       "date": "2026-12-24",
-      "keys": [],
-      "since": {},
+      "keys": [
+        "grade"
+      ],
+      "since": {
+        "grade": "2026-12-24"
+      },
       "prev": [
         "trail"
       ],

@@ -12286,7 +12286,8 @@
    "level": 232.75,
    "sigma": 0.072748,
    "prob": 0.7471,
-   "status": "open"
+   "status": "open",
+   "triggered_on": "2026-12-24"
   },
   {
    "kind": "touch",
