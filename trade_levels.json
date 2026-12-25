@@ -11,9 +11,9 @@
       "target1": 135.74,
       "risk_reward": 2.42,
       "status": "pending",
-      "age": 18,
+      "age": 19,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
+      "last_eval": "2026-12-24"
     },
     {
       "stock_id": "KR_015760",
@@ -90,9 +90,9 @@
       "target1": 136.73,
       "risk_reward": 2.8,
       "status": "pending",
-      "age": 12,
+      "age": 13,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
+      "last_eval": "2026-12-24"
     },
     {
       "stock_id": "US_SNDK",
@@ -105,53 +105,9 @@
       "target1": 225.92,
       "risk_reward": 10.74,
       "status": "pending",
-      "age": 12,
+      "age": 13,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
-    },
-    {
-      "stock_id": "US_QQQ",
-      "name": "Invesco QQQ",
-      "kind": "exit",
-      "issued_on": "2026-12-10",
-      "price_at_signal": 632.6,
-      "signals": [
-        "추적 손절선($635.48) 이탈"
-      ],
-      "status": "pending",
-      "age": 9,
-      "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
-    },
-    {
-      "stock_id": "US_VOO",
-      "name": "Vanguard S&P500 ETF",
-      "kind": "exit",
-      "issued_on": "2026-12-10",
-      "price_at_signal": 646.73,
-      "signals": [
-        "추적 손절선($660.69) 이탈"
-      ],
-      "status": "pending",
-      "age": 9,
-      "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
-    },
-    {
-      "stock_id": "US_SCHD",
-      "name": "Schwab US Dividend ETF",
-      "kind": "exit",
-      "issued_on": "2026-12-10",
-      "price_at_signal": 34.35,
-      "signals": [
-        "추적 손절선($34.39) 이탈",
-        "20일선($34.98) 아래 마감",
-        "저항 구간 도달(남은 여력 +0.9%)"
-      ],
-      "status": "pending",
-      "age": 9,
-      "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
+      "last_eval": "2026-12-24"
     },
     {
       "stock_id": "TW_TSM",
@@ -164,25 +120,11 @@
       "target1": 381.87,
       "risk_reward": 2.5,
       "status": "active",
-      "age": 9,
+      "age": 10,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23",
+      "last_eval": "2026-12-24",
       "filled_on": "2026-12-11",
       "fill_price": 323.2099914550781
-    },
-    {
-      "stock_id": "US_NVDA",
-      "name": "NVIDIA",
-      "kind": "exit",
-      "issued_on": "2026-12-10",
-      "price_at_signal": 125.57,
-      "signals": [
-        "등급 하락(안전→보통)"
-      ],
-      "status": "pending",
-      "age": 9,
-      "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
     },
     {
       "stock_id": "KR_005930",
@@ -240,9 +182,9 @@
       "target1": 303.25,
       "risk_reward": 2.68,
       "status": "active",
-      "age": 8,
+      "age": 9,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23",
+      "last_eval": "2026-12-24",
       "filled_on": "2026-12-14",
       "fill_price": 236.37
     },
@@ -259,9 +201,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 7,
+      "age": 8,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
+      "last_eval": "2026-12-24"
     },
     {
       "stock_id": "KR_000660",
@@ -314,9 +256,9 @@
       "target1": 276.75,
       "risk_reward": 1.92,
       "status": "pending",
-      "age": 6,
+      "age": 7,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
+      "last_eval": "2026-12-24"
     },
     {
       "stock_id": "KR_005930",
@@ -382,9 +324,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
+      "last_eval": "2026-12-24"
     },
     {
       "stock_id": "KR_319660",
@@ -414,9 +356,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
+      "last_eval": "2026-12-24"
     },
     {
       "stock_id": "US_VOO",
@@ -431,9 +373,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
+      "last_eval": "2026-12-24"
     },
     {
       "stock_id": "US_NVDA",
@@ -448,9 +390,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
+      "last_eval": "2026-12-24"
     },
     {
       "stock_id": "KR_005930",
@@ -539,9 +481,9 @@
         "resistance"
       ],
       "status": "pending",
-      "age": 1,
+      "age": 2,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
+      "last_eval": "2026-12-24"
     },
     {
       "stock_id": "US_SCHD",
@@ -556,9 +498,9 @@
         "resistance"
       ],
       "status": "pending",
-      "age": 1,
+      "age": 2,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
+      "last_eval": "2026-12-24"
     },
     {
       "stock_id": "US_NVDA",
@@ -573,9 +515,9 @@
         "ma20"
       ],
       "status": "pending",
-      "age": 1,
+      "age": 2,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-23"
+      "last_eval": "2026-12-24"
     },
     {
       "stock_id": "KR_000660",
@@ -607,8 +549,9 @@
         "resistance"
       ],
       "status": "pending",
-      "age": 0,
-      "logic": "d7aa7b389659"
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-24"
     },
     {
       "stock_id": "US_SPCX",
@@ -621,8 +564,75 @@
       "target1": 155.0,
       "risk_reward": 0.89,
       "status": "pending",
-      "age": 0,
-      "logic": "d7aa7b389659"
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-24"
+    },
+    {
+      "stock_id": "US_QQQ",
+      "name": "Invesco QQQ",
+      "kind": "exit",
+      "issued_on": "2026-12-10",
+      "price_at_signal": 632.6,
+      "signals": [
+        "추적 손절선($635.48) 이탈"
+      ],
+      "status": "exit_miss",
+      "age": 10,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-24",
+      "resolved_on": "2026-12-24",
+      "change_pct": 7.63
+    },
+    {
+      "stock_id": "US_VOO",
+      "name": "Vanguard S&P500 ETF",
+      "kind": "exit",
+      "issued_on": "2026-12-10",
+      "price_at_signal": 646.73,
+      "signals": [
+        "추적 손절선($660.69) 이탈"
+      ],
+      "status": "exit_miss",
+      "age": 10,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-24",
+      "resolved_on": "2026-12-24",
+      "change_pct": 5.25
+    },
+    {
+      "stock_id": "US_SCHD",
+      "name": "Schwab US Dividend ETF",
+      "kind": "exit",
+      "issued_on": "2026-12-10",
+      "price_at_signal": 34.35,
+      "signals": [
+        "추적 손절선($34.39) 이탈",
+        "20일선($34.98) 아래 마감",
+        "저항 구간 도달(남은 여력 +0.9%)"
+      ],
+      "status": "exit_miss",
+      "age": 10,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-24",
+      "resolved_on": "2026-12-24",
+      "change_pct": 1.37
+    },
+    {
+      "stock_id": "US_NVDA",
+      "name": "NVIDIA",
+      "kind": "exit",
+      "issued_on": "2026-12-10",
+      "price_at_signal": 125.57,
+      "signals": [
+        "등급 하락(안전→보통)"
+      ],
+      "status": "exit_miss",
+      "age": 10,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-24",
+      "resolved_on": "2026-12-24",
+      "change_pct": 12.95
     },
     {
       "stock_id": "US_SPCX",
@@ -2914,37 +2924,27 @@
       }
     },
     "US_QQQ": {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
+      "keys": [],
+      "since": {},
+      "prev": [],
+      "prev_since": {}
+    },
+    "US_VOO": {
+      "date": "2026-12-24",
       "keys": [],
       "since": {},
       "prev": [
         "resistance"
       ],
       "prev_since": {
-        "resistance": "2026-12-22"
+        "resistance": "2026-12-23"
       }
     },
-    "US_VOO": {
-      "date": "2026-12-23",
-      "keys": [
-        "resistance"
-      ],
-      "since": {
-        "resistance": "2026-12-23"
-      },
-      "prev": [],
-      "prev_since": {}
-    },
     "US_SCHD": {
-      "date": "2026-12-23",
-      "keys": [
-        "ma20",
-        "resistance"
-      ],
-      "since": {
-        "ma20": "2026-12-10",
-        "resistance": "2026-12-22"
-      },
+      "date": "2026-12-24",
+      "keys": [],
+      "since": {},
       "prev": [
         "ma20",
         "resistance"
@@ -2955,20 +2955,14 @@
       }
     },
     "US_NVDA": {
-      "date": "2026-12-23",
-      "keys": [
+      "date": "2026-12-24",
+      "keys": [],
+      "since": {},
+      "prev": [
         "trail"
       ],
-      "since": {
-        "trail": null
-      },
-      "prev": [
-        "trail",
-        "ma20"
-      ],
       "prev_since": {
-        "trail": null,
-        "ma20": "2026-12-22"
+        "trail": null
       }
     }
   },
