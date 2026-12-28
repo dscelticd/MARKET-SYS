@@ -1,21 +1,6 @@
 {
   "records": [
     {
-      "stock_id": "US_QTUM",
-      "name": "Defiance Quantum ETF",
-      "kind": "entry",
-      "issued_on": "2026-11-27",
-      "entry_low": 119.01,
-      "entry_high": 120.25,
-      "stop": 112.96,
-      "target1": 135.74,
-      "risk_reward": 2.42,
-      "status": "pending",
-      "age": 19,
-      "logic": "d7aa7b389659",
-      "last_eval": "2026-12-24"
-    },
-    {
       "stock_id": "KR_015760",
       "name": "한국전력",
       "kind": "entry",
@@ -90,9 +75,9 @@
       "target1": 136.73,
       "risk_reward": 2.8,
       "status": "pending",
-      "age": 13,
+      "age": 14,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-24"
+      "last_eval": "2026-12-28"
     },
     {
       "stock_id": "US_SNDK",
@@ -105,9 +90,9 @@
       "target1": 225.92,
       "risk_reward": 10.74,
       "status": "pending",
-      "age": 13,
+      "age": 14,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-24"
+      "last_eval": "2026-12-28"
     },
     {
       "stock_id": "TW_TSM",
@@ -120,9 +105,9 @@
       "target1": 381.87,
       "risk_reward": 2.5,
       "status": "active",
-      "age": 10,
+      "age": 11,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-24",
+      "last_eval": "2026-12-28",
       "filled_on": "2026-12-11",
       "fill_price": 323.2099914550781
     },
@@ -137,9 +122,9 @@
       "target1": 303.25,
       "risk_reward": 2.68,
       "status": "active",
-      "age": 9,
+      "age": 10,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-24",
+      "last_eval": "2026-12-28",
       "filled_on": "2026-12-14",
       "fill_price": 236.37
     },
@@ -156,9 +141,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 8,
+      "age": 9,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-24"
+      "last_eval": "2026-12-28"
     },
     {
       "stock_id": "KR_000660",
@@ -211,9 +196,9 @@
       "target1": 276.75,
       "risk_reward": 1.92,
       "status": "pending",
-      "age": 7,
+      "age": 8,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-24"
+      "last_eval": "2026-12-28"
     },
     {
       "stock_id": "KR_005930",
@@ -279,9 +264,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 4,
+      "age": 5,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-24"
+      "last_eval": "2026-12-28"
     },
     {
       "stock_id": "KR_319660",
@@ -311,9 +296,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-24"
+      "last_eval": "2026-12-28"
     },
     {
       "stock_id": "US_VOO",
@@ -328,9 +313,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-24"
+      "last_eval": "2026-12-28"
     },
     {
       "stock_id": "US_NVDA",
@@ -345,9 +330,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-24"
+      "last_eval": "2026-12-28"
     },
     {
       "stock_id": "KR_005930",
@@ -436,9 +421,9 @@
         "resistance"
       ],
       "status": "pending",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-24"
+      "last_eval": "2026-12-28"
     },
     {
       "stock_id": "US_SCHD",
@@ -453,9 +438,9 @@
         "resistance"
       ],
       "status": "pending",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-24"
+      "last_eval": "2026-12-28"
     },
     {
       "stock_id": "US_NVDA",
@@ -470,9 +455,9 @@
         "ma20"
       ],
       "status": "pending",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-24"
+      "last_eval": "2026-12-28"
     },
     {
       "stock_id": "KR_000660",
@@ -504,9 +489,9 @@
         "resistance"
       ],
       "status": "pending",
-      "age": 1,
+      "age": 2,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-24"
+      "last_eval": "2026-12-28"
     },
     {
       "stock_id": "US_SPCX",
@@ -519,9 +504,9 @@
       "target1": 155.0,
       "risk_reward": 0.89,
       "status": "pending",
-      "age": 1,
+      "age": 2,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-24"
+      "last_eval": "2026-12-28"
     },
     {
       "stock_id": "KR_005930",
@@ -553,8 +538,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 0,
-      "logic": "d7aa7b389659"
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-28"
     },
     {
       "stock_id": "US_SCHD",
@@ -569,8 +555,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 0,
-      "logic": "d7aa7b389659"
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-28"
     },
     {
       "stock_id": "US_NVDA",
@@ -585,8 +572,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 0,
-      "logic": "d7aa7b389659"
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-28"
     },
     {
       "stock_id": "KR_069500",
@@ -654,6 +642,52 @@
       "status": "pending",
       "age": 0,
       "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "US_VOO",
+      "name": "Vanguard S&P500 ETF",
+      "kind": "exit",
+      "issued_on": "2026-12-28",
+      "price_at_signal": 679.22,
+      "signals": [
+        "저항 구간 도달(남은 여력 +0.0%)"
+      ],
+      "signal_keys": [
+        "resistance"
+      ],
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "US_QTUM",
+      "name": "Defiance Quantum ETF",
+      "kind": "entry",
+      "issued_on": "2026-12-28",
+      "entry_low": 120.63,
+      "entry_high": 122.48,
+      "stop": 116.92,
+      "target1": 134.31,
+      "risk_reward": 2.75,
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "US_QTUM",
+      "name": "Defiance Quantum ETF",
+      "kind": "entry",
+      "issued_on": "2026-11-27",
+      "entry_low": 119.01,
+      "entry_high": 120.25,
+      "stop": 112.96,
+      "target1": 135.74,
+      "risk_reward": 2.42,
+      "status": "expired_unfilled",
+      "age": 20,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-28",
+      "resolved_on": "2026-12-28"
     },
     {
       "stock_id": "KR_005930",
@@ -3016,13 +3050,11 @@
       "date": "2026-12-28",
       "keys": [
         "trail",
-        "ma20",
-        "grade"
+        "ma20"
       ],
       "since": {
         "trail": "2026-12-22",
-        "ma20": "2026-12-22",
-        "grade": "2026-12-28"
+        "ma20": "2026-12-22"
       },
       "prev": [
         "trail",
@@ -3037,13 +3069,11 @@
       "date": "2026-12-28",
       "keys": [
         "trail",
-        "ma20",
-        "grade"
+        "ma20"
       ],
       "since": {
         "trail": "2026-12-23",
-        "ma20": "2026-12-22",
-        "grade": "2026-12-28"
+        "ma20": "2026-12-22"
       },
       "prev": [
         "trail",
@@ -3072,53 +3102,43 @@
       }
     },
     "US_QQQ": {
-      "date": "2026-12-24",
-      "keys": [
+      "date": "2026-12-28",
+      "keys": [],
+      "since": {},
+      "prev": [
         "grade"
       ],
-      "since": {
+      "prev_since": {
         "grade": "2026-12-24"
+      }
+    },
+    "US_VOO": {
+      "date": "2026-12-28",
+      "keys": [
+        "resistance"
+      ],
+      "since": {
+        "resistance": "2026-12-28"
       },
       "prev": [],
       "prev_since": {}
     },
-    "US_VOO": {
-      "date": "2026-12-24",
-      "keys": [],
-      "since": {},
-      "prev": [
-        "resistance"
-      ],
-      "prev_since": {
-        "resistance": "2026-12-23"
-      }
-    },
     "US_SCHD": {
-      "date": "2026-12-24",
+      "date": "2026-12-28",
       "keys": [],
       "since": {},
-      "prev": [
-        "ma20",
-        "resistance"
-      ],
-      "prev_since": {
-        "ma20": "2026-12-10",
-        "resistance": "2026-12-22"
-      }
+      "prev": [],
+      "prev_since": {}
     },
     "US_NVDA": {
-      "date": "2026-12-24",
-      "keys": [
+      "date": "2026-12-28",
+      "keys": [],
+      "since": {},
+      "prev": [
         "grade"
       ],
-      "since": {
-        "grade": "2026-12-24"
-      },
-      "prev": [
-        "trail"
-      ],
       "prev_since": {
-        "trail": null
+        "grade": "2026-12-24"
       }
     }
   },
