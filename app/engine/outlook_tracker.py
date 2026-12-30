@@ -22,6 +22,7 @@
           기준에 닿았나. 한가운데에 닿지 않았으면 '진입 없음' — 표의 확률은 진입을 가정한 값이라
           채점에서 뺀다.
   달력상 거래일인데 봉이 빠졌거나 휴장일·주말에 봉이 있으면 기다린다(다음 실행에 채워질 수 있다).
+  진입으로 본 날의 봉이 아직 안 왔거나 빠졌을 때도 같다(2026-12-16·12-23 저녁 미국 일봉 하루 지연).
   결론 날 봉보다 5봉 넘게 지나도 그대로면 무효로 돌려 집계에서 뺀다. 휴장일이 등록되지 않은 해는
   봉 개수로만 센다(과거 재구성과 같다). 끝나지 않은 세션의 봉은 쓰지 않는다(계약 C2).
   미국 일봉은 배당 반영 수정주가라, 결론 전에 배당락이 끼면 비율에 배당만큼(분기 1% 안팎)
@@ -63,6 +64,7 @@ PROB_BUCKETS = (("lt20", "20% 미만", 0.0, 0.2), ("20to50", "20~50%", 0.2, 0.5)
                 ("ge50", "50% 이상", 0.5, 1.01))
 
 _OPEN = "open"
+_NO_TRIGGER_BAR = "진입으로 본 날"
 
 
 def _session_closed(market: str, d: str, now: datetime) -> bool:
@@ -257,6 +259,27 @@ class OutlookTracker:
         r.update(status="void", reason=reason, resolved_on=on or r.get("resolved_on") or r["issued_on"])
         _logger.info("[OUTLOOK_VOID] %s %s %s → 무효: %s", r["stock_id"], r["kind"], r["issued_on"], reason)
 
+    def reopen_early_voids(self) -> list[str]:
+        """일봉이 아직 오지 않은 날을 '없어진 봉'으로 보고 무효로 돌린 기록을 다시 연다. 반환: 연 기록.
+
+        2026-12-16·12-23 저녁에 야후가 미국 일봉을 하루 늦게 줬다. 그날 아침에 이미 진입으로 본 날의
+        봉이 저녁 창에는 없었고, 예전 규칙은 그 자리에서 무효로 돌렸다(9건). 무효로 돌릴 때의 마지막
+        봉(resolved_on)이 진입일보다 앞이면 그 경우다. 지금 규칙으로는 생기지 않으니 한 번만 고쳐진다.
+        성적표에 이미 실린 기록은 두 번 세지 않게 건드리지 않는다."""
+        opened = []
+        for r in self.records:
+            trig = r.get("triggered_on")
+            if (r["status"] != "void" or r.get("card") or not trig
+                    or not str(r.get("reason") or "").startswith(_NO_TRIGGER_BAR)
+                    or (r.get("resolved_on") or "") >= trig):
+                continue
+            r["status"] = _OPEN
+            r.pop("reason", None)
+            r.pop("resolved_on", None)
+            opened.append(f"{r.get('name') or r['stock_id']} {_short(r['issued_on'])}")
+            _logger.info("[OUTLOOK_REOPEN] %s %s 진입일 %s — 다시 채점", r["stock_id"], r["issued_on"], trig)
+        return opened
+
     def _anchor(self, r: dict, b: dict, factor, now: datetime) -> tuple[int, int] | None:
         """발행일 봉의 자리와 쓸 수 있는 마지막 봉의 자리. 발행일 봉이 없거나 발행 가격과 맞지
         않으면 None(무효로 돌렸거나 기다린다)."""
@@ -339,8 +362,15 @@ class OutlookTracker:
                 r["triggered_on"] = r["issued_on"]
             elif trig:
                 if trig not in dates:
-                    self._void(r, f"진입으로 본 날 {trig} 봉이 일봉 창에 없음", dates[last])
+                    # 아직 안 왔거나(야후가 하루 늦게 준 실행) 중간에 빠진 봉이다. 다음 실행에 채워질 수
+                    # 있으니 다른 빈 봉처럼 기다리고, 그 뒤로 5봉 넘게 지나도 없을 때만 무효로 돌린다.
+                    problem = f"{_NO_TRIGGER_BAR} {trig} 봉이 일봉 창에 없음"
+                    if sum(1 for d in dates[:last + 1] if d > trig) > GRACE_BARS:
+                        self._void(r, problem, dates[last])
+                    else:
+                        r["waiting"] = problem
                     return
+                r.pop("waiting", None)
                 start_idx = dates.index(trig)
             else:
                 mid_at = c0 * r["start"] / r["price"]

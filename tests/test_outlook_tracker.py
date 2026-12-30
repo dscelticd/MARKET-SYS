@@ -172,12 +172,18 @@ def test_a_bar_on_a_registered_holiday_is_a_data_problem():
     assert span_problem(["2026-12-24", "2026-12-28"], "2026-12-23", "2026-12-28", "KR") is None
 
 
-def test_an_unregistered_year_counts_bars_like_the_reconstruction(tr):
-    """한국 2027년 휴장일은 아직 미등록 — 1/1(실제 휴장)에 봉이 없어도 빈 날로 보지 않는다."""
+@pytest.mark.parametrize("covered", [[2026], [2026, 2027]])
+def test_the_turn_of_the_year_counts_the_same_registered_or_not(tr, monkeypatch, covered):
+    """1/1(휴장)에 봉이 없어도 빈 날로 보지 않는다 — 한국 2027년이 미등록이던 때도, 등록한 뒤에도."""
+    import app.utils.market_calendar as mc
+    cal = json.loads(mc._HOLIDAYS_PATH.read_text(encoding="utf-8"))
+    cal["covered_years"]["KR"] = covered
+    cal["markets"]["KR"] = {d: n for d, n in cal["markets"]["KR"].items() if int(d[:4]) in covered}
+    monkeypatch.setattr(mc, "_holidays_cache", cal)
     tr.issue_ranges([_row(d="2026-12-28")], "2026-12-29", now=LATE)
     r5 = next(r for r in tr.records if r["h"] == 5)
     dates = ["2026-12-24", "2026-12-28", "2026-12-29", "2026-12-30",       # 12/31 휴장(등록)
-             "2027-01-04", "2027-01-05", "2027-01-06"]                     # 1/1 휴장(미등록)
+             "2027-01-04", "2027-01-05", "2027-01-06"]                     # 1/1 휴장
     tr.score({"KR_005930": _bars(dates, [100.0] * 7)}, now=LATE)
     assert r5["status"] == "hit" and r5["resolved_on"] == "2027-01-06"
 
@@ -295,6 +301,67 @@ def test_entry_that_never_reaches_the_band_is_left_out_of_the_odds(tr):
     assert r["status"] == "no_entry" and r["resolved_on"] == dates[20]
     done = tr.score({"KR_005930": _bars(dates, [100.0] * 25, [96.0] * 25)}, now=LATE)
     assert done["open"] == 0
+
+
+def _entered(tr):
+    """6번째 봉에 구간 한가운데에 닿아 진입으로 본 기록. 반환: (기록, 날짜, 저가)."""
+    r = _touch(tr, row="entry", price=100.0, start=95.0, level=90.0)
+    dates = _days("KR", "2026-11-02", 30)
+    lows = [99.0] * 30
+    lows[6], lows[25] = 94.5, 89.0                          # 진입, 그날부터 20번째 봉에 손절선
+    tr.score({"KR_005930": _bars(dates[:7], [100.0] * 7, lows[:7])}, now=LATE)
+    assert r["status"] == "open" and r["triggered_on"] == dates[6]
+    return r, dates, lows
+
+
+def test_a_trigger_bar_that_has_not_arrived_yet_waits_instead_of_turning_void(tr):
+    """실측 2026-12-16·12-23 저녁 — 아침에 진입으로 본 날의 봉이, 하루 늦게 온 저녁 일봉에는 없었다."""
+    r, dates, lows = _entered(tr)
+    tr.score({"KR_005930": _bars(dates[:6], [100.0] * 6, lows[:6])}, now=LATE)
+    assert r["status"] == "open" and dates[6] in r["waiting"]
+    tr.score({"KR_005930": _bars(dates[:9], [100.0] * 9, lows[:9])}, now=LATE)
+    assert r["status"] == "open" and "waiting" not in r     # 봉이 왔다 — 아직 결론은 아니다
+    tr.score({"KR_005930": _bars(dates, [100.0] * 30, lows)}, now=LATE)
+    assert r["status"] == "touched" and r["resolved_on"] == dates[25]
+
+
+def test_a_trigger_bar_that_never_comes_is_void_after_the_grace_bars(tr):
+    r, dates, lows = _entered(tr)
+
+    def holey(n):                                           # 진입한 날의 봉만 빠진 일봉
+        keep = [i for i in range(n) if i != 6]
+        return {"KR_005930": _bars([dates[i] for i in keep], [100.0] * len(keep), [lows[i] for i in keep])}
+
+    for n in (8, 7 + ot.GRACE_BARS):                        # 진입일 뒤로 1봉, 5봉
+        tr.score(holey(n), now=LATE)
+        assert r["status"] == "open" and dates[6] in r["waiting"]
+    tr.score(holey(8 + ot.GRACE_BARS), now=LATE)
+    assert r["status"] == "void" and r["reason"].startswith("진입으로 본 날")
+    assert tr.reopen_early_voids() == []                    # 봉이 정말 빠진 기록은 되살리지 않는다
+
+
+def test_records_voided_on_a_late_bar_evening_are_reopened_once_and_scored(tr):
+    r, dates, lows = _entered(tr)
+    r.update(status="void", reason=f"진입으로 본 날 {dates[6]} 봉이 일봉 창에 없음", resolved_on=dates[5])
+    assert tr.reopen_early_voids() == ["x 11/2"]
+    assert r["status"] == "open" and "reason" not in r and "resolved_on" not in r
+    assert tr.reopen_early_voids() == []
+    tr.score({"KR_005930": _bars(dates, [100.0] * 30, lows)}, now=LATE)
+    assert r["status"] == "touched" and r["resolved_on"] == dates[25]
+
+
+@pytest.mark.parametrize("change", [
+    {"card": "2027-01"},                                    # 이미 성적표에 실렸다
+    {"reason": "발행 가격과 일봉이 다름"},                  # 다른 이유로 무효
+    {"resolved_on": "2026-11-11"},                          # 진입일 뒤의 봉까지 있었는데 그날만 없다
+    {"status": "touched"},
+])
+def test_other_records_are_never_reopened(tr, change):
+    r, dates, _ = _entered(tr)
+    r.update({"status": "void", "reason": f"진입으로 본 날 {dates[6]} 봉이 일봉 창에 없음",
+              "resolved_on": dates[5], **change})
+    before = dict(r)
+    assert tr.reopen_early_voids() == [] and r == before
 
 
 def test_entry_already_inside_the_band_counts_from_the_next_bar(tr):

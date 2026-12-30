@@ -30,6 +30,51 @@ from app.utils.market_calendar import now_kst
 
 logger = logging.getLogger(__name__)
 
+# ── 응답하지 않는 서버를 계속 기다리지 않는다 ──────────────────────────────────
+# 2026-12-25·12-30 아침: KIS 서버가 응답하지 않은 날 GitHub 작업 제한 시간(15분)에 걸려 메일이
+# 나가지 않았다. 같은 조건을 재현하면 71번(일봉 15종목 × 4번 시도 · 수급 9 · 지수 2)을 10초씩
+# 차례로 기다려 약 13분이 걸린다. 호출마다의 제한 시간과 재시도 횟수만으로는 합계가 묶이지
+# 않으므로 기다린 시간의 합계에 한도를 두고, 넘으면 남은 호출은 부르지 않고 바로 실패로
+# 돌려준다 — 부르는 쪽은 원래 KIS가 실패하면 다음 출처(야후 등)로 넘어간다.
+_TIMEOUT = (5, 10)            # (접속, 응답) 초
+_SLOW_SEC = 5.0               # 성공했어도 이보다 오래 걸린 호출은 기다린 시간에 넣는다
+_WAIT_BUDGET_SEC = 45.0       # 기다린 시간의 합계 한도 — 한 종목이 4번 모두 시간 초과여도(40초) 견딘다
+_FORGET_SEC = 1800.0          # 마지막으로 기다린 지 이만큼 지나면 새로 센다(대시보드처럼 오래 뜬 프로세스)
+_wait = {"sec": 0.0, "calls": 0, "last": 0.0}
+
+
+class KISUnavailable(RuntimeError):
+    """KIS가 응답하지 않아 더 부르지 않는다 — 재시도하지 말고 바로 다른 출처로 넘어간다."""
+
+
+def wait_stop_note() -> str | None:
+    """KIS를 그만 부르고 있으면 그 이유 한 줄(실행 기록용), 아니면 None."""
+    if _wait["sec"] < _WAIT_BUDGET_SEC:
+        return None
+    return (f"KIS 무응답·지연 — {_wait['calls']}번에 {_wait['sec']:.0f}초를 기다린 뒤 그만 부름"
+            "(시세는 야후 값으로 진행, 국내 지수·수급은 늦거나 빠질 수 있음)")
+
+
+def _http(method: str, url: str, **kwargs):
+    """KIS 호출 하나. 기다린 시간의 합계가 한도를 넘었으면 부르지 않고 KISUnavailable을 낸다."""
+    if _wait["calls"] and time.monotonic() - _wait["last"] >= _FORGET_SEC:
+        _wait.update(sec=0.0, calls=0)
+    note = wait_stop_note()
+    if note:
+        raise KISUnavailable(note)
+    started, answered = time.monotonic(), False
+    try:
+        resp = getattr(requests, method)(url, timeout=_TIMEOUT, **kwargs)
+        answered = True
+        return resp
+    finally:
+        now = time.monotonic()
+        if not answered or now - started >= _SLOW_SEC:
+            _wait.update(sec=_wait["sec"] + now - started, calls=_wait["calls"] + 1, last=now)
+            if wait_stop_note():
+                logger.warning("[KIS_STOPPED] %s", wait_stop_note())
+
+
 _BASE_URLS = {
     "real": "https://openapi.koreainvestment.com:9443",
     "demo": "https://openapivts.koreainvestment.com:29443",
@@ -151,7 +196,8 @@ class KISCollector:
         if cached:
             return cached
         try:
-            resp = requests.post(
+            resp = _http(
+                "post",
                 f"{self.base_url}/oauth2/tokenP",
                 data=json.dumps({
                     "grant_type": "client_credentials",
@@ -159,7 +205,6 @@ class KISCollector:
                     "appsecret": self.app_secret,
                 }),
                 headers={"content-type": "application/json"},
-                timeout=10,
             )
             resp.raise_for_status()
             data = resp.json()
@@ -180,7 +225,8 @@ class KISCollector:
         if not token:
             raise RuntimeError("KIS 토큰 발급 실패 — KIS_APP_KEY/KIS_APP_SECRET 확인 필요")
 
-        resp = requests.get(
+        resp = _http(
+            "get",
             f"{self.base_url}/uapi/domestic-stock/v1/quotations/inquire-investor",
             headers={
                 "content-type": "application/json",
@@ -190,7 +236,6 @@ class KISCollector:
                 "tr_id": _TR_ID_INVESTOR,
             },
             params={"FID_COND_MRKT_DIV_CODE": "J", "FID_INPUT_ISCD": ticker},
-            timeout=10,
         )
         resp.raise_for_status()
         data = resp.json()
@@ -241,7 +286,8 @@ class KISCollector:
 
         iscd, market = _INDEX_CODES[name]
         today = now_kst().strftime("%Y%m%d")
-        resp = requests.get(
+        resp = _http(
+            "get",
             f"{self.base_url}/uapi/domestic-stock/v1/quotations/inquire-investor-daily-by-market",
             headers={
                 "content-type": "application/json",
@@ -258,7 +304,6 @@ class KISCollector:
                 "FID_INPUT_DATE_2": today,
                 "FID_INPUT_ISCD_2": market,
             },
-            timeout=10,
         )
         resp.raise_for_status()
         data = resp.json()
@@ -297,7 +342,8 @@ class KISCollector:
         data: dict | None = None
         for attempt in range(retries + 1):
             try:
-                resp = requests.get(
+                resp = _http(
+                    "get",
                     f"{self.base_url}/uapi/domestic-stock/v1/quotations/inquire-daily-price",
                     headers={
                         "content-type": "application/json",
@@ -312,7 +358,6 @@ class KISCollector:
                         "FID_PERIOD_DIV_CODE": "D",
                         "FID_ORG_ADJ_PRC": "0",
                     },
-                    timeout=10,
                 )
                 resp.raise_for_status()
                 data = resp.json()
@@ -320,6 +365,8 @@ class KISCollector:
                     raise RuntimeError(f"KIS 종목시세 조회 오류: {data.get('msg1', '알 수 없는 오류')}")
                 last_exc = None
                 break
+            except KISUnavailable:
+                raise                   # 서버가 응답하지 않는다 — 다시 시도하지 않는다
             except Exception as exc:
                 last_exc = exc
                 if attempt < retries:
@@ -525,7 +572,8 @@ class KISCollector:
         last_exc: Exception | None = None
         for attempt in range(retries + 1):
             try:
-                resp = requests.get(
+                resp = _http(
+                    "get",
                     f"{self.base_url}/uapi/overseas-price/v1/quotations/dailyprice",
                     headers={
                         "content-type": "application/json",
@@ -535,13 +583,14 @@ class KISCollector:
                         "tr_id": _TR_ID_US_DAILY,
                     },
                     params={"AUTH": "", "EXCD": excd, "SYMB": symbol, "GUBN": "0", "BYMD": "", "MODP": "1"},
-                    timeout=10,
                 )
                 resp.raise_for_status()
                 data = resp.json()
                 if data.get("rt_cd") != "0":
                     raise RuntimeError(f"KIS 해외 기간별시세 오류: {data.get('msg1', '알 수 없는 오류')}")
                 return data.get("output2") or []
+            except KISUnavailable:
+                raise                   # 서버가 응답하지 않는다 — 다시 시도하지 않는다
             except Exception as exc:
                 last_exc = exc
                 if attempt < retries:

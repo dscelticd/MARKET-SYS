@@ -275,11 +275,12 @@ class TelegramNotifier:
         """파이프라인 오류 알림"""
         if not self.is_configured():
             return
-        now = now_kst().strftime("%Y-%m-%d %H:%M")
+        # 날짜의 '-'도 MarkdownV2 예약 문자다 — 그대로 보내면 텔레그램이 메시지 전체를 거부한다(400)
+        now = _escape(now_kst().strftime("%Y-%m-%d %H:%M"))
         msg = (
             f"🚨 *Market Flow 오류 알림*\n"
             f"일시: {now}\n"
-            f"리포트: {report_type}\n"
+            f"리포트: {_escape(report_type)}\n"
             f"오류: `{_escape(error_msg[:200])}`"
         )
         self._send(msg)

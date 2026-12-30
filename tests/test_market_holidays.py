@@ -32,7 +32,7 @@ _ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 def test_calendar_has_both_markets_for_2026():
     cal = json.loads((_ROOT / "config" / "market_holidays.json").read_text(encoding="utf-8"))
-    assert len(cal["markets"]["KR"]) == 17    # KRX 2026 공고 기준
+    assert len([d for d in cal["markets"]["KR"] if d.startswith("2026")]) == 17    # KRX 2026 공고 기준
     assert len([d for d in cal["markets"]["US"] if d.startswith("2026")]) == 10
     assert 2026 in cal["covered_years"]["KR"] and 2026 in cal["covered_years"]["US"]
 
@@ -132,22 +132,55 @@ def test_us_2027_holidays_are_registered_from_the_nyse_calendar():
     assert is_trading_day(date(2027, 11, 26), "US")     # 추수감사절 다음날은 조기폐장일 뿐 거래일
 
 
-def test_coverage_is_tracked_per_market():
+def test_kr_2027_holidays_are_registered_from_the_krx_calendar():
+    """KRX 공식 목록(global.krx.co.kr, 2026-12-30 조회) 16일. 요일은 공휴일 규칙과도 맞아야 한다."""
+    cal = json.loads((_ROOT / "config" / "market_holidays.json").read_text(encoding="utf-8"))
+    kr = {date.fromisoformat(d): n for d, n in cal["markets"]["KR"].items() if d.startswith("2027")}
+    assert sorted(d.isoformat()[5:] for d in kr) == [
+        "01-01", "02-08", "02-09", "03-01", "05-03", "05-05", "05-13", "07-19", "08-16",
+        "09-14", "09-15", "09-16", "10-04", "10-11", "12-27", "12-31"]
+    assert all(d.weekday() < 5 for d in kr)                        # 주말은 따로 적지 않는다
+    # 대체공휴일은 본래 날이 주말이거나 연휴가 일요일과 겹칠 때만 생긴다
+    origin = {date(2027, 2, 9): date(2027, 2, 7), date(2027, 5, 3): date(2027, 5, 1),
+              date(2027, 7, 19): date(2027, 7, 17), date(2027, 8, 16): date(2027, 8, 15),
+              date(2027, 10, 4): date(2027, 10, 3), date(2027, 10, 11): date(2027, 10, 9),
+              date(2027, 12, 27): date(2027, 12, 25)}
+    assert {d for d, n in kr.items() if "대체공휴일" in n} == set(origin)
+    assert all(d.weekday() >= 5 for d in origin.values())
+
+
+def test_the_new_year_runs_use_the_last_real_session():
+    """1/1 저녁은 12/30 회차가 되어 '이미 발송'으로 건너뛴다. 미등록일 때는 1/1을 거래일로 봤다."""
+    for kind, when in (("evening", datetime(2027, 1, 1, 20, 30)), ("morning", datetime(2027, 1, 2, 7, 10)),
+                       ("morning", datetime(2027, 1, 4, 7, 10))):
+        t = resolve_target_session(kind, when)
+        assert (t["kr_date"], t["us_date"]) == ("2026-12-30", "2026-12-31"), (kind, when)
+    assert resolve_target_session("evening", datetime(2027, 1, 4, 20, 30))["kr_date"] == "2027-01-04"
+
+
+def _with_coverage(monkeypatch, kr, us):
+    import app.utils.market_calendar as mc
+    monkeypatch.setattr(mc, "_holidays_cache", {"covered_years": {"KR": kr, "US": us}, "markets": {}})
+    return mc
+
+
+def test_coverage_is_tracked_per_market(monkeypatch):
     """미국 2027만 등록했다고 한국 2027까지 등록된 것으로 보면 누락 경고가 사라진다."""
-    from app.utils.market_calendar import covered_years
-    assert 2027 in covered_years("US")
-    assert 2027 not in covered_years("KR")
+    mc = _with_coverage(monkeypatch, [2026], [2026, 2027])
+    assert 2027 in mc.covered_years("US") and 2027 not in mc.covered_years("KR")
+    assert mc.calendar_gaps(date(2026, 11, 20)) == [("KR", 2027)]
 
 
 def test_missing_kr_year_still_logs_a_gap_warning(caplog):
     import app.utils.market_calendar as mc
     mc._gap_warned.clear()
     with caplog.at_level("WARNING"):
-        is_market_holiday(date(2027, 2, 8), "KR")
-    assert "HOLIDAY_CALENDAR_GAP" in caplog.text and "KR 2027" in caplog.text
+        is_market_holiday(date(2028, 1, 26), "KR")
+    assert "HOLIDAY_CALENDAR_GAP" in caplog.text and "KR 2028" in caplog.text
 
 
 def test_year_end_warning_window():
     from app.utils.market_calendar import calendar_gaps
-    assert calendar_gaps(date(2026, 10, 27)) == []                 # 아직 45일 밖
-    assert calendar_gaps(date(2026, 11, 20)) == [("KR", 2027)]     # 미국은 등록됨
+    assert calendar_gaps(date(2026, 12, 30)) == []                 # 두 시장 모두 2027년까지 등록됨
+    assert calendar_gaps(date(2027, 10, 27)) == []                 # 아직 45일 밖
+    assert calendar_gaps(date(2027, 11, 20)) == [("KR", 2028), ("US", 2028)]

@@ -411,6 +411,7 @@ data/
 | `[VALIDATION_WARNING]` | 데이터 품질 경고, 등급 캡 적용 |
 | `[CRITICAL_DATA_ERROR]` | 지수·ETF·대형주 데이터 모순 감지, 전종목 판단보류 |
 | `[SCRAPER_ERROR]` | 네이버 수급 스크래핑 실패율 70% 이상 (페이지 구조 변경 의심) |
+| `[KIS_STOPPED]` | KIS가 응답하지 않아 45초를 기다린 뒤 그 실행에서는 더 부르지 않음 (시세는 야후 값으로 진행) |
 | `[PORTFOLIO_ANALYSIS_ERROR]` | 포트폴리오 집중도 진단 실패 (보조 기능, 파이프라인은 계속 진행) |
 | `[CLAUDE_API_ERROR]` | Claude API 호출 실패 |
 | `[EMAIL_SEND_ERROR]` | 이메일 발송 실패 |

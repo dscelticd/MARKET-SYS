@@ -64,7 +64,10 @@ jobs:
     # 권한을 명시하면 나머지는 기본으로 막히므로 실제 쓰는 범위만 연다.
     permissions:
       contents: write
-    timeout-minutes: 15
+    # 평소 4~6분이면 끝난다. 2026-12-25·12-30 아침에는 KIS 무응답을 기다리느라(재현하면 약 13분)
+    # 15분 제한에 걸려 메일이 나가지 않았다. KIS 대기는 코드에서 45초로 묶었고(kis_collector),
+    # 다른 서버나 Claude 응답이 늦는 날을 위해 여유를 더 둔다.
+    timeout-minutes: 25
 
     steps:
       # ── 1. 코드 체크아웃 ────────────────────────────────────────────────────
@@ -253,10 +256,13 @@ jobs:
         continue-on-error: true
         run: bash .github/scripts/history_backup.sh backup
 
-      # ── 8. 실패 시 Telegram 오류 알림 ─────────────────────────────────────
-      - name: 오류 알림 (실패 시)
-        if: failure()
+      # ── 8. 실패·취소 시 Telegram 오류 알림 ────────────────────────────────
+      # 제한 시간을 넘긴 작업은 실패가 아니라 '취소'로 끝난다. failure()만 볼 때는
+      # 2026-12-25·12-30 아침에 메일이 나가지 않았는데도 아무 알림이 없었다.
+      - name: 오류 알림 (실패·취소 시)
+        if: failure() || cancelled()
         env:
+          JOB_STATUS:         ${{ job.status }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID:   ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
@@ -267,8 +273,10 @@ jobs:
           from dotenv import load_dotenv; load_dotenv(".env")
           from app.utils.telegram_notifier import TelegramNotifier
           n = TelegramNotifier()
+          what = ("취소(시간 초과 또는 수동 취소) — 메일이 나가지 않았을 수 있음"
+                  if os.getenv("JOB_STATUS") == "cancelled" else "실패")
           n.notify_error(
-              f"GitHub Actions 워크플로 실패 (run #{os.getenv('GITHUB_RUN_NUMBER','?')})",
+              f"GitHub Actions 워크플로 {what} (run #{os.getenv('GITHUB_RUN_NUMBER','?')})",
               os.getenv("REPORT_TYPE", "unknown"),
           )
           PYEOF

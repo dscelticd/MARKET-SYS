@@ -44,6 +44,7 @@ from app.utils.config_loader import get_config, load_holdings
 from app.utils.data_validator import DataValidator
 from app.utils.telegram_notifier import TelegramNotifier
 from app.collectors.price_collector import PriceCollector
+from app.collectors.kis_collector import wait_stop_note as kis_wait_stop_note
 from app.collectors.news_collector import NewsCollector
 from app.collectors.macro_collector import MacroCollector
 from app.collectors.disclosure_collector import DisclosureCollector
@@ -639,6 +640,12 @@ def run_pipeline(report_type: str, send_email: bool, force: bool = False,
             "warning" if degraded else "notice",
             f"{date_str} {report_type} — {quality_line}",
         )
+        # KIS가 응답하지 않아 그만 불렀으면 이유를 남긴다 — 품질 줄에는 '야후로 받았다'까지만
+        # 보여서, 2026-12-30에는 원인을 찾으려고 같은 장애를 재현해야 했다
+        kis_note = kis_wait_stop_note()
+        if kis_note:
+            print(f"  ⚠️ {kis_note}")
+            _gh_annotation("warning", kis_note)
         # 지연 종목은 야후 응답이 어땠는지도 남긴다 — 로그는 로그인해야 보이고 7일 뒤
         # 지워지지만 주석은 공개 API로 남는다(SanDisk 지연 원인 확정용).
         for sid, p in price_data.items():
@@ -849,6 +856,11 @@ def run_pipeline(report_type: str, send_email: bool, force: bool = False,
         ol_card: dict | None = None
         try:
             ol_tracker = OutlookTracker()
+            # 한 번만: 12/16·12/23 저녁, 미국 일봉이 하루 늦게 와 잘못 무효가 된 기록을 다시 연다
+            reopened = ol_tracker.reopen_early_voids()
+            if reopened:
+                _gh_annotation("notice", f"전망 기록 되살림(한 번만): 일봉이 늦게 온 날 무효가 된 "
+                                         f"{len(reopened)}건 — " + " · ".join(reopened))
             ol_done = ol_tracker.score(getattr(price_col, "bars", None) or {},
                                        factor=split_registry.factor)
             ol_issued["touch"] = ol_tracker.issue_touches(trade_levels, date_str)
