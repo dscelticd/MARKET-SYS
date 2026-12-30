@@ -43,9 +43,9 @@
       "target1": 136.73,
       "risk_reward": 2.8,
       "status": "pending",
-      "age": 14,
+      "age": 15,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-28"
+      "last_eval": "2026-12-29"
     },
     {
       "stock_id": "US_SNDK",
@@ -58,9 +58,9 @@
       "target1": 225.92,
       "risk_reward": 10.74,
       "status": "pending",
-      "age": 14,
+      "age": 15,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-28"
+      "last_eval": "2026-12-29"
     },
     {
       "stock_id": "TW_TSM",
@@ -73,9 +73,9 @@
       "target1": 381.87,
       "risk_reward": 2.5,
       "status": "active",
-      "age": 11,
+      "age": 12,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-28",
+      "last_eval": "2026-12-29",
       "filled_on": "2026-12-11",
       "fill_price": 323.2099914550781
     },
@@ -90,28 +90,11 @@
       "target1": 303.25,
       "risk_reward": 2.68,
       "status": "active",
-      "age": 10,
+      "age": 11,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-28",
+      "last_eval": "2026-12-29",
       "filled_on": "2026-12-14",
       "fill_price": 236.37
-    },
-    {
-      "stock_id": "US_NVDA",
-      "name": "NVIDIA",
-      "kind": "exit",
-      "issued_on": "2026-12-14",
-      "price_at_signal": 123.62,
-      "signals": [
-        "등급 하락(안전→보통)"
-      ],
-      "signal_keys": [
-        "grade"
-      ],
-      "status": "pending",
-      "age": 9,
-      "logic": "d7aa7b389659",
-      "last_eval": "2026-12-28"
     },
     {
       "stock_id": "KR_000660",
@@ -164,9 +147,9 @@
       "target1": 276.75,
       "risk_reward": 1.92,
       "status": "pending",
-      "age": 8,
+      "age": 9,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-28"
+      "last_eval": "2026-12-29"
     },
     {
       "stock_id": "KR_005930",
@@ -232,9 +215,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 5,
+      "age": 6,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-28"
+      "last_eval": "2026-12-29"
     },
     {
       "stock_id": "KR_319660",
@@ -264,9 +247,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 4,
+      "age": 5,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-28"
+      "last_eval": "2026-12-29"
     },
     {
       "stock_id": "US_VOO",
@@ -281,9 +264,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 4,
+      "age": 5,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-28"
+      "last_eval": "2026-12-29"
     },
     {
       "stock_id": "US_NVDA",
@@ -298,9 +281,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 4,
+      "age": 5,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-28"
+      "last_eval": "2026-12-29"
     },
     {
       "stock_id": "KR_005930",
@@ -389,9 +372,9 @@
         "resistance"
       ],
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-28"
+      "last_eval": "2026-12-29"
     },
     {
       "stock_id": "US_SCHD",
@@ -406,9 +389,9 @@
         "resistance"
       ],
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-28"
+      "last_eval": "2026-12-29"
     },
     {
       "stock_id": "US_NVDA",
@@ -423,9 +406,9 @@
         "ma20"
       ],
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-28"
+      "last_eval": "2026-12-29"
     },
     {
       "stock_id": "KR_000660",
@@ -457,9 +440,9 @@
         "resistance"
       ],
       "status": "pending",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-28"
+      "last_eval": "2026-12-29"
     },
     {
       "stock_id": "US_SPCX",
@@ -472,9 +455,9 @@
       "target1": 155.0,
       "risk_reward": 0.89,
       "status": "pending",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-28"
+      "last_eval": "2026-12-29"
     },
     {
       "stock_id": "KR_005930",
@@ -506,9 +489,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 1,
+      "age": 2,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-28"
+      "last_eval": "2026-12-29"
     },
     {
       "stock_id": "US_SCHD",
@@ -523,9 +506,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 1,
+      "age": 2,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-28"
+      "last_eval": "2026-12-29"
     },
     {
       "stock_id": "US_NVDA",
@@ -540,9 +523,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 1,
+      "age": 2,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-28"
+      "last_eval": "2026-12-29"
     },
     {
       "stock_id": "KR_069500",
@@ -627,8 +610,9 @@
         "resistance"
       ],
       "status": "pending",
-      "age": 0,
-      "logic": "d7aa7b389659"
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-29"
     },
     {
       "stock_id": "US_QTUM",
@@ -641,8 +625,9 @@
       "target1": 134.31,
       "risk_reward": 2.75,
       "status": "pending",
-      "age": 0,
-      "logic": "d7aa7b389659"
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-29"
     },
     {
       "stock_id": "KR_069500",
@@ -687,6 +672,43 @@
       "status": "pending",
       "age": 0,
       "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "US_NVDA",
+      "name": "NVIDIA",
+      "kind": "exit",
+      "issued_on": "2026-12-29",
+      "price_at_signal": 140.11,
+      "signals": [
+        "추적 손절선($140.28) 이탈",
+        "등급 하락(안전→보통)"
+      ],
+      "signal_keys": [
+        "trail",
+        "grade"
+      ],
+      "status": "pending",
+      "age": 0,
+      "logic": "d7aa7b389659"
+    },
+    {
+      "stock_id": "US_NVDA",
+      "name": "NVIDIA",
+      "kind": "exit",
+      "issued_on": "2026-12-14",
+      "price_at_signal": 123.62,
+      "signals": [
+        "등급 하락(안전→보통)"
+      ],
+      "signal_keys": [
+        "grade"
+      ],
+      "status": "exit_miss",
+      "age": 10,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-29",
+      "resolved_on": "2026-12-29",
+      "change_pct": 13.34
     },
     {
       "stock_id": "KR_015760",
@@ -3153,44 +3175,46 @@
       }
     },
     "US_QQQ": {
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "keys": [],
       "since": {},
-      "prev": [
-        "grade"
-      ],
-      "prev_since": {
-        "grade": "2026-12-24"
-      }
+      "prev": [],
+      "prev_since": {}
     },
     "US_VOO": {
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "keys": [
         "resistance"
       ],
       "since": {
         "resistance": "2026-12-28"
       },
-      "prev": [],
-      "prev_since": {}
+      "prev": [
+        "resistance"
+      ],
+      "prev_since": {
+        "resistance": "2026-12-28"
+      }
     },
     "US_SCHD": {
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "keys": [],
       "since": {},
       "prev": [],
       "prev_since": {}
     },
     "US_NVDA": {
-      "date": "2026-12-28",
-      "keys": [],
-      "since": {},
-      "prev": [
+      "date": "2026-12-29",
+      "keys": [
+        "trail",
         "grade"
       ],
-      "prev_since": {
-        "grade": "2026-12-24"
-      }
+      "since": {
+        "trail": "2026-12-29",
+        "grade": "2026-12-29"
+      },
+      "prev": [],
+      "prev_since": {}
     }
   },
   "repairs": [
