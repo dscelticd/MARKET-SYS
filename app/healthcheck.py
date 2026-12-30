@@ -44,8 +44,7 @@ packages = {
     "streamlit":   "대시보드",
     "plotly":      "차트",
     "pandas":      "데이터 처리",
-    "requests":    "네이버 수급 스크래핑 / DART 공시",
-    "bs4":         "네이버 수급 스크래핑 (beautifulsoup4)",
+    "requests":    "KIS·네이버 수급 / DART 공시",
     "mplfinance":  "캔들차트 이미지 생성",
 }
 for pkg, desc in packages.items():
@@ -111,7 +110,7 @@ kis_secret = os.getenv("KIS_APP_SECRET", "")
 if kis_key and kis_secret:
     check("OK", "KIS_APP_KEY/SECRET", f"설정됨 — 수급 데이터 공식 연동 ({os.getenv('KIS_ENV', 'demo')} 모드)")
 else:
-    check("WARN", "KIS_APP_KEY/SECRET", "미설정 — 수급 데이터는 네이버 스크래핑으로 폴백 (선택 사항)")
+    check("WARN", "KIS_APP_KEY/SECRET", "미설정 — 수급 데이터는 네이버 증권에서 받음 (선택 사항)")
 
 fred_key = os.getenv("FRED_API_KEY", "")
 if fred_key:
@@ -208,7 +207,15 @@ if use_mock == "false":
             flow = kis.fetch_investor_flow("005930")
             check("OK", "수급 수집 (KIS)", f"삼성전자 5일 외국인 {flow.get('foreign_net_5d', 0):+,}주")
         except Exception as e:
-            check("WARN", "수급 수집 (KIS)", f"실패 — 네이버로 자동 폴백됨: {str(e)[:50]}")
+            check("WARN", "수급 수집 (KIS)", f"실패 — 네이버로 넘어감: {str(e)[:50]}")
+
+    # 예비 경로는 KIS가 멈춘 날에만 쓰여서, 끊겨도 그날까지 드러나지 않는다 — 여기서 미리 본다
+    try:
+        from app.collectors.price_collector import _fetch_investor_flow
+        flow = _fetch_investor_flow("005930")
+        check("OK", "예비 수급 수집 (네이버)", f"삼성전자 5일 외국인 {flow.get('foreign_net_5d', 0):+,}주")
+    except Exception as e:
+        check("WARN", "예비 수급 수집 (네이버)", f"실패 — KIS가 멈추면 수급이 빕니다: {str(e)[:50]}")
 
     if fred_key:
         try:

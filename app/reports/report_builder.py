@@ -64,7 +64,7 @@ _SHARED_NARRATION_RULES = """## 지지/저항·손익비 서술 규칙 (중요)
 
 ## 수급 서술 규칙 (중요)
 - 수급(외국인/기관/개인 순매매)은 매매 신호가 아닌 참고 정보로만 서술하세요.
-- "개인(추정)"으로 표시된 수치는 KRX가 별도 집계하지 않아 외국인·기관 합산의 잔차로 추정한 값입니다 — 처음 언급할 때 "추정치"임을 명시하세요. "개인(실측)"으로 표시된 수치는 한국투자증권 공식 API 실측값이므로 추정치라고 서술하지 마세요.
+- "개인(실측)"으로 표시된 수치는 한국투자증권 공식 API 값, "개인(네이버 집계)"은 그 API가 응답하지 않은 날 대신 쓴 네이버 증권 값(비공식)입니다 — 둘 다 추정치라고 서술하지 마세요. "개인(추정)"으로 표시된 수치만 외국인·기관 합산의 잔차로 추정한 값이니, 처음 언급할 때 "추정치"임을 명시하세요.
 - 해외 종목(미국·대만)은 이 데이터가 존재하지 않으므로 언급하지 마세요.
 
 ## 공시 서술 규칙
@@ -108,7 +108,7 @@ _SHARED_NARRATION_RULES = """## 지지/저항·손익비 서술 규칙 (중요)
 - 상승·하락 근거가 비슷하게 맞선 종목(예: 3 대 3)은 "방향성이 확인되지 않는 구간"으로 서술하세요. 점수가 높다는 이유만으로 상승 쪽으로 정리하지 마세요.
 - "확인 필요" 항목은 **신호 간 불일치(다이버전스)** 입니다 — 예: 가격은 올랐는데 거래량이 실리지 않음, 가격은 올랐는데 외국인은 순매도. 이건 애매해서 뺀 정보가 아니라, 그 자체로 중요한 경고 신호이니 반드시 언급하세요.
 - 근거를 인용할 때는 수치를 그대로 쓰세요("RSI 28 과매도", "5일 누적 외국인 -612만주"). "기술적으로 양호"처럼 뭉뚱그리지 마세요.
-- 수급 근거의 "(실측)"은 한국투자증권 공식 API 값, "(추정)"은 네이버 잔차 추정치입니다 — 처음 언급 시 구분하세요.
+- 수급 근거의 "(실측)"은 한국투자증권 공식 API 값, "(추정)"은 그 API가 응답하지 않은 날 대신 쓴 네이버 집계(비공식)입니다 — 처음 언급 시 구분하고, "(추정)"은 "네이버 집계"로 적으세요.
 - 근거가 하나도 없는 종목("없음")은 신호가 약한 것이지 안전하다는 뜻이 아닙니다.
 
 ## 요인별 점검 서술 규칙
@@ -1057,9 +1057,9 @@ def _format_event_calendar_block(event_calendar: list[dict] | None) -> str:
 
 def _format_investor_flow_block(price_data: dict[str, dict]) -> str:
     """외국인/기관/개인 순매매 수급 블록 (KR 종목만 — 참고용, 매매 신호 아님).
-    소스에 따라 개인 수치의 성격이 다름: KIS(한국투자증권 공식 API, _source="kis")는
-    개인 순매수를 실측값으로 직접 제공하고, 네이버 금융(비공식 스크래핑) 폴백 시에는
-    KRX가 개인을 별도 집계하지 않아 외국인·기관 합산의 잔차로 추정한 값이다.
+    출처를 개인 수치 옆에 적는다: KIS(한국투자증권 공식 API, _source="kis")는 "실측",
+    KIS가 멈춘 날 대신 쓰는 네이버 증권(비공식, _source="naver")은 "네이버 집계".
+    합성 데이터(Mock 모드)는 개인을 -(외국인+기관)으로 만든 값이라 "추정"이다.
     """
     lines = []
     real_mode = os.getenv("USE_MOCK_DATA", "true").lower() != "true"
@@ -1069,18 +1069,15 @@ def _format_investor_flow_block(price_data: dict[str, dict]) -> str:
         if not flow or flow.get("_failed") or (real_mode and flow.get("_mock")):
             continue
 
-        is_kis = flow.get("_source") == "kis"
-        indiv_label = "개인(실측)" if is_kis else "개인(추정)"
+        indiv_label = {"kis": "개인(실측)", "naver": "개인(네이버 집계)"}.get(
+            flow.get("_source"), "개인(추정)")
 
         parts = [f"{p['name']}"]
         for days in (5, 20):
             frgn = flow.get(f"foreign_net_{days}d")
             inst = flow.get(f"institution_net_{days}d")
-            if is_kis:
-                indiv = flow.get(f"individual_net_{days}d")
-            else:
-                indiv = flow.get(f"individual_net_{days}d_est")
-            if frgn is None or inst is None:
+            indiv = flow.get(f"individual_net_{days}d", flow.get(f"individual_net_{days}d_est"))
+            if frgn is None or inst is None or indiv is None:
                 continue
             parts.append(
                 f"{days}일누적 외국인{frgn:+,}주·기관{inst:+,}주·{indiv_label}{indiv:+,}주"

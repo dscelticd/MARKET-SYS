@@ -2308,16 +2308,19 @@ def main():
             # ── 수급 동향 (외국인/기관/개인 추정 순매매, KR 종목만) ────────────
             _flow = (_pi or {}).get("investor_flow") or {}
             if _flow:
-                # 개인 순매수는 소스마다 키가 다르다 — KIS는 실측(individual_net_Nd),
-                # 네이버는 외국인·기관 합산의 잔차 추정(individual_net_Nd_est).
+                # 개인 순매수는 소스마다 키가 다르다 — KIS·네이버는 집계값(individual_net_Nd),
+                # 모의 데이터와 2026-12-30 이전에 저장된 네이버 값은 외국인·기관 합산의
+                # 잔차 추정(individual_net_Nd_est).
                 # 예전엔 _est만 찾아서, KIS 실전 키로 바꾼 뒤 None과 비교하다 대시보드
                 # 전체가 TypeError로 멈췄다(2026-10-21).
                 _is_kis = _flow.get("_source") == "kis"
+                _is_naver = _flow.get("_source") == "naver"
                 st.divider()
                 st.markdown(
                     '**💹 수급 동향** '
                     '<span style="font-size:0.75em;color:#9ca3af;">'
                     + ('(KIS 공식 — 개인 포함 실측치)' if _is_kis
+                       else '(네이버 집계 — KIS 대신 쓴 비공식 출처)' if _is_naver
                        else '(참고용 — 개인은 외국인·기관 합산 잔차 추정치)')
                     + '</span>',
                     unsafe_allow_html=True,
@@ -2341,7 +2344,7 @@ def main():
                     _col.markdown(
                         _flow_line("외국인", _frgn) + "  \n"
                         + _flow_line("기관", _inst) + "  \n"
-                        + _flow_line("개인" if _is_kis else "개인(추정)", _indiv)
+                        + _flow_line("개인" if _is_kis or _is_naver else "개인(추정)", _indiv)
                     )
 
             st.divider()

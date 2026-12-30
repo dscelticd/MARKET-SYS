@@ -7,6 +7,10 @@ Telegram Notifier — 중요한 등급 변화가 있을 때만 텔레그램으�
   - 위험 등급 진입
   - data_confidence 높은데 등급 급변 (신뢰도 ≥ 70 + 2단계 이상 변화)
 
+문구를 고칠 때: MarkdownV2라서 *굵게*·_기울임_·`코드` 표시 말고는 예약 문자(- . | + ! ( ) 등) 앞에
+\\가 있어야 한다. 하나라도 빠지면 텔레그램이 메시지 전체를 거부하고, 실패는 로그에만 남는다.
+2026-12-30까지 날짜의 '-' 때문에 9종 중 6종이 그랬다. tests/test_telegram_format.py가 확인한다.
+
 ━━━ 텔레그램 봇 설정 방법 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
   [Step 1] 봇 생성
@@ -123,7 +127,7 @@ class TelegramNotifier:
         if not reasons:
             return False
 
-        now   = now_kst().strftime("%Y-%m-%d %H:%M")
+        now   = _now_text()
         label = "📅 아침" if report_type == "morning" else "🌙 저녁"
         lines = [
             f"⚠️ *Market Flow {label} 데이터 품질 경고*",
@@ -150,7 +154,7 @@ class TelegramNotifier:
         """
         if not self.is_configured():
             return False
-        now   = now_kst().strftime("%Y-%m-%d %H:%M")
+        now   = _now_text()
         label = "📅 아침" if report_type == "morning" else "🌙 저녁"
         lines = [
             f"🚨 *Market Flow {label} 치명적 데이터 오류 감지*",
@@ -173,15 +177,15 @@ class TelegramNotifier:
     ) -> bool:
         """비공식 스크래핑 소스(예: 네이버 금융 수급)의 실패율이 높을 때 발송.
         개별 종목의 일시적 네트워크 오류가 아니라 페이지 구조 자체가 바뀌었을
-        가능성을 사용자에게 알리기 위한 용도 — 실패 시 자동으로 Mock 데이터로
-        조용히 폴백되기 때문에, 이 알림이 없으면 사용자는 스크래핑이 며칠째
+        가능성을 사용자에게 알리기 위한 용도 — 실패한 종목의 수급은 리포트에서
+        조용히 빠지기 때문에, 이 알림이 없으면 사용자는 스크래핑이 며칠째
         실패 중인지 전혀 알 수 없다.
 
         반환값: 발송됐으면 True
         """
         if not self.is_configured():
             return False
-        now   = now_kst().strftime("%Y-%m-%d %H:%M")
+        now   = _now_text()
         label = "📅 아침" if report_type == "morning" else "🌙 저녁"
         fail_pct = (fail_count / total_count * 100) if total_count else 0
         lines = [
@@ -191,8 +195,8 @@ class TelegramNotifier:
             f"소스: {_escape(source)}",
             f"실패: *{fail_count}/{total_count}종목* \\({fail_pct:.0f}%\\)",
             "",
-            "_비공식 소스라 페이지 구조가 바뀌었을 가능성이 있습니다\\. "
-            "해당 데이터는 자동으로 추정치로 대체되어 리포트 발송은 정상 진행됩니다\\._",
+            "_비공식 소스라 주소나 형식이 바뀌었을 수 있습니다\\. "
+            "실패한 종목의 수급은 리포트에 싣지 않으며, 발송은 정상 진행됩니다\\._",
         ]
         return self._send("\n".join(lines))
 
@@ -209,7 +213,7 @@ class TelegramNotifier:
         """
         if not self.is_configured():
             return False
-        now   = now_kst().strftime("%Y-%m-%d %H:%M")
+        now   = _now_text()
         label = "📅 아침" if report_type == "morning" else "🌙 저녁"
         lines = [
             f"🚨 *Market Flow {label} 리포트 금지 표현 감지*",
@@ -258,11 +262,11 @@ class TelegramNotifier:
         """
         if not self.is_configured() or not missed:
             return False
-        now = now_kst().strftime("%Y-%m-%d %H:%M")
+        now = _now_text()
         names = {"morning": "아침 브리핑", "evening": "저녁 결산"}
         lines = [
             "⚠️ *Market Flow 리포트 누락 감지*",
-            f"일시: {_escape(now)}",
+            f"일시: {now}",
             "",
             *[f"• {_escape(d)} {names.get(t, t)}" for t, d in missed],
             "",
@@ -275,8 +279,7 @@ class TelegramNotifier:
         """파이프라인 오류 알림"""
         if not self.is_configured():
             return
-        # 날짜의 '-'도 MarkdownV2 예약 문자다 — 그대로 보내면 텔레그램이 메시지 전체를 거부한다(400)
-        now = _escape(now_kst().strftime("%Y-%m-%d %H:%M"))
+        now = _now_text()
         msg = (
             f"🚨 *Market Flow 오류 알림*\n"
             f"일시: {now}\n"
@@ -330,12 +333,12 @@ class TelegramNotifier:
     def _build_message(
         alerts: list[dict], data_confidence: float, report_type: str
     ) -> str:
-        now   = now_kst().strftime("%Y-%m-%d %H:%M")
+        now   = _now_text()
         label = "📅 아침" if report_type == "morning" else "🌙 저녁"
 
         lines = [
             f"📊 *Market Flow {label} 등급 변화 알림*",
-            f"일시: {now}  |  신뢰도: {data_confidence:.0f}점",
+            f"일시: {now}  \\|  신뢰도: {data_confidence:.0f}점",
             "",
         ]
 
@@ -343,22 +346,21 @@ class TelegramNotifier:
             direction = c.get("direction", "")
             name      = _escape(c["name"])
             curr      = c["curr_grade"]
+            delta     = _escape(f"{c.get('score_delta', 0):+.0f}점")
 
             if direction == "신규":
                 lines.append(f"🆕 *{name}* 신규 등재: \\[{_escape(curr)}\\]")
             elif direction == "상승":
                 prev = c.get("prev_grade", "?")
-                delta = c.get("score_delta", 0)
                 lines.append(
                     f"📈 *{name}* 등급 상승: {_escape(prev)} → *{_escape(curr)}*"
-                    f"  \\({delta:+.0f}점\\)"
+                    f"  \\({delta}\\)"
                 )
             elif direction == "하락":
                 prev = c.get("prev_grade", "?")
-                delta = c.get("score_delta", 0)
                 lines.append(
                     f"📉 *{name}* 등급 하락: {_escape(prev)} → *{_escape(curr)}*"
-                    f"  \\({delta:+.0f}점\\)"
+                    f"  \\({delta}\\)"
                 )
 
         lines.append("")
@@ -394,6 +396,11 @@ class TelegramNotifier:
         except Exception as exc:
             logger.error("텔레그램 발송 실패: %s", exc)
             return False
+
+
+def _now_text() -> str:
+    """알림에 적는 현재 시각 — 날짜의 '-'도 예약 문자라 이스케이프해서 준다."""
+    return _escape(now_kst().strftime("%Y-%m-%d %H:%M"))
 
 
 def _escape(text: str) -> str:

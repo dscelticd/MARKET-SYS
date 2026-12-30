@@ -1,106 +1,192 @@
 """
-수급(외국인/기관/개인 순매매) 데이터 파싱·집계 로직 테스트
+수급(외국인/기관/개인 순매매) — 예비 출처(네이버)와 표시 테스트
 
-배경: 관심 종목 테마 점검 중 사용자 요청으로 실제 수급 데이터 소스를 조사한 결과,
-      pykrx(공식 라이브러리)는 최근 KRX 정책 변경으로 로그인 세션(KRX_ID/KRX_PW)이
-      없으면 요청 자체가 차단됨을 확인. 대안으로 로그인 없이 동작하는 네이버 금융
-      (finance.naver.com/item/frgn.naver) 페이지를 BeautifulSoup으로 파싱하는 방식을
-      채택함. 이 테스트는 네트워크 호출 없이 파싱·집계 로직만 검증한다.
+배경: 수급은 KIS 공식 API가 1순위이고, KIS가 응답하지 않거나 미설정이면 네이버 증권에서 받는다.
+      네이버는 finance.naver.com/item/frgn.naver 표를 읽었는데 그 주소가 새 화면으로 넘어가면서
+      조용히 끊겼다. KIS가 멈춘 날에만 쓰는 경로라, 2026-12-30 아침 KIS 장애를 살펴보고서야
+      드러났다(그대로였다면 그런 날 국내 종목의 수급이 모두 빠졌다).
+
+지켜야 할 것
+  1) 새 주소의 값을 부호까지 그대로 읽고, 개인은 추정하지 않고 집계값을 쓴다
+  2) 대상일 뒤의 값은 쓰지 않고, 며칠째 멈춘 값이나 이상한 응답은 실패로 본다
+  3) KIS가 멈추면 네이버로 이어지고, 둘 다 실패하면 지어내지 않고 비워 둔다
+  4) 리포트에는 출처를 적는다 — 네이버 값을 "실측"이나 "추정"으로 적지 않는다
+네트워크는 쓰지 않는다.
 """
 from __future__ import annotations
 
-from app.collectors.price_collector import (
-    _parse_frgn_table,
-    _summarize_investor_flow,
-    _mock_investor_flow,
-)
-from app.reports.report_builder import _format_investor_flow_block
+import sys
+import types
+from unittest.mock import MagicMock
+
+import pytest
+import requests
+
+import app.collectors.price_collector as pc
+from app.collectors.kis_collector import KISUnavailable
+from app.main import check_kr_investor_flow_failure_rate
+from app.reports.report_builder import _SHARED_NARRATION_RULES, _format_investor_flow_block
 
 
-def _sample_row_html(date: str, institution: int, foreign: int) -> str:
-    """frgn.naver 페이지의 실제 td 구조(9열)를 모사한 한 행"""
-    return f"""
-    <tr>
-        <td class="date">{date}</td>
-        <td class="num">231,000</td>
-        <td class="num">상승 500</td>
-        <td class="num">+0.22%</td>
-        <td class="num">20,424,708</td>
-        <td class="num">{institution:,}</td>
-        <td class="num">{foreign:,}</td>
-        <td class="num">2,724,390,000</td>
-        <td class="num">46.60%</td>
-    </tr>
-    """
+def _day(bizdate, foreign, organ, individual) -> dict:
+    return {"itemCode": "005930", "bizdate": bizdate, "foreignerPureBuyQuant": foreign,
+            "foreignerHoldRatio": "46.60%", "organPureBuyQuant": organ,
+            "individualPureBuyQuant": individual, "closePrice": "111,500"}
 
 
-def _sample_page_html(rows: list[tuple[str, int, int]]) -> str:
-    body_rows = "".join(_sample_row_html(d, i, f) for d, i, f in rows)
-    # 실제 페이지처럼 다른 type2 테이블(매도상위 등)이 먼저 나오도록 배치해
-    # width=680 속성으로 정확한 테이블을 골라내는지 검증
-    return f"""
-    <html><body>
-        <table class="type2"><tr><td>다른 매도상위 테이블 — 혼동 유발용</td></tr></table>
-        <table width="680" cellspacing="0" class="type2">
-            <tbody>
-            <tr><th>날짜</th><th>종가</th><th>전일비</th><th>등락률</th>
-                <th>거래량</th><th>기관순매매량</th><th>외국인순매매량</th>
-                <th>외국인보유주수</th><th>외국인보유율</th></tr>
-            {body_rows}
-            </tbody>
-        </table>
-    </body></html>
-    """
+# 첫 행은 2026-12-29 삼성전자의 실제 값. 세 주체의 합이 0이 아니라서(기타법인 등이 따로 있다)
+# 개인을 -(기관+외국인)으로 추정하면 다른 값이 된다.
+ROWS = [
+    _day("20261229", "-2,039,941", "+141,619", "+2,022,634"),
+    _day("20261228", "+100", "-30", "-60"),
+    _day("20261224", "+200", "-40", "-150"),
+    _day("20261223", "-5", "+5", "0"),
+    _day("20261222", "1", "2", "3"),
+    _day("20261221", "+1,000,000", "+2,000,000", "+3,000,000"),
+]
 
 
-def test_parse_frgn_table_extracts_valid_date_rows():
-    html = _sample_page_html([
-        ("2026.08.07", 36604, -1737367),
-        ("2026.08.06", -1220335, -3134136),
-        ("2026.08.05", -2078706, 2298577),
-    ])
-    rows = _parse_frgn_table(html)
-    assert len(rows) == 3
-    assert rows[0] == {"institution_net": 36604, "foreign_net": -1737367}
-    assert rows[2] == {"institution_net": -2078706, "foreign_net": 2298577}
+@pytest.fixture
+def naver(monkeypatch):
+    """네이버 대신 answer를 돌려준다. calls에 부른 내용이 남는다."""
+    server = types.SimpleNamespace(answer=ROWS, status=None, calls=[])
+
+    def get(url, **kwargs):
+        server.calls.append((url, kwargs))
+        resp = MagicMock()
+        if server.status:
+            resp.raise_for_status.side_effect = requests.HTTPError(server.status)
+        if isinstance(server.answer, Exception):
+            resp.json.side_effect = server.answer
+        else:
+            resp.json.return_value = server.answer
+        return resp
+
+    monkeypatch.setattr(pc.requests, "get", get)
+    return server
 
 
-def test_parse_frgn_table_ignores_other_type2_tables():
-    """페이지 내 다른 type2 테이블(매도상위 등)의 행을 잘못 파싱하지 않아야 함"""
-    html = _sample_page_html([("2026.08.07", 100, 200)])
-    rows = _parse_frgn_table(html)
-    assert len(rows) == 1  # "다른 매도상위" 텍스트 행이 섞여 들어오지 않음
+# ── 1) 값 읽기 ───────────────────────────────────────────────────────────────
+
+def test_reads_signed_share_counts_from_the_new_address(naver):
+    flow = pc._fetch_investor_flow("005930", "2026-12-29")
+    (url, kwargs), = naver.calls
+    assert url == "https://m.stock.naver.com/api/stock/005930/trend"
+    assert kwargs["params"]["pageSize"] >= 20 and kwargs["timeout"] <= 10
+    assert flow["_mock"] is False and flow["_source"] == "naver"
+    assert flow["foreign_net_3d"] == -2_039_941 + 100 + 200
+    assert flow["institution_net_3d"] == 141_619 - 30 - 40
+    assert flow["foreign_net_5d"] == -2_039_941 + 100 + 200 - 5 + 1
+    assert flow["institution_net_5d"] == 141_619 - 30 - 40 + 5 + 2
 
 
-def test_parse_frgn_table_returns_empty_when_table_missing():
-    rows = _parse_frgn_table("<html><body>no table here</body></html>")
-    assert rows == []
+def test_individual_is_the_reported_figure_not_a_residual(naver):
+    flow = pc._fetch_investor_flow("005930", "2026-12-29")
+    assert flow["individual_net_5d"] == 2_022_634 - 60 - 150 + 0 + 3
+    assert flow["individual_net_5d"] != -(flow["foreign_net_5d"] + flow["institution_net_5d"])
+    assert not [k for k in flow if k.endswith("_est")]
 
 
-def test_summarize_investor_flow_computes_cumulative_windows():
-    daily = [
-        {"institution_net": 100, "foreign_net": 200},
-        {"institution_net": -50, "foreign_net": 300},
-        {"institution_net": 10, "foreign_net": -20},
-    ]
-    summary = _summarize_investor_flow(daily)
-    assert summary["_mock"] is False
-    # 3일 누적 = 전체 3개 행 합산
-    assert summary["institution_net_3d"] == 60
-    assert summary["foreign_net_3d"] == 480
-    # 개인(추정) = -(기관+외국인)
-    assert summary["individual_net_3d_est"] == -(60 + 480)
-    # 데이터가 3개뿐이므로 5/10/20일 키는 3일치로 동일하게 채워짐(윈도우가 리스트 길이로 clamp)
-    assert summary["institution_net_5d"] == 60
+def test_order_of_the_rows_does_not_matter(naver):
+    expected = pc._fetch_investor_flow("005930", "2026-12-29")
+    naver.answer = ROWS[::-1]
+    assert pc._fetch_investor_flow("005930", "2026-12-29") == expected
 
 
-def test_summarize_investor_flow_skips_windows_with_no_data():
-    summary = _summarize_investor_flow([])
-    assert summary == {"_mock": False}
+def test_without_a_target_the_latest_days_are_used(naver):
+    """상태 점검(app/healthcheck.py)은 대상일 없이 부른다."""
+    assert pc._fetch_investor_flow("005930")["foreign_net_3d"] == -2_039_941 + 100 + 200
+
+
+# ── 2) 날짜와 이상한 응답 ────────────────────────────────────────────────────
+
+def test_days_after_the_target_are_not_used(naver):
+    flow = pc._fetch_investor_flow("005930", "2026-12-28")
+    assert flow["foreign_net_3d"] == 100 + 200 - 5
+
+
+@pytest.mark.parametrize("blank", ["", "-", None])
+def test_a_day_without_figures_yet_is_skipped(naver, blank):
+    naver.answer = [_day("20261230", blank, blank, blank)] + ROWS
+    assert pc._fetch_investor_flow("005930", "2026-12-30")["foreign_net_3d"] == -2_039_941 + 100 + 200
+
+
+@pytest.mark.parametrize("newest,target", [
+    ("20261229", "2026-12-30"),      # 저녁인데 아직 그날 값이 올라오지 않았다
+    ("20261224", "2026-12-28"),      # 사이가 성탄절과 주말뿐이다
+])
+def test_one_session_behind_is_accepted(naver, newest, target):
+    naver.answer = [r for r in ROWS if r["bizdate"] <= newest]
+    assert pc._fetch_investor_flow("005930", target)["_source"] == "naver"
+
+
+@pytest.mark.parametrize("case", ["stale", "unknown_code", "two_days", "error_body", "html", "http_error"])
+def test_answers_that_cannot_be_trusted_raise(naver, case):
+    if case == "stale":              # 12/28이 통째로 빠졌다 — 며칠째 멈춘 값일 수 있다
+        naver.answer = [r for r in ROWS if r["bizdate"] <= "20261224"]
+    elif case == "unknown_code":     # 없는 종목에도 200과 빈 목록이 온다
+        naver.answer = []
+    elif case == "two_days":
+        naver.answer = ROWS[:2]
+    elif case == "error_body":
+        naver.answer = {"code": "NotFound", "message": "잘못된 요청"}
+    elif case == "html":             # 주소가 다시 화면으로 바뀌면 JSON이 아니다
+        naver.answer = ValueError("Expecting value: line 1 column 1 (char 0)")
+    else:
+        naver.status = 503
+    with pytest.raises(Exception):
+        pc._fetch_investor_flow("005930", "2026-12-29")
+
+
+# ── 3) KIS가 멈춘 날의 수집 경로 ─────────────────────────────────────────────
+
+def _collect_with_kis_down(monkeypatch, target: str) -> dict:
+    pd = pytest.importorskip("pandas")
+    dates = ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-28", "2026-12-29"]
+    hist = pd.DataFrame({"Open": 100.0, "High": 101.0, "Low": 99.0, "Close": 100.0, "Volume": 1_000_000},
+                        index=pd.to_datetime(dates))
+
+    class _Ticker:
+        fast_info = types.SimpleNamespace(year_high=200.0, year_low=50.0, market_cap=1e11)
+
+        def __init__(self, sym): pass
+        def history(self, **kw): return hist
+        def get_analyst_price_targets(self, *a, **k): raise RuntimeError("미사용")
+
+    yf = types.ModuleType("yfinance")
+    yf.Ticker = _Ticker
+    monkeypatch.setitem(sys.modules, "yfinance", yf)
+
+    def down(*args, **kwargs):
+        raise KISUnavailable("KIS 무응답")
+
+    monkeypatch.setattr(pc._kis_collector, "is_configured", lambda: True)
+    for name in ("fetch_daily_bars", "fetch_investor_flow"):
+        monkeypatch.setattr(pc._kis_collector, name, down)
+    c = pc.PriceCollector()
+    c.use_mock = False
+    return c.collect(["KR_005930"], target={"KR": target, "US": target})
+
+
+def test_when_kis_is_down_the_flow_comes_from_naver_for_the_target_day(monkeypatch, naver):
+    data = _collect_with_kis_down(monkeypatch, "2026-12-28")
+    flow = data["KR_005930"]["investor_flow"]
+    assert data["KR_005930"]["data_date"] == "2026-12-28"
+    assert flow["_source"] == "naver"
+    assert flow["foreign_net_3d"] == 100 + 200 - 5       # 12/29 값이 섞이지 않는다
+    assert check_kr_investor_flow_failure_rate(data) == (0, 1)
+
+
+def test_when_both_fail_the_flow_is_left_out(monkeypatch, naver):
+    naver.status = 503
+    data = _collect_with_kis_down(monkeypatch, "2026-12-29")
+    assert data["KR_005930"]["investor_flow"] == {"_mock": True, "_failed": True}
+    assert check_kr_investor_flow_failure_rate(data) == (1, 1)
+    assert "수급 데이터 없음" in _format_investor_flow_block(data)
 
 
 def test_mock_investor_flow_has_consistent_individual_estimate():
-    flow = _mock_investor_flow()
+    flow = pc._mock_investor_flow()
     assert flow["_mock"] is True
     for days in (3, 5, 10, 20):
         inst = flow[f"institution_net_{days}d"]
@@ -109,21 +195,31 @@ def test_mock_investor_flow_has_consistent_individual_estimate():
         assert indiv == -(inst + frgn)
 
 
-def test_format_investor_flow_block_includes_estimate_disclaimer_data():
-    price_data = {
-        "KR_005930": {
-            "name": "삼성전자",
-            "investor_flow": {
-                "_mock": False,
-                "foreign_net_5d": -5000, "institution_net_5d": -1000, "individual_net_5d_est": 6000,
-                "foreign_net_20d": -8000, "institution_net_20d": -2000, "individual_net_20d_est": 10000,
-            },
-        },
+# ── 4) 리포트 표시 ───────────────────────────────────────────────────────────
+
+_FLOW = {"_mock": False, "foreign_net_5d": -5000, "institution_net_5d": -1000}
+
+
+@pytest.mark.parametrize("flow,label", [
+    ({"_source": "kis", "individual_net_5d": 6100}, "개인(실측)"),
+    ({"_source": "naver", "individual_net_5d": 6100}, "개인(네이버 집계)"),
+    ({"individual_net_5d_est": 6100}, "개인(추정)"),      # Mock 모드에서만 나온다
+])
+def test_block_names_the_source_of_the_individual_figure(flow, label):
+    block = _format_investor_flow_block({
+        "KR_005930": {"name": "삼성전자", "investor_flow": {**_FLOW, **flow}},
         "US_NVDA": {"name": "NVIDIA", "investor_flow": {}},
-    }
-    block = _format_investor_flow_block(price_data)
-    assert "삼성전자" in block
-    assert "NVIDIA" not in block  # 해외 종목은 수급 데이터가 없어 블록에서 제외
+    })
+    assert "삼성전자" in block and "외국인-5,000주·기관-1,000주" in block
+    assert f"{label}+6,100주" in block
+    assert label in _SHARED_NARRATION_RULES               # 쓰는 표시는 서술 규칙에도 설명이 있다
+    assert "NVIDIA" not in block                          # 해외 종목은 수급 데이터가 없어 블록에서 제외
+
+
+def test_naver_figures_reach_the_block(naver):
+    flow = pc._fetch_investor_flow("005930", "2026-12-29")
+    block = _format_investor_flow_block({"KR_005930": {"name": "삼성전자", "investor_flow": flow}})
+    assert "5일누적 외국인-2,039,645주·기관+141,556주·개인(네이버 집계)+2,022,427주" in block
 
 
 def test_format_investor_flow_block_handles_no_data():

@@ -9,13 +9,11 @@ from __future__ import annotations
 import logging
 import os
 import random
-import re
 from datetime import datetime
 
 import requests
-from bs4 import BeautifulSoup
 
-from app.collectors.kis_collector import KISCollector
+from app.collectors.kis_collector import KISCollector, _summarize_daily_flows
 from app.engine.outlook import sigma_daily
 from app.utils.market_calendar import covered_years, is_trading_day, market_session_state
 from app.utils.market_calendar import now_kst, previous_trading_day
@@ -23,10 +21,15 @@ from app.utils.market_calendar import now_kst, previous_trading_day
 logger = logging.getLogger(__name__)
 
 # 수급(외국인/기관/개인 순매매) 데이터 소스 우선순위:
-#   1순위 KIS(한국투자증권 공식 API, KIS_APP_KEY 설정 시) — 개인 순매수 실측값 제공
-#   2순위 네이버 금융 (비공식 스크래핑, 개인은 잔차 추정)
-#   3순위 Mock (둘 다 실패 시)
-_NAVER_FRGN_URL = "https://finance.naver.com/item/frgn.naver"
+#   1순위 KIS(한국투자증권 공식 API, KIS_APP_KEY 설정 시)
+#   2순위 네이버 증권 (비공식 JSON) — KIS가 멈췄거나 미설정일 때
+#   둘 다 실패하면 비워 둔다(Mock 모드에서만 합성값)
+# 네이버는 예전에 finance.naver.com/item/frgn.naver 표를 읽었는데, 그 주소가 새 화면으로 넘어가
+# 조용히 끊겨 있었다(2026-12-30 확인 — KIS가 멈춘 날에만 쓰는 경로라 드러나지 않았다). 새 주소의
+# 값은 같은 날 KIS 공식 값과 9종목 × 20거래일 모두 같았다(개인·외국인·기관).
+_NAVER_TREND_URL = "https://m.stock.naver.com/api/stock/{ticker}/trend"
+_NAVER_TREND_FIELDS = {"institution_net": "organPureBuyQuant", "foreign_net": "foreignerPureBuyQuant",
+                       "individual_net": "individualPureBuyQuant"}
 _kis_collector = KISCollector()
 
 # ETF 및 한국 종목은 야후 애널리스트 데이터 제공이 불안정 → 건너뜀
@@ -800,64 +803,41 @@ def _mock_support_resistance(price: float) -> dict:
     }
 
 
-def _parse_frgn_table(html: str) -> list[dict]:
-    """네이버 금융 frgn.naver 페이지에서 일별 기관/외국인 순매매량(주식수)을 최신순으로 파싱.
-    구조 식별은 텍스트가 아닌 테이블 속성(width=680, class=type2)으로 — 페이지 내 다른 type2
-    테이블(매도/매수 상위 종목 등)과 혼동되지 않도록 함.
-    """
-    soup = BeautifulSoup(html, "html.parser")
-    table = soup.find("table", attrs={"width": "680", "class": "type2"})
-    if table is None:
-        return []
-    rows = []
-    for tr in table.find_all("tr"):
-        tds = tr.find_all("td")
-        if len(tds) != 9:
-            continue
-        date_text = tds[0].get_text(strip=True)
-        if not re.match(r"^\d{4}\.\d{2}\.\d{2}$", date_text):
+def _parse_naver_trend(rows: list[dict], through_date: str | None = None) -> list[dict]:
+    """네이버 증권의 일별 투자자별 순매매(주식수, "-2,039,941" 같은 글자)를 최신순으로 읽는다.
+    through_date("YYYY-MM-DD") 뒤의 날과 값이 비어 있는 날은 버린다."""
+    daily = []
+    for r in rows:
+        raw = str(r.get("bizdate") or "")
+        day = f"{raw[:4]}-{raw[4:6]}-{raw[6:]}"
+        if len(raw) != 8 or (through_date and day > through_date):
             continue
         try:
-            institution_net = int(tds[5].get_text(strip=True).replace(",", ""))
-            foreign_net = int(tds[6].get_text(strip=True).replace(",", ""))
-        except ValueError:
+            daily.append({"date": day, **{k: int(str(r[f]).replace(",", ""))
+                                          for k, f in _NAVER_TREND_FIELDS.items()}})
+        except (KeyError, ValueError):
             continue
-        rows.append({"institution_net": institution_net, "foreign_net": foreign_net})
-    return rows
+    return sorted(daily, key=lambda d: d["date"], reverse=True)
 
 
-def _summarize_investor_flow(daily_rows: list[dict]) -> dict:
-    """일별 수급(최신순 리스트) → 3/5/10/20일 누적 순매매량(주식수) 요약.
-    개인 순매매는 KRX가 별도 집계하지 않아 -(기관+외국인)으로 추정(기타법인 등 오차 존재 — 참고용).
-    """
-    result: dict = {"_mock": False}
-    for days in (3, 5, 10, 20):
-        window = daily_rows[:days]
-        if not window:
-            continue
-        inst_sum = sum(r["institution_net"] for r in window)
-        frgn_sum = sum(r["foreign_net"] for r in window)
-        result[f"institution_net_{days}d"] = inst_sum
-        result[f"foreign_net_{days}d"] = frgn_sum
-        result[f"individual_net_{days}d_est"] = -(inst_sum + frgn_sum)
-    return result
-
-
-def _fetch_investor_flow(ticker: str) -> dict:
-    """KR 종목의 외국인/기관 순매매 수급 데이터 수집 (네이버 금융 — 비공식 소스).
-    실패(구조 변경·네트워크 오류·데이터 부족) 시 예외를 던져 호출부에서 Mock 폴백 처리.
+def _fetch_investor_flow(ticker: str, through_date: str | None = None) -> dict:
+    """KR 종목의 개인/외국인/기관 순매매 수급 데이터 수집 (네이버 증권 — 비공식 소스).
+    실패(주소·형식 변경·네트워크 오류·데이터 부족·며칠째 멈춘 값) 시 예외를 던지고, 호출부는
+    그 종목의 수급을 비워 둔다.
     """
     resp = requests.get(
-        _NAVER_FRGN_URL,
-        params={"code": ticker, "page": 1},
+        _NAVER_TREND_URL.format(ticker=ticker),
+        params={"pageSize": 30},
         headers={"User-Agent": "Mozilla/5.0"},
         timeout=10,
     )
-    resp.encoding = "euc-kr"
-    daily_rows = _parse_frgn_table(resp.text)
-    if len(daily_rows) < 3:
-        raise ValueError(f"수급 데이터 파싱 실패 또는 부족 (rows={len(daily_rows)})")
-    return _summarize_investor_flow(daily_rows)
+    resp.raise_for_status()
+    daily = _parse_naver_trend(resp.json(), through_date)
+    if len(daily) < 3:
+        raise ValueError(f"수급 데이터 파싱 실패 또는 부족 (rows={len(daily)})")
+    if through_date and _sessions_between(daily[0]["date"], through_date, "KR") >= 1:
+        raise ValueError(f"수급이 {daily[0]['date']}에 멈춰 있음 (대상일 {through_date})")
+    return _summarize_daily_flows(daily, source="naver")
 
 
 def _mock_investor_flow() -> dict:
@@ -1373,7 +1353,7 @@ class PriceCollector:
                 display_ticker = sym.replace(".KS", "").replace(".KQ", "")
 
                 # 수급(외국인/기관/개인 순매매) — KRX 시장 구조상 KR 종목에만 존재
-                # KIS(공식, 개인 실측값) → 네이버(비공식, 개인 추정값) → Mock 순으로 폴백
+                # KIS(공식) → 네이버(비공식) 순으로 시도하고, 둘 다 실패하면 비워 둔다
                 investor_flow: dict = {}
                 if sid.startswith("KR_"):
                     if _kis_collector.is_configured():
@@ -1383,7 +1363,7 @@ class PriceCollector:
                             logger.debug("KIS 수급 수집 실패 (%s): %s → 네이버 폴백", sid, e)
                     if not investor_flow:
                         try:
-                            investor_flow = _fetch_investor_flow(display_ticker)
+                            investor_flow = _fetch_investor_flow(display_ticker, target_date)
                         except Exception as e:
                             # 실패를 무작위 숫자로 메우지 않는다 — 예전엔 _mock_investor_flow()의
                             # random 값이 리포트 수급 블록에 실제 수치처럼 실렸다. '_mock' 표시는

@@ -109,7 +109,7 @@ GRADE_COLORS = {
 RESET = "\033[0m"
 BOLD  = "\033[1m"
 
-# 네이버 수급 스크래핑(비공식 소스)의 실패율이 이 값 이상이면 페이지 구조 변경
+# 네이버 수급(비공식 소스)의 실패율이 이 값 이상이면 주소·형식이 바뀌었을
 # 가능성으로 보고 텔레그램 경고 — 1~2종목의 일시적 네트워크 오류는 알림에서 제외
 _SCRAPER_FAILURE_ALERT_THRESHOLD = 0.7
 
@@ -148,18 +148,20 @@ def check_kr_investor_flow_failure_rate(price_data: dict) -> tuple[int, int] | N
 
 
 def _summarize_investor_flow_sources(price_data: dict) -> str:
-    """수급 데이터가 실제로 어느 소스(KIS/네이버/Mock)에서 왔는지 개수 요약 (로그·콘솔용)"""
+    """수급 데이터가 실제로 어느 소스(KIS/네이버/Mock)에서 왔는지, 못 받은 종목은 몇 개인지 요약"""
     kr_flows = [
         d["investor_flow"] for sid, d in price_data.items()
         if sid.startswith("KR_") and d.get("investor_flow")
     ]
-    kis   = sum(1 for f in kr_flows if f.get("_source") == "kis")
-    mock  = sum(1 for f in kr_flows if f.get("_mock"))
-    naver = len(kr_flows) - kis - mock
+    kis    = sum(1 for f in kr_flows if f.get("_source") == "kis")
+    failed = sum(1 for f in kr_flows if f.get("_failed"))
+    mock   = sum(1 for f in kr_flows if f.get("_mock")) - failed
+    naver  = len(kr_flows) - kis - mock - failed
     parts = []
     if kis:   parts.append(f"KIS {kis}")
     if naver: parts.append(f"네이버 {naver}")
     if mock:  parts.append(f"Mock {mock}")
+    if failed: parts.append(f"없음 {failed}")
     return " / ".join(parts) if parts else "0종목"
 
 
@@ -560,8 +562,8 @@ def run_pipeline(report_type: str, send_email: bool, force: bool = False,
                     len(price_data), real_count, mock_count,
                     sum(len(v) for v in news_data.values()), disc_count)
 
-        # ── 네이버 수급 스크래핑 실패율 모니터링 (비공식 소스 — 조용히 Mock 폴백되므로
-        # 며칠째 실패 중이어도 사용자가 알 방법이 없었음) ──
+        # ── 수급 수집 실패율 모니터링 (예비 경로가 비공식 소스 — 실패한 종목은 조용히
+        # 빠지므로 며칠째 실패 중이어도 사용자가 알 방법이 없었음) ──
         flow_check = check_kr_investor_flow_failure_rate(price_data)
         if flow_check is not None:
             flow_fail, flow_total = flow_check
@@ -569,11 +571,11 @@ def run_pipeline(report_type: str, send_email: bool, force: bool = False,
             print(f"  수급 데이터: {flow_total - flow_fail}/{flow_total}종목 실제 수집 성공 "
                   f"({_summarize_investor_flow_sources(price_data)})")
             if fail_rate >= _SCRAPER_FAILURE_ALERT_THRESHOLD:
-                logger.error("[SCRAPER_ERROR] 네이버 수급 스크래핑 실패율 %.0f%% (%d/%d) — 페이지 구조 변경 가능성",
+                logger.error("[SCRAPER_ERROR] 네이버 수급 수집 실패율 %.0f%% (%d/%d) — 주소·형식 변경 가능성",
                              fail_rate * 100, flow_fail, flow_total)
                 if notifier.is_configured():
                     notifier.notify_scraper_failure(
-                        "네이버 금융(외국인/기관 수급)", flow_fail, flow_total, report_type
+                        "네이버 증권(투자자별 순매매)", flow_fail, flow_total, report_type
                     )
 
         # ── 포트폴리오 관점 진단 (테마/섹터 집중도·당일 동조화) ──
@@ -644,6 +646,7 @@ def run_pipeline(report_type: str, send_email: bool, force: bool = False,
         # 보여서, 2026-12-30에는 원인을 찾으려고 같은 장애를 재현해야 했다
         kis_note = kis_wait_stop_note()
         if kis_note:
+            kis_note += f" · 수급 {_summarize_investor_flow_sources(price_data)}"
             print(f"  ⚠️ {kis_note}")
             _gh_annotation("warning", kis_note)
         # 지연 종목은 야후 응답이 어땠는지도 남긴다 — 로그는 로그인해야 보이고 7일 뒤

@@ -1,8 +1,8 @@
 """
 KIS(한국투자증권) Open API — 국내 종목 투자자별(개인/외국인/기관) 순매수 수집
 
-네이버 금융 스크래핑(비공식, price_collector.py의 _fetch_investor_flow)의 공식 대체
-소스. 개인 순매수도 잔차 추정이 아닌 실측값을 직접 제공해 네이버 방식보다 정확하다.
+1순위 수급 소스. KIS가 멈췄거나 미설정이면 네이버 증권(비공식, price_collector.py의
+_fetch_investor_flow)으로 넘어간다.
 
 사전 준비: 한국투자증권 계좌 개설(비대면 가능) → 홈페이지/앱에서 오픈API 서비스 신청
 → 앱키(App Key)/앱시크릿(App Secret) 발급. 모의투자 앱키도 실계좌 소유가 필요하다.
@@ -52,7 +52,7 @@ def wait_stop_note() -> str | None:
     if _wait["sec"] < _WAIT_BUDGET_SEC:
         return None
     return (f"KIS 무응답·지연 — {_wait['calls']}번에 {_wait['sec']:.0f}초를 기다린 뒤 그만 부름"
-            "(시세는 야후 값으로 진행, 국내 지수·수급은 늦거나 빠질 수 있음)")
+            "(시세는 야후, 수급은 네이버로 진행, 코스피·코스닥은 하루 늦을 수 있음)")
 
 
 def _http(method: str, url: str, **kwargs):
@@ -85,12 +85,12 @@ _TOKEN_CACHE_FILE = _PROJECT_ROOT / "data" / "cache" / "kis_token.json"
 _TOKEN_EXPIRY_BUFFER_SEC = 300  # 만료 5분 전부터는 미리 재발급 (경계값에서 요청 실패 방지)
 
 
-def _summarize_daily_flows(daily: list[dict]) -> dict:
+def _summarize_daily_flows(daily: list[dict], source: str = "kis") -> dict:
     """일별 개인/외국인/기관 순매수(주식수) 리스트(최신순) → 3/5/10/20일 누적 요약.
-    KIS는 개인 순매수를 실측값으로 직접 제공 — price_collector.py의 네이버 기반
-    _summarize_investor_flow()와 달리 잔차 추정이 아니므로 "_est" 접미사를 붙이지 않는다.
+    source는 "kis" 또는 "naver"(price_collector.py의 예비 수급) — 둘 다 개인이 추정이 아닌
+    집계값이라 "_est" 접미사를 붙이지 않는다.
     """
-    result: dict = {"_mock": False, "_source": "kis"}
+    result: dict = {"_mock": False, "_source": source}
     for days in (3, 5, 10, 20):
         window = daily[:days]
         if not window:

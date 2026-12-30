@@ -193,32 +193,13 @@ def _alert_step() -> str:
     return _workflow().split("- name: 오류 알림", 1)[1].split("- name:", 1)[0]
 
 
-def _markdown_v2_problems(text: str) -> list[str]:
-    """텔레그램 MarkdownV2 규칙(core.telegram.org/bots/api#markdownv2-style): `코드` 밖의 예약 문자는
-    앞에 \\가 있어야 한다. 하나라도 어기면 메시지 전체가 400으로 거부된다."""
-    out, open_marks, i = [], [], 0
-    while i < len(text):
-        c = text[i]
-        if c == "\\":
-            i += 2
-            continue
-        if open_marks and open_marks[-1] == "`":
-            if c == "`":
-                open_marks.pop()
-        elif c in "*_`":
-            open_marks.pop() if open_marks and open_marks[-1] == c else open_marks.append(c)
-        elif c in "[]()~>#+-=|{}.!":
-            out.append(f"{c!r} — {text[max(0, i - 10):i + 5]!r}")
-        i += 1
-    return out + [f"닫히지 않은 {m}" for m in open_marks]
-
-
 def test_the_job_limit_leaves_room_for_a_slow_morning():
     assert int(re.search(r"timeout-minutes: (\d+)", _workflow()).group(1)) >= 25
 
 
 @pytest.mark.parametrize("status,word", [("cancelled", "취소"), ("failure", "실패")])
-def test_failed_and_cancelled_runs_send_an_alert_telegram_accepts(monkeypatch, status, word):
+def test_failed_and_cancelled_runs_send_an_alert_telegram_accepts(
+        monkeypatch, markdown_v2_problems, status, word):
     """제한 시간을 넘긴 작업은 '취소'로 끝난다. 워크플로에 적힌 스크립트를 그대로 돌려 본다."""
     step = _alert_step()
     assert "if: failure() || cancelled()" in step and "${{ job.status }}" in step
@@ -231,4 +212,4 @@ def test_failed_and_cancelled_runs_send_an_alert_telegram_accepts(monkeypatch, s
         monkeypatch.setenv(key, value)
     exec(compile(script, "market-flow.yml", "exec"), {})
     assert len(sent) == 1 and word in sent[0] and "241" in sent[0]
-    assert _markdown_v2_problems(sent[0]) == []
+    assert markdown_v2_problems(sent[0]) == []

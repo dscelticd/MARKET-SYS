@@ -16,6 +16,32 @@ _MODULES = ("app.collectors.price_collector", "app.collectors.theme_scanner",
             "app.reports.chart_generator")
 
 
+def _markdown_v2_problems(text: str) -> list[str]:
+    """텔레그램 MarkdownV2 규칙(core.telegram.org/bots/api#markdownv2-style): `코드` 밖의 예약 문자는
+    앞에 \\가 있어야 한다. 하나라도 어기면 메시지 전체가 400으로 거부된다."""
+    out, open_marks, i = [], [], 0
+    while i < len(text):
+        c = text[i]
+        if c == "\\":
+            i += 2
+            continue
+        if open_marks and open_marks[-1] == "`":
+            if c == "`":
+                open_marks.pop()
+        elif c in "*_`":
+            open_marks.pop() if open_marks and open_marks[-1] == c else open_marks.append(c)
+        elif c in "[]()~>#+-=|{}.!":
+            out.append(f"{c!r} — {text[max(0, i - 10):i + 5]!r}")
+        i += 1
+    return out + [f"닫히지 않은 {m}" for m in open_marks]
+
+
+@pytest.fixture
+def markdown_v2_problems():
+    """텔레그램에 보내지 않고 문구가 받아들여질지 본다 — 문제 목록을 돌려주는 함수."""
+    return _markdown_v2_problems
+
+
 @pytest.fixture(autouse=True)
 def _no_real_kis(monkeypatch):
     for name in _MODULES:
