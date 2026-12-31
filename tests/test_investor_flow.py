@@ -11,10 +11,12 @@
   2) 대상일 뒤의 값은 쓰지 않고, 며칠째 멈춘 값이나 이상한 응답은 실패로 본다
   3) KIS가 멈추면 네이버로 이어지고, 둘 다 실패하면 지어내지 않고 비워 둔다
   4) 리포트에는 출처를 적는다 — 네이버 값을 "실측"이나 "추정"으로 적지 않는다
+  5) KIS가 정상인 날에도 네이버가 살아 있는지 한 종목으로 확인하고, 끊겼으면 실행 기록에 남긴다
 네트워크는 쓰지 않는다.
 """
 from __future__ import annotations
 
+import inspect
 import sys
 import types
 from unittest.mock import MagicMock
@@ -23,6 +25,7 @@ import pytest
 import requests
 
 import app.collectors.price_collector as pc
+import app.main as main
 from app.collectors.kis_collector import KISUnavailable
 from app.main import check_kr_investor_flow_failure_rate
 from app.reports.report_builder import _SHARED_NARRATION_RULES, _format_investor_flow_block
@@ -225,3 +228,94 @@ def test_naver_figures_reach_the_block(naver):
 def test_format_investor_flow_block_handles_no_data():
     block = _format_investor_flow_block({"US_NVDA": {"name": "NVIDIA", "investor_flow": {}}})
     assert "수급 데이터 없음" in block
+
+
+# ── 5) 매 실행 예비 경로 점검 ────────────────────────────────────────────────
+
+_KIS = {"_mock": False, "_source": "kis", "foreign_net_5d": 1}
+
+
+def _prices(*flows) -> dict:
+    ids = ("KR_005930", "KR_000660", "KR_042700")
+    return {"US_NVDA": {"name": "NVIDIA"},
+            **{sid: {"name": sid, "investor_flow": dict(f)} for sid, f in zip(ids, flows)}}
+
+
+@pytest.fixture
+def notes(monkeypatch):
+    """실행 기록에 남는 주석 — (종류, 내용)."""
+    out = []
+    monkeypatch.setattr(main, "_gh_annotation", lambda level, message: out.append((level, message)))
+    monkeypatch.setattr(pc.time, "sleep", lambda sec: None)
+    return out
+
+
+def test_a_normal_day_still_asks_naver_for_one_stock(naver, notes):
+    data = _prices(_KIS, _KIS, _KIS)
+    before = {sid: dict(p.get("investor_flow") or {}) for sid, p in data.items()}
+    assert main.report_backup_flow(data, "2026-12-29") == "정상"
+    assert [url for url, _ in naver.calls] == ["https://m.stock.naver.com/api/stock/005930/trend"]
+    assert notes == []
+    # 받은 값은 확인에만 쓴다 — 리포트에 실리는 KIS 값은 그대로다
+    assert {sid: p.get("investor_flow") or {} for sid, p in data.items()} == before
+
+
+def test_a_run_that_already_used_naver_needs_no_extra_request(naver, notes):
+    used = {"_mock": False, "_source": "naver"}
+    assert main.report_backup_flow(_prices(_KIS, used), "2026-12-29") == "정상"
+    assert naver.calls == [] and notes == []
+
+
+@pytest.mark.parametrize("data", [
+    {"US_NVDA": {"name": "NVIDIA"}},
+    {"KR_005930": {"investor_flow": {"_mock": True, "foreign_net_5d": 1}}},      # Mock 모드
+    {"KR_005930": {"name": "삼성전자"}},
+])
+def test_nothing_to_check_makes_no_request(naver, notes, data):
+    assert main.report_backup_flow(data, "2026-12-29") is None
+    assert naver.calls == [] and notes == []
+
+
+@pytest.mark.parametrize("flows", [
+    (_KIS, _KIS),                                                 # KIS는 정상 — 이번 리포트는 멀쩡하다
+    (_KIS, {"_mock": True, "_failed": True}),                     # 한 종목은 둘 다 실패했다
+    ({"_mock": True, "_failed": True},) * 3,                      # 모두 둘 다 실패했다 — 이유가 남아야 한다
+])
+def test_a_broken_backup_leaves_one_warning_with_the_reason(naver, notes, flows):
+    naver.answer = ValueError("Expecting value: line 1 column 1 (char 0)")
+    assert main.report_backup_flow(_prices(*flows), "2026-12-29") == "끊김"
+    assert len(naver.calls) == 2                                  # 한 번 더 받아 보고 판단한다
+    (level, message), = notes
+    assert level == "warning"
+    assert "예비 수급(네이버) 끊김" in message and "005930 ValueError: Expecting value" in message
+
+
+def test_stale_figures_also_count_as_broken(naver, notes):
+    naver.answer = [r for r in ROWS if r["bizdate"] <= "20261224"]
+    assert main.report_backup_flow(_prices(_KIS), "2026-12-29") == "끊김"
+    assert "2026-12-24에 멈춰 있음" in notes[0][1]
+
+
+def test_one_hiccup_is_not_reported_as_broken(naver, notes, monkeypatch):
+    real, tries = pc.requests.get, []
+
+    def flaky(url, **kwargs):
+        tries.append(url)
+        if len(tries) == 1:
+            raise requests.ConnectionError("reset by peer")
+        return real(url, **kwargs)
+
+    monkeypatch.setattr(pc.requests, "get", flaky)
+    assert main.report_backup_flow(_prices(_KIS), "2026-12-29") == "정상"
+    assert len(tries) == 2 and notes == []
+
+
+def test_the_check_itself_can_never_stop_the_run(notes, monkeypatch):
+    def boom(*args):
+        raise RuntimeError("점검 코드 오류")
+    monkeypatch.setattr(main, "check_backup_flow", boom)
+    assert main.report_backup_flow(_prices(_KIS), "2026-12-29") is None
+
+
+def test_every_run_does_the_check():
+    assert 'backup_flow=report_backup_flow(price_data, target["kr_date"])' in inspect.getsource(main.run_pipeline)

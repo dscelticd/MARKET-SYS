@@ -1,11 +1,12 @@
 """
 Telegram Notifier — 중요한 등급 변화가 있을 때만 텔레그램으로 알림 발송
 
-알림 기준:
-  - 등급 상승: 보통→추천, 주의→보통 이상
-  - 등급 하락: 추천→보통 이하, 보통→주의 이하
-  - 위험 등급 진입
-  - data_confidence 높은데 등급 급변 (신뢰도 ≥ 70 + 2단계 이상 변화)
+알림 기준 (2026-12-31 결정 — 중요한 변화만):
+  - 추천이 됨, 보통↔주의 경계를 넘음 — 데이터 신뢰도가 70 이상일 때
+  - 위험이 됨, 두 단계 이상 바뀜 — 신뢰도와 무관
+  - 새로 들어온 종목이 추천·주의·위험
+  안전↔보통처럼 한 단계만 오간 변화는 알리지 않는다. 한 단계 변화를 모두 알리면 2026-12-01~29
+  기록으로 39번 중 37번에 평균 9.8종목이 가고, 이 기준이면 13번에 평균 2.6종목이 간다.
 
 문구를 고칠 때: MarkdownV2라서 *굵게*·_기울임_·`코드` 표시 말고는 예약 문자(- . | + ! ( ) 등) 앞에
 \\가 있어야 한다. 하나라도 빠지면 텔레그램이 메시지 전체를 거부하고, 실패는 로그에만 남는다.
@@ -53,9 +54,6 @@ from app.utils.market_calendar import now_kst
 logger = logging.getLogger(__name__)
 
 GRADE_ORDER = {"추천": 5, "안전": 4, "보통": 3, "주의": 2, "위험": 1, "판단보류": 0}
-
-# 알림을 보낼 최소 등급 변화 단계
-ALERT_THRESHOLD_STEPS = 1  # 1단계 이상 변화 시 알림
 
 
 class TelegramNotifier:
@@ -318,8 +316,10 @@ class TelegramNotifier:
                 result.append(c)
                 continue
 
-            # 신뢰도 높을 때 1단계 이상 변화
-            if data_confidence >= 70 and steps >= ALERT_THRESHOLD_STEPS:
+            # 한 단계 변화는 신뢰도가 높고, 추천이 되거나 보통↔주의 경계를 넘을 때만
+            line = GRADE_ORDER["보통"]
+            if data_confidence >= 70 and (
+                    c["curr_grade"] == "추천" or (prev_ord >= line) != (curr_ord >= line)):
                 result.append(c)
                 continue
 

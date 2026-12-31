@@ -55,3 +55,13 @@ def test_index_on_the_wrong_date_marks_the_run_degraded():
     dates = dict(_DATES_OK, KOSPI="2026-10-14")
     line, degraded = summarize_run_quality(_healthy(), {}, _TARGET, {"data_dates": dates})
     assert degraded and "지수 4/5" in line
+
+
+def test_backup_flow_state_is_shown_but_does_not_mark_the_run_degraded():
+    """예비 수급은 이번 실행의 값이 아니다 — 끊겨도 '데이터 공백' 텔레그램 알림을 부르지 않는다."""
+    for state in ("정상", "끊김"):
+        line, degraded = summarize_run_quality(_healthy(), {}, _TARGET, {"data_dates": _DATES_OK}, 91.6,
+                                               backup_flow=state)
+        assert f"예비 수급 {state} · 신뢰도 92" in line and not degraded
+    line, _ = summarize_run_quality(_healthy(), {}, _TARGET, {"data_dates": _DATES_OK}, 91.6)
+    assert "예비 수급" not in line

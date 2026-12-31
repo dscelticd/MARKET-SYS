@@ -239,6 +239,7 @@ streamlit run app/dashboard.py
     모순 발견 시 전종목 강제 "판단보류" + 텔레그램 긴급 알림
       ↓
     수급 수집 실패율 모니터링 (70% 이상 실패 시 텔레그램 경고)
+    예비 수급(네이버) 점검 — KIS가 정상인 날에도 한 종목만 받아 보고, 끊겼으면 실행 기록에 경고
       ↓
     포트폴리오 관점 진단 (PortfolioAnalyzer) — 테마/섹터 집중도, 당일 동조화율
       ↓
@@ -371,7 +372,8 @@ streamlit run app/dashboard.py
 - [ ] 봇에 메시지 1회 전송 후 `chat_id` 확인
 - [ ] `.env` 에 `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` 입력
 - [ ] `python app/main.py --report morning` 실행 → 알림 수신 여부 확인
-  (등급 변화 또는 data_quality 급락 시에만 발송됩니다)
+  (추천·위험이 되거나, 보통↔주의 경계를 넘거나, 두 단계 이상 바뀐 종목이 있을 때 또는
+  data_quality 급락 시에만 발송됩니다 — 안전↔보통 변화는 알리지 않습니다)
 - [ ] 미수신 시 로그에서 `[TELEGRAM_NOTIFY_ERROR]` 확인
 
 ### 5단계 — DART 공시 연동 테스트 (선택)
@@ -410,6 +412,7 @@ data/
 | `[VALIDATION_WARNING]` | 데이터 품질 경고, 등급 캡 적용 |
 | `[CRITICAL_DATA_ERROR]` | 지수·ETF·대형주 데이터 모순 감지, 전종목 판단보류 |
 | `[SCRAPER_ERROR]` | 네이버 수급 수집 실패율 70% 이상 (주소·형식 변경 의심) |
+| `[BACKUP_FLOW_ERROR]` | 예비 수급(네이버) 점검 실패 — 이대로 두면 KIS가 응답하지 않는 날 국내 종목 수급이 빠짐 |
 | `[KIS_STOPPED]` | KIS가 응답하지 않아 45초를 기다린 뒤 그 실행에서는 더 부르지 않음 (시세는 야후, 수급은 네이버로 진행) |
 | `[PORTFOLIO_ANALYSIS_ERROR]` | 포트폴리오 집중도 진단 실패 (보조 기능, 파이프라인은 계속 진행) |
 | `[CLAUDE_API_ERROR]` | Claude API 호출 실패 |

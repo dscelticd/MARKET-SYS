@@ -9,6 +9,7 @@ from __future__ import annotations
 import logging
 import os
 import random
+import time
 from datetime import datetime
 
 import requests
@@ -838,6 +839,31 @@ def _fetch_investor_flow(ticker: str, through_date: str | None = None) -> dict:
     if through_date and _sessions_between(daily[0]["date"], through_date, "KR") >= 1:
         raise ValueError(f"수급이 {daily[0]['date']}에 멈춰 있음 (대상일 {through_date})")
     return _summarize_daily_flows(daily, source="naver")
+
+
+def check_backup_flow(price_data: dict[str, dict], target_date: str | None) -> tuple[str | None, str | None]:
+    """예비 수급(네이버)이 살아 있는지 본다. 반환: ("정상"·"끊김", 끊긴 이유) — 볼 것이 없으면 (None, None).
+
+    KIS가 응답하지 않는 날에만 쓰는 경로라, 끊겨도 그날까지 아무도 모른다(2026-12-30에 그렇게
+    드러났다). 이번 실행이 네이버 값을 이미 썼으면 그것으로 확인된 것이고, 아니면 국내 종목
+    하나만 받아 본다. 받은 값은 버린다 — 리포트에 쓰는 값은 바뀌지 않는다.
+    """
+    flows = {sid: p.get("investor_flow") or {} for sid, p in price_data.items() if sid.startswith("KR_")}
+    if any(f.get("_source") == "naver" for f in flows.values()):
+        return "정상", None
+    real = [sid for sid, f in flows.items() if f and (f.get("_failed") or not f.get("_mock"))]
+    if not real:                     # Mock 모드이거나 국내 종목이 없다
+        return None, None
+    ticker, reason = real[0][3:], None
+    for attempt in range(2):         # 잠깐의 통신 오류를 끊긴 것으로 보지 않게 한 번 더 받아 본다
+        if attempt:
+            time.sleep(2)
+        try:
+            _fetch_investor_flow(ticker, target_date)
+            return "정상", None
+        except Exception as e:
+            reason = f"{ticker} {type(e).__name__}: {str(e)[:120]}"
+    return "끊김", reason
 
 
 def _mock_investor_flow() -> dict:

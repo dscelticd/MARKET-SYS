@@ -43,7 +43,7 @@ except ImportError:
 from app.utils.config_loader import get_config, load_holdings
 from app.utils.data_validator import DataValidator
 from app.utils.telegram_notifier import TelegramNotifier
-from app.collectors.price_collector import PriceCollector
+from app.collectors.price_collector import PriceCollector, check_backup_flow
 from app.collectors.kis_collector import wait_stop_note as kis_wait_stop_note
 from app.collectors.news_collector import NewsCollector
 from app.collectors.macro_collector import MacroCollector
@@ -171,7 +171,7 @@ _SOURCE_LABEL = {"kis": "KIS", "info": "공식종가", "yfinance": "yfinance", "
 def summarize_run_quality(
     price_data: dict, missing_stocks: dict, target: dict,
     macro_data: dict | None = None, confidence: float | None = None,
-    news_data: dict | None = None,
+    news_data: dict | None = None, backup_flow: str | None = None,
 ) -> tuple[str, bool]:
     """이번 실행의 데이터 품질을 한 줄로 요약한다. 반환: (요약, 이상 여부).
 
@@ -243,6 +243,9 @@ def summarize_run_quality(
                      if any(not n.get("_mock") for n in (news_data.get(sid) or [])))
             parts.append(f"뉴스 {market} {ok}/{len(sids)}")
             news_dead = news_dead or ok == 0
+    # 이번 실행의 값이 아니라 KIS가 멈추는 날 쓸 경로의 상태 — 이상으로 치지 않는다(경고는 따로 남긴다)
+    if backup_flow:
+        parts.append(f"예비 수급 {backup_flow}")
     if confidence is not None:
         parts.append(f"신뢰도 {confidence:.0f}")
     return " · ".join(parts), bool(stale or missing_stocks or index_off or gaps or holes or news_dead)
@@ -300,6 +303,22 @@ def _flush_held_annotations() -> None:
         _annotation_sent[level] = _annotation_sent.get(level, 0) + 1
         print(f"::{level}::{_escape_annotation(text)}")
     _annotation_held.clear()
+
+
+def report_backup_flow(price_data: dict, kr_date: str) -> str | None:
+    """예비 수급(네이버)을 점검하고, 끊겼으면 실행 기록에 경고를 남긴다. 반환: 품질 줄에 적을 상태.
+    보조 점검이라 실패해도 파이프라인은 계속."""
+    try:
+        state, reason = check_backup_flow(price_data, kr_date)
+    except Exception as e:
+        logger.warning("[BACKUP_FLOW_ERROR] 예비 수급 점검 실패 (무시하고 계속): %s", e)
+        return None
+    if reason:
+        note = f"예비 수급(네이버) 끊김 — {reason} · KIS가 응답하지 않는 날 국내 종목 수급이 빠짐"
+        logger.warning("[BACKUP_FLOW_ERROR] %s", note)
+        print(f"  ⚠️ {note}")
+        _gh_annotation("warning", note)
+    return state
 
 
 def _report_missed_deliveries(notifier: TelegramNotifier) -> None:
@@ -635,6 +654,7 @@ def run_pipeline(report_type: str, send_email: bool, force: bool = False,
         # ── 실행 품질 한 줄 요약 → 실행 이력 주석 + (이상 시) 텔레그램 ──
         quality_line, degraded = summarize_run_quality(
             price_data, missing_stocks, target, macro_data, conf, news_data=news_data,
+            backup_flow=report_backup_flow(price_data, target["kr_date"]),
         )
         print(f"  실행 품질: {quality_line}")
         logger.info("[RUN_QUALITY] %s", quality_line)
