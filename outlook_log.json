@@ -16,7 +16,8 @@
    "prob": 0.8587,
    "status": "touched",
    "resolved_on": "2026-12-04",
-   "low": 188400.0
+   "low": 188400.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -33,7 +34,8 @@
    "prob": 0.6627,
    "status": "touched",
    "resolved_on": "2026-12-08",
-   "low": 1185000.0
+   "low": 1185000.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -50,7 +52,8 @@
    "prob": 0.6285,
    "status": "touched",
    "resolved_on": "2026-12-07",
-   "low": 80450.0
+   "low": 80450.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -113,7 +116,8 @@
    "prob": 0.6276,
    "status": "touched",
    "resolved_on": "2026-12-10",
-   "low": 631.67
+   "low": 631.67,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -130,7 +134,8 @@
    "prob": 0.6918,
    "status": "touched",
    "resolved_on": "2026-12-07",
-   "low": 660.86
+   "low": 660.86,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -145,7 +150,9 @@
    "level": 113.38,
    "sigma": 0.029156,
    "prob": 0.6441,
-   "status": "open"
+   "status": "no_entry",
+   "resolved_on": "2026-12-31",
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -163,7 +170,8 @@
    "status": "touched",
    "triggered_on": "2026-12-03",
    "resolved_on": "2026-12-07",
-   "low": 123.24
+   "low": 123.24,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -180,7 +188,8 @@
    "prob": 0.5627,
    "status": "touched",
    "resolved_on": "2026-12-10",
-   "low": 34.34
+   "low": 34.34,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -198,7 +207,8 @@
    "status": "touched",
    "triggered_on": "2026-12-04",
    "resolved_on": "2026-12-10",
-   "low": 323.66
+   "low": 323.66,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -216,7 +226,8 @@
    "status": "touched",
    "triggered_on": "2026-12-04",
    "resolved_on": "2026-12-07",
-   "low": 218.665
+   "low": 218.665,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -311,7 +322,8 @@
    "prob": 0.5673,
    "status": "touched",
    "resolved_on": "2026-12-10",
-   "low": 631.67
+   "low": 631.67,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -328,7 +340,8 @@
    "prob": 0.6921,
    "status": "touched",
    "resolved_on": "2026-12-07",
-   "low": 660.86
+   "low": 660.86,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -361,7 +374,8 @@
    "status": "touched",
    "triggered_on": "2026-12-04",
    "resolved_on": "2026-12-07",
-   "low": 123.24
+   "low": 123.24,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -378,7 +392,8 @@
    "prob": 0.5634,
    "status": "touched",
    "resolved_on": "2026-12-10",
-   "low": 34.34
+   "low": 34.34,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -396,7 +411,8 @@
    "status": "touched",
    "triggered_on": "2026-12-04",
    "resolved_on": "2026-12-10",
-   "low": 323.66
+   "low": 323.66,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -414,7 +430,8 @@
    "status": "touched",
    "triggered_on": "2026-12-04",
    "resolved_on": "2026-12-07",
-   "low": 88.29
+   "low": 88.29,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -432,7 +449,8 @@
    "status": "touched",
    "triggered_on": "2026-12-04",
    "resolved_on": "2026-12-07",
-   "low": 218.665
+   "low": 218.665,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -481,7 +499,8 @@
    "resolved_on": "2026-12-10",
    "close": 186900.0,
    "move": -0.07273,
-   "width": 0.11829
+   "width": 0.11829,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -511,7 +530,8 @@
    "resolved_on": "2026-12-10",
    "close": 1268000.0,
    "move": -0.05299,
-   "width": 0.15148
+   "width": 0.15148,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -541,7 +561,8 @@
    "resolved_on": "2026-12-10",
    "close": 83695.0,
    "move": -0.03758,
-   "width": 0.09972
+   "width": 0.09972,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -571,7 +592,8 @@
    "resolved_on": "2026-12-10",
    "close": 153500.0,
    "move": -0.11379,
-   "width": 0.15789
+   "width": 0.15789,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -601,7 +623,8 @@
    "resolved_on": "2026-12-10",
    "close": 27250.0,
    "move": 0.01479,
-   "width": 0.07112
+   "width": 0.07112,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -631,7 +654,8 @@
    "resolved_on": "2026-12-10",
    "close": 155000.0,
    "move": -0.05644,
-   "width": 0.12252
+   "width": 0.12252,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -661,7 +685,8 @@
    "resolved_on": "2026-12-10",
    "close": 632.6,
    "move": -0.06066,
-   "width": 0.05776
+   "width": 0.05776,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -691,7 +716,8 @@
    "resolved_on": "2026-12-10",
    "close": 646.73,
    "move": -0.0494,
-   "width": 0.03582
+   "width": 0.03582,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -721,7 +747,8 @@
    "resolved_on": "2026-12-10",
    "close": 122.185,
    "move": -0.08699,
-   "width": 0.0854
+   "width": 0.0854,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -751,7 +778,8 @@
    "resolved_on": "2026-12-10",
    "close": 131.62,
    "move": -0.01583,
-   "width": 0.12082
+   "width": 0.12082,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -781,7 +809,8 @@
    "resolved_on": "2026-12-10",
    "close": 34.35,
    "move": -0.02756,
-   "width": 0.02617
+   "width": 0.02617,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -811,7 +840,8 @@
    "resolved_on": "2026-12-10",
    "close": 324.26,
    "move": -0.14818,
-   "width": 0.10511
+   "width": 0.10511,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -841,7 +871,8 @@
    "resolved_on": "2026-12-10",
    "close": 85.43,
    "move": -0.16861,
-   "width": 0.20203
+   "width": 0.20203,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -871,7 +902,8 @@
    "resolved_on": "2026-12-10",
    "close": 125.57,
    "move": -0.18156,
-   "width": 0.13916
+   "width": 0.13916,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -901,7 +933,8 @@
    "resolved_on": "2026-12-10",
    "close": 239.19,
    "move": -0.12131,
-   "width": 0.20381
+   "width": 0.20381,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -931,7 +964,8 @@
    "resolved_on": "2026-12-10",
    "close": 233.57,
    "move": -0.22806,
-   "width": 0.18381
+   "width": 0.18381,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -961,7 +995,8 @@
    "resolved_on": "2026-12-10",
    "close": 26300.0,
    "move": -0.03548,
-   "width": 0.18026
+   "width": 0.18026,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -991,7 +1026,8 @@
    "resolved_on": "2026-12-10",
    "close": 139.22,
    "move": 0.00345,
-   "width": 0.10977
+   "width": 0.10977,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -1021,7 +1057,8 @@
    "resolved_on": "2026-12-10",
    "close": 170400.0,
    "move": -0.07243,
-   "width": 0.15025
+   "width": 0.15025,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -1051,7 +1088,8 @@
    "resolved_on": "2026-12-10",
    "close": 82700.0,
    "move": -0.11523,
-   "width": 0.20831
+   "width": 0.20831,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -1081,7 +1119,8 @@
    "prob": 0.8073,
    "status": "touched",
    "resolved_on": "2026-12-08",
-   "low": 180300.0
+   "low": 180300.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -1098,7 +1137,8 @@
    "prob": 0.6972,
    "status": "touched",
    "resolved_on": "2026-12-15",
-   "low": 1115000.0
+   "low": 1115000.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -1115,7 +1155,8 @@
    "prob": 0.6787,
    "status": "touched",
    "resolved_on": "2026-12-15",
-   "low": 75985.0
+   "low": 75985.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -1225,7 +1266,8 @@
    "prob": 0.7771,
    "status": "touched",
    "resolved_on": "2026-12-10",
-   "low": 631.67
+   "low": 631.67,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -1242,7 +1284,8 @@
    "prob": 0.8941,
    "status": "touched",
    "resolved_on": "2026-12-07",
-   "low": 660.86
+   "low": 660.86,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -1289,7 +1332,8 @@
    "prob": 0.4997,
    "status": "touched",
    "resolved_on": "2026-12-10",
-   "low": 34.34
+   "low": 34.34,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -1307,7 +1351,8 @@
    "status": "touched",
    "triggered_on": "2026-12-07",
    "resolved_on": "2026-12-10",
-   "low": 323.66
+   "low": 323.66,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -1325,7 +1370,8 @@
    "status": "touched",
    "triggered_on": "2026-12-07",
    "resolved_on": "2026-12-07",
-   "low": 88.29
+   "low": 88.29,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -1389,7 +1435,8 @@
    "resolved_on": "2026-12-11",
    "close": 175900.0,
    "move": -0.07077,
-   "width": 0.11811
+   "width": 0.11811,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -1419,7 +1466,8 @@
    "resolved_on": "2026-12-11",
    "close": 1165000.0,
    "move": -0.07282,
-   "width": 0.1499
+   "width": 0.1499,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -1449,7 +1497,8 @@
    "resolved_on": "2026-12-11",
    "close": 78885.0,
    "move": -0.04274,
-   "width": 0.09963
+   "width": 0.09963,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -1479,7 +1528,8 @@
    "resolved_on": "2026-12-11",
    "close": 142900.0,
    "move": -0.08579,
-   "width": 0.16028
+   "width": 0.16028,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -1509,7 +1559,8 @@
    "resolved_on": "2026-12-11",
    "close": 26500.0,
    "move": 0.03847,
-   "width": 0.07288
+   "width": 0.07288,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -1539,7 +1590,8 @@
    "resolved_on": "2026-12-11",
    "close": 145700.0,
    "move": -0.04561,
-   "width": 0.12278
+   "width": 0.12278,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -1569,7 +1621,8 @@
    "resolved_on": "2026-12-11",
    "close": 640.57,
    "move": -0.02138,
-   "width": 0.05844
+   "width": 0.05844,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -1599,7 +1652,8 @@
    "resolved_on": "2026-12-11",
    "close": 648.43,
    "move": -0.03178,
-   "width": 0.03617
+   "width": 0.03617,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -1629,7 +1683,8 @@
    "resolved_on": "2026-12-11",
    "close": 122.82,
    "move": -0.04412,
-   "width": 0.08631
+   "width": 0.08631,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -1659,7 +1714,8 @@
    "resolved_on": "2026-12-11",
    "close": 125.45,
    "move": -0.02829,
-   "width": 0.1211
+   "width": 0.1211,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -1689,7 +1745,8 @@
    "resolved_on": "2026-12-11",
    "close": 34.02,
    "move": -0.04058,
-   "width": 0.02614
+   "width": 0.02614,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -1719,7 +1776,8 @@
    "resolved_on": "2026-12-11",
    "close": 330.97,
    "move": -0.07654,
-   "width": 0.10633
+   "width": 0.10633,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -1749,7 +1807,8 @@
    "resolved_on": "2026-12-11",
    "close": 85.59,
    "move": -0.1799,
-   "width": 0.20197
+   "width": 0.20197,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -1779,7 +1838,8 @@
    "resolved_on": "2026-12-11",
    "close": 127.53,
    "move": -0.08475,
-   "width": 0.14177
+   "width": 0.14177,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -1809,7 +1869,8 @@
    "resolved_on": "2026-12-11",
    "close": 255.83,
    "move": 0.04612,
-   "width": 0.2067
+   "width": 0.2067,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -1839,7 +1900,8 @@
    "resolved_on": "2026-12-11",
    "close": 243.01,
    "move": -0.13455,
-   "width": 0.18477
+   "width": 0.18477,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -1869,7 +1931,8 @@
    "resolved_on": "2026-12-11",
    "close": 25950.0,
    "move": 0.05954,
-   "width": 0.185
+   "width": 0.185,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -1899,7 +1962,8 @@
    "resolved_on": "2026-12-11",
    "close": 144.76,
    "move": 0.0922,
-   "width": 0.11121
+   "width": 0.11121,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -1929,7 +1993,8 @@
    "resolved_on": "2026-12-11",
    "close": 158900.0,
    "move": -0.06222,
-   "width": 0.15174
+   "width": 0.15174,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -1959,7 +2024,8 @@
    "resolved_on": "2026-12-11",
    "close": 78100.0,
    "move": -0.10446,
-   "width": 0.20947
+   "width": 0.20947,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -1989,7 +2055,8 @@
    "prob": 0.8632,
    "status": "touched",
    "resolved_on": "2026-12-11",
-   "low": 175900.0
+   "low": 175900.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -2006,7 +2073,8 @@
    "prob": 0.7348,
    "status": "touched",
    "resolved_on": "2026-12-15",
-   "low": 1115000.0
+   "low": 1115000.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -2023,7 +2091,8 @@
    "prob": 0.6926,
    "status": "touched",
    "resolved_on": "2026-12-15",
-   "low": 75985.0
+   "low": 75985.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -2133,7 +2202,8 @@
    "prob": 0.851,
    "status": "touched",
    "resolved_on": "2026-12-10",
-   "low": 631.67
+   "low": 631.67,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -2150,7 +2220,8 @@
    "prob": 0.9968,
    "status": "touched",
    "resolved_on": "2026-12-08",
-   "low": 661.2699
+   "low": 661.2699,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -2197,7 +2268,8 @@
    "prob": 0.6022,
    "status": "touched",
    "resolved_on": "2026-12-10",
-   "low": 34.34
+   "low": 34.34,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -2291,7 +2363,8 @@
    "resolved_on": "2026-12-14",
    "close": 175500.0,
    "move": -0.05542,
-   "width": 0.11818
+   "width": 0.11818,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -2321,7 +2394,8 @@
    "resolved_on": "2026-12-14",
    "close": 1191000.0,
    "move": -0.03547,
-   "width": 0.14987
+   "width": 0.14987,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -2351,7 +2425,8 @@
    "resolved_on": "2026-12-14",
    "close": 79655.0,
    "move": -0.02608,
-   "width": 0.09946
+   "width": 0.09946,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -2381,7 +2456,8 @@
    "resolved_on": "2026-12-14",
    "close": 143900.0,
    "move": -0.06132,
-   "width": 0.16002
+   "width": 0.16002,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -2411,7 +2487,8 @@
    "resolved_on": "2026-12-14",
    "close": 28300.0,
    "move": 0.09055,
-   "width": 0.07125
+   "width": 0.07125,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -2441,7 +2518,8 @@
    "resolved_on": "2026-12-14",
    "close": 151600.0,
    "move": 0.00994,
-   "width": 0.12204
+   "width": 0.12204,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -2471,7 +2549,8 @@
    "resolved_on": "2026-12-14",
    "close": 631.8,
    "move": -0.01937,
-   "width": 0.05856
+   "width": 0.05856,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -2501,7 +2580,8 @@
    "resolved_on": "2026-12-14",
    "close": 641.02,
    "move": -0.03355,
-   "width": 0.03616
+   "width": 0.03616,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -2531,7 +2611,8 @@
    "resolved_on": "2026-12-14",
    "close": 121.01,
    "move": -0.03388,
-   "width": 0.08655
+   "width": 0.08655,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -2561,7 +2642,8 @@
    "resolved_on": "2026-12-14",
    "close": 127.6,
    "move": -0.01254,
-   "width": 0.12103
+   "width": 0.12103,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -2591,7 +2673,8 @@
    "resolved_on": "2026-12-14",
    "close": 33.63,
    "move": -0.04537,
-   "width": 0.02628
+   "width": 0.02628,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -2621,7 +2704,8 @@
    "resolved_on": "2026-12-14",
    "close": 323.2,
    "move": -0.04991,
-   "width": 0.10761
+   "width": 0.10761,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -2651,7 +2735,8 @@
    "resolved_on": "2026-12-14",
    "close": 86.2,
    "move": -0.05232,
-   "width": 0.20575
+   "width": 0.20575,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -2681,7 +2766,8 @@
    "resolved_on": "2026-12-14",
    "close": 123.62,
    "move": -0.05699,
-   "width": 0.14301
+   "width": 0.14301,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -2711,7 +2797,8 @@
    "resolved_on": "2026-12-14",
    "close": 252.12,
    "move": 0.05365,
-   "width": 0.20615
+   "width": 0.20615,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -2741,7 +2828,8 @@
    "resolved_on": "2026-12-14",
    "close": 249.96,
    "move": -0.07856,
-   "width": 0.18414
+   "width": 0.18414,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -2771,7 +2859,8 @@
    "resolved_on": "2026-12-14",
    "close": 27350.0,
    "move": 0.08386,
-   "width": 0.18515
+   "width": 0.18515,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -2801,7 +2890,8 @@
    "resolved_on": "2026-12-14",
    "close": 146.95,
    "move": 0.1365,
-   "width": 0.11135
+   "width": 0.11135,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -2831,7 +2921,8 @@
    "resolved_on": "2026-12-14",
    "close": 164900.0,
    "move": -0.01564,
-   "width": 0.15151
+   "width": 0.15151,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -2861,7 +2952,8 @@
    "resolved_on": "2026-12-14",
    "close": 80200.0,
    "move": -0.03432,
-   "width": 0.20985
+   "width": 0.20985,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -2891,7 +2983,8 @@
    "prob": 0.8503,
    "status": "touched",
    "resolved_on": "2026-12-11",
-   "low": 175900.0
+   "low": 175900.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -2908,7 +3001,8 @@
    "prob": 0.6385,
    "status": "touched",
    "resolved_on": "2026-12-15",
-   "low": 1115000.0
+   "low": 1115000.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -2925,7 +3019,8 @@
    "prob": 0.606,
    "status": "touched",
    "resolved_on": "2026-12-15",
-   "low": 75985.0
+   "low": 75985.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -3035,7 +3130,8 @@
    "prob": 0.8024,
    "status": "touched",
    "resolved_on": "2026-12-10",
-   "low": 631.67
+   "low": 631.67,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -3052,7 +3148,8 @@
    "prob": 0.904,
    "status": "touched",
    "resolved_on": "2026-12-09",
-   "low": 656.99
+   "low": 656.99,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -3099,7 +3196,8 @@
    "prob": 0.5448,
    "status": "touched",
    "resolved_on": "2026-12-10",
-   "low": 34.34
+   "low": 34.34,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -3194,7 +3292,8 @@
    "resolved_on": "2026-12-15",
    "close": 171700.0,
    "move": -0.08536,
-   "width": 0.11828
+   "width": 0.11828,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -3224,7 +3323,8 @@
    "resolved_on": "2026-12-15",
    "close": 1155000.0,
    "move": -0.09492,
-   "width": 0.14967
+   "width": 0.14967,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -3254,7 +3354,8 @@
    "resolved_on": "2026-12-15",
    "close": 77510.0,
    "move": -0.07144,
-   "width": 0.09969
+   "width": 0.09969,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -3284,7 +3385,8 @@
    "resolved_on": "2026-12-15",
    "close": 145600.0,
    "move": -0.05219,
-   "width": 0.15856
+   "width": 0.15856,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -3314,7 +3416,8 @@
    "resolved_on": "2026-12-15",
    "close": 27800.0,
    "move": 0.0385,
-   "width": 0.07265
+   "width": 0.07265,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -3344,7 +3447,8 @@
    "resolved_on": "2026-12-15",
    "close": 151400.0,
    "move": -0.00461,
-   "width": 0.12223
+   "width": 0.12223,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -3374,7 +3478,8 @@
    "resolved_on": "2026-12-15",
    "close": 626.53,
    "move": -0.03636,
-   "width": 0.05863
+   "width": 0.05863,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -3404,7 +3509,8 @@
    "resolved_on": "2026-12-15",
    "close": 633.02,
    "move": -0.05061,
-   "width": 0.03619
+   "width": 0.03619,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -3434,7 +3540,8 @@
    "resolved_on": "2026-12-15",
    "close": 121.4,
    "move": -0.03608,
-   "width": 0.0859
+   "width": 0.0859,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -3464,7 +3571,8 @@
    "resolved_on": "2026-12-15",
    "close": 129.42,
    "move": -0.01252,
-   "width": 0.11966
+   "width": 0.11966,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -3494,7 +3602,8 @@
    "resolved_on": "2026-12-15",
    "close": 33.04,
    "move": -0.06588,
-   "width": 0.0262
+   "width": 0.0262,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -3524,7 +3633,8 @@
    "resolved_on": "2026-12-15",
    "close": 317.41,
    "move": -0.05868,
-   "width": 0.10696
+   "width": 0.10696,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -3554,7 +3664,8 @@
    "resolved_on": "2026-12-15",
    "close": 82.25,
    "move": -0.08559,
-   "width": 0.20526
+   "width": 0.20526,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -3584,7 +3695,8 @@
    "resolved_on": "2026-12-15",
    "close": 119.22,
    "move": -0.08549,
-   "width": 0.14268
+   "width": 0.14268,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -3614,7 +3726,8 @@
    "resolved_on": "2026-12-15",
    "close": 251.19,
    "move": 0.08596,
-   "width": 0.20047
+   "width": 0.20047,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -3644,7 +3757,8 @@
    "resolved_on": "2026-12-15",
    "close": 245.79,
    "move": -0.07049,
-   "width": 0.18152
+   "width": 0.18152,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -3674,7 +3788,8 @@
    "resolved_on": "2026-12-15",
    "close": 26700.0,
    "move": -0.01302,
-   "width": 0.18096
+   "width": 0.18096,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -3704,7 +3819,8 @@
    "resolved_on": "2026-12-15",
    "close": 149.25,
    "move": 0.09939,
-   "width": 0.113
+   "width": 0.113,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -3734,7 +3850,8 @@
    "resolved_on": "2026-12-15",
    "close": 162900.0,
    "move": -0.04853,
-   "width": 0.15141
+   "width": 0.15141,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -3764,7 +3881,8 @@
    "resolved_on": "2026-12-15",
    "close": 80800.0,
    "move": -0.02445,
-   "width": 0.2088
+   "width": 0.2088,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -3794,7 +3912,8 @@
    "prob": 0.9644,
    "status": "touched",
    "resolved_on": "2026-12-11",
-   "low": 175900.0
+   "low": 175900.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -3811,7 +3930,8 @@
    "prob": 0.7594,
    "status": "touched",
    "resolved_on": "2026-12-15",
-   "low": 1115000.0
+   "low": 1115000.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -3828,7 +3948,8 @@
    "prob": 0.6899,
    "status": "touched",
    "resolved_on": "2026-12-15",
-   "low": 75985.0
+   "low": 75985.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -3938,7 +4059,8 @@
    "prob": 0.7397,
    "status": "touched",
    "resolved_on": "2026-12-10",
-   "low": 631.67
+   "low": 631.67,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -3955,7 +4077,8 @@
    "prob": 0.8804,
    "status": "touched",
    "resolved_on": "2026-12-10",
-   "low": 645.92
+   "low": 645.92,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -3988,7 +4111,8 @@
    "status": "touched",
    "triggered_on": "2026-12-10",
    "resolved_on": "2026-12-11",
-   "low": 125.33
+   "low": 125.33,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -4005,7 +4129,8 @@
    "prob": 0.7298,
    "status": "touched",
    "resolved_on": "2026-12-10",
-   "low": 34.34
+   "low": 34.34,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -4099,7 +4224,8 @@
    "resolved_on": "2026-12-16",
    "close": 174000.0,
    "move": -0.04715,
-   "width": 0.11847
+   "width": 0.11847,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -4129,7 +4255,8 @@
    "resolved_on": "2026-12-16",
    "close": 1176000.0,
    "move": -0.04408,
-   "width": 0.14998
+   "width": 0.14998,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -4159,7 +4286,8 @@
    "resolved_on": "2026-12-16",
    "close": 78300.0,
    "move": -0.04648,
-   "width": 0.09975
+   "width": 0.09975,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -4189,7 +4317,8 @@
    "resolved_on": "2026-12-16",
    "close": 147200.0,
    "move": -0.03865,
-   "width": 0.15837
+   "width": 0.15837,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -4219,7 +4348,8 @@
    "resolved_on": "2026-12-16",
    "close": 27350.0,
    "move": 0.02031,
-   "width": 0.072
+   "width": 0.072,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -4249,7 +4379,8 @@
    "resolved_on": "2026-12-16",
    "close": 149800.0,
    "move": 0.00535,
-   "width": 0.12224
+   "width": 0.12224,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -4279,7 +4410,8 @@
    "resolved_on": "2026-12-16",
    "close": 638.94,
    "move": -0.02282,
-   "width": 0.05866
+   "width": 0.05866,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -4309,7 +4441,8 @@
    "resolved_on": "2026-12-16",
    "close": 639.83,
    "move": -0.04021,
-   "width": 0.03616
+   "width": 0.03616,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -4339,7 +4472,8 @@
    "resolved_on": "2026-12-16",
    "close": 124.76,
    "move": -0.02392,
-   "width": 0.08613
+   "width": 0.08613,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -4369,7 +4503,8 @@
    "resolved_on": "2026-12-16",
    "close": 130.27,
    "move": -0.05066,
-   "width": 0.12084
+   "width": 0.12084,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -4399,7 +4534,8 @@
    "resolved_on": "2026-12-16",
    "close": 33.17,
    "move": -0.05883,
-   "width": 0.02656
+   "width": 0.02656,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -4429,7 +4565,8 @@
    "resolved_on": "2026-12-16",
    "close": 333.4,
    "move": -0.02069,
-   "width": 0.10707
+   "width": 0.10707,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -4459,7 +4596,8 @@
    "resolved_on": "2026-12-16",
    "close": 92.01,
    "move": -0.01521,
-   "width": 0.20626
+   "width": 0.20626,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -4489,7 +4627,8 @@
    "resolved_on": "2026-12-16",
    "close": 123.28,
    "move": -0.07454,
-   "width": 0.14304
+   "width": 0.14304,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -4519,7 +4658,8 @@
    "resolved_on": "2026-12-16",
    "close": 258.98,
    "move": 0.07295,
-   "width": 0.20107
+   "width": 0.20107,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -4549,7 +4689,8 @@
    "resolved_on": "2026-12-16",
    "close": 279.42,
    "move": 0.05582,
-   "width": 0.18063
+   "width": 0.18063,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -4579,7 +4720,8 @@
    "resolved_on": "2026-12-16",
    "close": 25850.0,
    "move": 0.02745,
-   "width": 0.18305
+   "width": 0.18305,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -4609,7 +4751,8 @@
    "resolved_on": "2026-12-16",
    "close": 147.21,
    "move": 0.06475,
-   "width": 0.11271
+   "width": 0.11271,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -4639,7 +4782,8 @@
    "resolved_on": "2026-12-16",
    "close": 171300.0,
    "move": -0.00117,
-   "width": 0.15133
+   "width": 0.15133,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -4669,7 +4813,8 @@
    "resolved_on": "2026-12-16",
    "close": 84900.0,
    "move": 0.04333,
-   "width": 0.20884
+   "width": 0.20884,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -4699,7 +4844,8 @@
    "prob": 0.8904,
    "status": "touched",
    "resolved_on": "2026-12-11",
-   "low": 175900.0
+   "low": 175900.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -4716,7 +4862,8 @@
    "prob": 0.664,
    "status": "touched",
    "resolved_on": "2026-12-15",
-   "low": 1115000.0
+   "low": 1115000.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -4733,7 +4880,8 @@
    "prob": 0.6207,
    "status": "touched",
    "resolved_on": "2026-12-15",
-   "low": 75985.0
+   "low": 75985.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -4949,7 +5097,8 @@
    "resolved_on": "2026-12-17",
    "close": 179000.0,
    "move": -0.04319,
-   "width": 0.11848
+   "width": 0.11848,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -4979,7 +5128,8 @@
    "resolved_on": "2026-12-17",
    "close": 1224000.0,
    "move": -0.03532,
-   "width": 0.15051
+   "width": 0.15051,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -5009,7 +5159,8 @@
    "resolved_on": "2026-12-17",
    "close": 80220.0,
    "move": -0.04241,
-   "width": 0.1
+   "width": 0.1,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -5039,7 +5190,8 @@
    "resolved_on": "2026-12-17",
    "close": 151300.0,
    "move": -0.01444,
-   "width": 0.15839
+   "width": 0.15839,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -5069,7 +5221,8 @@
    "resolved_on": "2026-12-17",
    "close": 27500.0,
    "move": 0.00913,
-   "width": 0.0722
+   "width": 0.0722,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -5099,7 +5252,8 @@
    "resolved_on": "2026-12-17",
    "close": 161500.0,
    "move": 0.04108,
-   "width": 0.12285
+   "width": 0.12285,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -5129,7 +5283,8 @@
    "resolved_on": "2026-12-17",
    "close": 667.39,
    "move": 0.05354,
-   "width": 0.05981
+   "width": 0.05981,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -5159,7 +5314,8 @@
    "resolved_on": "2026-12-17",
    "close": 660.95,
    "move": 0.02175,
-   "width": 0.03768
+   "width": 0.03768,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -5189,7 +5345,8 @@
    "resolved_on": "2026-12-17",
    "close": 131.44,
    "move": 0.07297,
-   "width": 0.08756
+   "width": 0.08756,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -5219,7 +5376,8 @@
    "resolved_on": "2026-12-17",
    "close": 135.5,
    "move": 0.02905,
-   "width": 0.12171
+   "width": 0.12171,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -5249,7 +5407,8 @@
    "resolved_on": "2026-12-17",
    "close": 33.69,
    "move": -0.0194,
-   "width": 0.02721
+   "width": 0.02721,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -5279,7 +5438,8 @@
    "resolved_on": "2026-12-17",
    "close": 357.07,
    "move": 0.09639,
-   "width": 0.10839
+   "width": 0.10839,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -5309,7 +5469,8 @@
    "resolved_on": "2026-12-17",
    "close": 96.55,
    "move": 0.12236,
-   "width": 0.20823
+   "width": 0.20823,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -5339,7 +5500,8 @@
    "resolved_on": "2026-12-17",
    "close": 137.77,
    "move": 0.09272,
-   "width": 0.14402
+   "width": 0.14402,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -5369,7 +5531,8 @@
    "resolved_on": "2026-12-17",
    "close": 287.37,
    "move": 0.18351,
-   "width": 0.19939
+   "width": 0.19939,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -5399,7 +5562,8 @@
    "resolved_on": "2026-12-17",
    "close": 297.93,
    "move": 0.24338,
-   "width": 0.18574
+   "width": 0.18574,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -5429,7 +5593,8 @@
    "resolved_on": "2026-12-17",
    "close": 26800.0,
    "move": 0.01883,
-   "width": 0.18366
+   "width": 0.18366,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -5459,7 +5624,8 @@
    "resolved_on": "2026-12-17",
    "close": 152.41,
    "move": 0.09052,
-   "width": 0.11114
+   "width": 0.11114,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -5489,7 +5655,8 @@
    "resolved_on": "2026-12-17",
    "close": 179600.0,
    "move": 0.05258,
-   "width": 0.14796
+   "width": 0.14796,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -5519,7 +5686,8 @@
    "resolved_on": "2026-12-17",
    "close": 92400.0,
    "move": 0.11091,
-   "width": 0.20818
+   "width": 0.20818,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -5549,7 +5717,8 @@
    "prob": 0.9182,
    "status": "touched",
    "resolved_on": "2026-12-15",
-   "low": 1115000.0
+   "low": 1115000.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -5566,7 +5735,8 @@
    "prob": 0.9011,
    "status": "touched",
    "resolved_on": "2026-12-15",
-   "low": 75985.0
+   "low": 75985.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -5781,7 +5951,8 @@
    "resolved_on": "2026-12-18",
    "close": 178100.0,
    "move": 0.01243,
-   "width": 0.1195
+   "width": 0.1195,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -5811,7 +5982,8 @@
    "resolved_on": "2026-12-18",
    "close": 1225000.0,
    "move": 0.05022,
-   "width": 0.15173
+   "width": 0.15173,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -5841,7 +6013,8 @@
    "resolved_on": "2026-12-18",
    "close": 80075.0,
    "move": 0.01497,
-   "width": 0.10128
+   "width": 0.10128,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -5871,7 +6044,8 @@
    "resolved_on": "2026-12-18",
    "close": 154900.0,
    "move": 0.08063,
-   "width": 0.16013
+   "width": 0.16013,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -5901,7 +6075,8 @@
    "resolved_on": "2026-12-18",
    "close": 26150.0,
    "move": -0.0133,
-   "width": 0.07179
+   "width": 0.07179,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -5931,7 +6106,8 @@
    "resolved_on": "2026-12-18",
    "close": 161700.0,
    "move": 0.10419,
-   "width": 0.12469
+   "width": 0.12469,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -5961,7 +6137,8 @@
    "resolved_on": "2026-12-18",
    "close": 677.9,
    "move": 0.05664,
-   "width": 0.05963
+   "width": 0.05963,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -5991,7 +6168,8 @@
    "resolved_on": "2026-12-18",
    "close": 670.7,
    "move": 0.03377,
-   "width": 0.03742
+   "width": 0.03742,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -6021,7 +6199,8 @@
    "resolved_on": "2026-12-18",
    "close": 134.0,
    "move": 0.08712,
-   "width": 0.08703
+   "width": 0.08703,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -6051,7 +6230,8 @@
    "resolved_on": "2026-12-18",
    "close": 139.86,
    "move": 0.10873,
-   "width": 0.12261
+   "width": 0.12261,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -6081,7 +6261,8 @@
    "resolved_on": "2026-12-18",
    "close": 34.19,
    "move": 0.00498,
-   "width": 0.02747
+   "width": 0.02747,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -6111,7 +6292,8 @@
    "resolved_on": "2026-12-18",
    "close": 355.06,
    "move": 0.07026,
-   "width": 0.10786
+   "width": 0.10786,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -6141,7 +6323,8 @@
    "resolved_on": "2026-12-18",
    "close": 92.32,
    "move": 0.07569,
-   "width": 0.20647
+   "width": 0.20647,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -6171,7 +6354,8 @@
    "resolved_on": "2026-12-18",
    "close": 141.22,
    "move": 0.10197,
-   "width": 0.14375
+   "width": 0.14375,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -6201,7 +6385,8 @@
    "resolved_on": "2026-12-18",
    "close": 293.34,
    "move": 0.13682,
-   "width": 0.20091
+   "width": 0.20091,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -6231,7 +6416,8 @@
    "resolved_on": "2026-12-18",
    "close": 293.31,
    "move": 0.18813,
-   "width": 0.18641
+   "width": 0.18641,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -6261,7 +6447,8 @@
    "resolved_on": "2026-12-18",
    "close": 26900.0,
    "move": 0.03595,
-   "width": 0.18358
+   "width": 0.18358,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -6291,7 +6478,8 @@
    "resolved_on": "2026-12-18",
    "close": 154.0,
    "move": 0.06188,
-   "width": 0.1117
+   "width": 0.1117,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -6321,7 +6509,8 @@
    "resolved_on": "2026-12-18",
    "close": 177800.0,
    "move": 0.11238,
-   "width": 0.14969
+   "width": 0.14969,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -6351,7 +6540,8 @@
    "resolved_on": "2026-12-18",
    "close": 91900.0,
    "move": 0.16271,
-   "width": 0.20817
+   "width": 0.20817,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -6381,7 +6571,8 @@
    "prob": 0.8884,
    "status": "touched",
    "resolved_on": "2026-12-15",
-   "low": 1115000.0
+   "low": 1115000.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -6398,7 +6589,8 @@
    "prob": 0.9092,
    "status": "touched",
    "resolved_on": "2026-12-15",
-   "low": 75985.0
+   "low": 75985.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -6431,7 +6623,8 @@
    "status": "touched",
    "triggered_on": "2026-12-15",
    "resolved_on": "2026-12-18",
-   "low": 26150.0
+   "low": 26150.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -6615,7 +6808,8 @@
    "resolved_on": "2026-12-21",
    "close": 185600.0,
    "move": 0.05595,
-   "width": 0.1195
+   "width": 0.1195,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -6645,7 +6839,8 @@
    "resolved_on": "2026-12-21",
    "close": 1247000.0,
    "move": 0.04595,
-   "width": 0.15209
+   "width": 0.15209,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -6675,7 +6870,8 @@
    "resolved_on": "2026-12-21",
    "close": 82410.0,
    "move": 0.034,
-   "width": 0.1014
+   "width": 0.1014,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -6705,7 +6901,8 @@
    "resolved_on": "2026-12-21",
    "close": 156700.0,
    "move": 0.08521,
-   "width": 0.16006
+   "width": 0.16006,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -6735,7 +6932,8 @@
    "resolved_on": "2026-12-21",
    "close": 27150.0,
    "move": -0.04148,
-   "width": 0.07591
+   "width": 0.07591,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -6765,7 +6963,8 @@
    "resolved_on": "2026-12-21",
    "close": 168600.0,
    "move": 0.10628,
-   "width": 0.12548
+   "width": 0.12548,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -6795,7 +6994,8 @@
    "resolved_on": "2026-12-21",
    "close": 677.99,
    "move": 0.07056,
-   "width": 0.05971
+   "width": 0.05971,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -6825,7 +7025,8 @@
    "resolved_on": "2026-12-21",
    "close": 672.5,
    "move": 0.04794,
-   "width": 0.0376
+   "width": 0.0376,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -6855,7 +7056,8 @@
    "resolved_on": "2026-12-21",
    "close": 132.9,
    "move": 0.09372,
-   "width": 0.08706
+   "width": 0.08706,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -6885,7 +7087,8 @@
    "resolved_on": "2026-12-21",
    "close": 148.9,
    "move": 0.15437,
-   "width": 0.12261
+   "width": 0.12261,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -6915,7 +7118,8 @@
    "resolved_on": "2026-12-21",
    "close": 34.19,
    "move": 0.01651,
-   "width": 0.02771
+   "width": 0.02771,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -6945,7 +7149,8 @@
    "resolved_on": "2026-12-21",
    "close": 358.04,
    "move": 0.10237,
-   "width": 0.10796
+   "width": 0.10796,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -6975,7 +7180,8 @@
    "resolved_on": "2026-12-21",
    "close": 91.85,
    "move": 0.06349,
-   "width": 0.20177
+   "width": 0.20177,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -7005,7 +7211,8 @@
    "resolved_on": "2026-12-21",
    "close": 141.44,
    "move": 0.13466,
-   "width": 0.14373
+   "width": 0.14373,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -7035,7 +7242,8 @@
    "resolved_on": "2026-12-21",
    "close": 284.54,
    "move": 0.12097,
-   "width": 0.19911
+   "width": 0.19911,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -7065,7 +7273,8 @@
    "resolved_on": "2026-12-21",
    "close": 293.56,
    "move": 0.16078,
-   "width": 0.18671
+   "width": 0.18671,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -7095,7 +7304,8 @@
    "resolved_on": "2026-12-21",
    "close": 27850.0,
    "move": 0.01812,
-   "width": 0.18433
+   "width": 0.18433,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -7125,7 +7335,8 @@
    "resolved_on": "2026-12-21",
    "close": 151.77,
    "move": 0.03227,
-   "width": 0.11176
+   "width": 0.11176,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -7155,7 +7366,8 @@
    "resolved_on": "2026-12-21",
    "close": 179800.0,
    "move": 0.08651,
-   "width": 0.15051
+   "width": 0.15051,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -7185,7 +7397,8 @@
    "resolved_on": "2026-12-21",
    "close": 96600.0,
    "move": 0.18606,
-   "width": 0.20832
+   "width": 0.20832,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -7231,7 +7444,8 @@
    "status": "touched",
    "triggered_on": "2026-12-16",
    "resolved_on": "2026-12-18",
-   "low": 26150.0
+   "low": 26150.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -7399,7 +7613,8 @@
    "resolved_on": "2026-12-22",
    "close": 178900.0,
    "move": 0.04108,
-   "width": 0.11925
+   "width": 0.11925,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -7429,7 +7644,8 @@
    "resolved_on": "2026-12-22",
    "close": 1182000.0,
    "move": 0.02311,
-   "width": 0.15137
+   "width": 0.15137,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -7459,7 +7675,8 @@
    "resolved_on": "2026-12-22",
    "close": 80160.0,
    "move": 0.03362,
-   "width": 0.10132
+   "width": 0.10132,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -7489,7 +7706,8 @@
    "resolved_on": "2026-12-22",
    "close": 154000.0,
    "move": 0.05609,
-   "width": 0.15982
+   "width": 0.15982,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -7519,7 +7737,8 @@
    "resolved_on": "2026-12-22",
    "close": 26250.0,
    "move": -0.05737,
-   "width": 0.07596
+   "width": 0.07596,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -7549,7 +7768,8 @@
    "resolved_on": "2026-12-22",
    "close": 167600.0,
    "move": 0.10165,
-   "width": 0.12547
+   "width": 0.12547,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -7579,7 +7799,8 @@
    "resolved_on": "2026-12-22",
    "close": 669.19,
    "move": 0.06762,
-   "width": 0.05862
+   "width": 0.05862,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -7609,7 +7830,8 @@
    "resolved_on": "2026-12-22",
    "close": 669.94,
    "move": 0.05974,
-   "width": 0.03727
+   "width": 0.03727,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -7639,7 +7861,8 @@
    "resolved_on": "2026-12-22",
    "close": 128.35,
    "move": 0.05567,
-   "width": 0.08591
+   "width": 0.08591,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -7669,7 +7892,8 @@
    "resolved_on": "2026-12-22",
    "close": 148.22,
    "move": 0.13563,
-   "width": 0.12275
+   "width": 0.12275,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -7699,7 +7923,8 @@
    "resolved_on": "2026-12-22",
    "close": 34.34,
    "move": 0.03859,
-   "width": 0.02849
+   "width": 0.02849,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -7729,7 +7954,8 @@
    "resolved_on": "2026-12-22",
    "close": 347.09,
    "move": 0.08939,
-   "width": 0.10752
+   "width": 0.10752,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -7759,7 +7985,8 @@
    "resolved_on": "2026-12-22",
    "close": 86.34,
    "move": 0.04853,
-   "width": 0.2021
+   "width": 0.2021,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -7789,7 +8016,8 @@
    "resolved_on": "2026-12-22",
    "close": 134.93,
    "move": 0.12379,
-   "width": 0.14353
+   "width": 0.14353,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -7819,7 +8047,8 @@
    "resolved_on": "2026-12-22",
    "close": 248.63,
    "move": -0.01024,
-   "width": 0.19901
+   "width": 0.19901,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -7849,7 +8078,8 @@
    "resolved_on": "2026-12-22",
    "close": 271.96,
    "move": 0.10118,
-   "width": 0.18565
+   "width": 0.18565,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -7879,7 +8109,8 @@
    "resolved_on": "2026-12-22",
    "close": 26450.0,
    "move": -0.00941,
-   "width": 0.1818
+   "width": 0.1818,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -7909,7 +8140,8 @@
    "resolved_on": "2026-12-22",
    "close": 150.35,
    "move": 0.00734,
-   "width": 0.1119
+   "width": 0.1119,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -7939,7 +8171,8 @@
    "resolved_on": "2026-12-22",
    "close": 168100.0,
    "move": 0.03142,
-   "width": 0.15033
+   "width": 0.15033,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -7969,7 +8202,8 @@
    "resolved_on": "2026-12-22",
    "close": 88400.0,
    "move": 0.0899,
-   "width": 0.20518
+   "width": 0.20518,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -7999,7 +8233,8 @@
    "prob": 0.9451,
    "status": "touched",
    "resolved_on": "2026-12-28",
-   "low": 1125000.0
+   "low": 1125000.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -8228,7 +8463,8 @@
    "resolved_on": "2026-12-23",
    "close": 180800.0,
    "move": 0.03834,
-   "width": 0.11948
+   "width": 0.11948,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -8258,7 +8494,8 @@
    "resolved_on": "2026-12-23",
    "close": 1177000.0,
    "move": 0.00085,
-   "width": 0.15166
+   "width": 0.15166,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -8288,7 +8525,8 @@
    "resolved_on": "2026-12-23",
    "close": 80785.0,
    "move": 0.03124,
-   "width": 0.10147
+   "width": 0.10147,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -8318,7 +8556,8 @@
    "resolved_on": "2026-12-23",
    "close": 155700.0,
    "move": 0.05614,
-   "width": 0.15979
+   "width": 0.15979,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -8348,7 +8587,8 @@
    "resolved_on": "2026-12-23",
    "close": 27150.0,
    "move": -0.00734,
-   "width": 0.0761
+   "width": 0.0761,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -8378,7 +8618,8 @@
    "resolved_on": "2026-12-23",
    "close": 168500.0,
    "move": 0.11763,
-   "width": 0.12547
+   "width": 0.12547,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -8408,7 +8649,8 @@
    "resolved_on": "2026-12-23",
    "close": 677.26,
    "move": 0.05999,
-   "width": 0.05908
+   "width": 0.05908,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -8438,7 +8680,8 @@
    "resolved_on": "2026-12-23",
    "close": 675.39,
    "move": 0.05714,
-   "width": 0.03756
+   "width": 0.03756,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -8468,7 +8711,8 @@
    "resolved_on": "2026-12-23",
    "close": 127.92,
    "move": 0.02501,
-   "width": 0.08655
+   "width": 0.08655,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -8498,7 +8742,8 @@
    "resolved_on": "2026-12-23",
    "close": 147.92,
    "move": 0.12706,
-   "width": 0.12278
+   "width": 0.12278,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -8528,7 +8773,8 @@
    "resolved_on": "2026-12-23",
    "close": 34.51,
    "move": 0.0396,
-   "width": 0.02853
+   "width": 0.02853,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -8558,7 +8804,8 @@
    "resolved_on": "2026-12-23",
    "close": 349.85,
    "move": 0.04816,
-   "width": 0.10915
+   "width": 0.10915,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -8588,7 +8835,8 @@
    "resolved_on": "2026-12-23",
    "close": 87.315,
    "move": -0.05237,
-   "width": 0.20542
+   "width": 0.20542,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -8618,7 +8866,8 @@
    "resolved_on": "2026-12-23",
    "close": 140.81,
    "move": 0.13295,
-   "width": 0.14433
+   "width": 0.14433,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -8648,7 +8897,8 @@
    "resolved_on": "2026-12-23",
    "close": 261.73,
    "move": 0.01056,
-   "width": 0.19906
+   "width": 0.19906,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -8678,7 +8928,8 @@
    "resolved_on": "2026-12-23",
    "close": 274.38,
    "move": -0.0182,
-   "width": 0.1922
+   "width": 0.1922,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -8708,7 +8959,8 @@
    "resolved_on": "2026-12-23",
    "close": 26400.0,
    "move": 0.02105,
-   "width": 0.1814
+   "width": 0.1814,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -8738,7 +8990,8 @@
    "resolved_on": "2026-12-23",
    "close": 154.91,
    "move": 0.05098,
-   "width": 0.11178
+   "width": 0.11178,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -8768,7 +9021,8 @@
    "resolved_on": "2026-12-23",
    "close": 168200.0,
    "move": -0.01826,
-   "width": 0.15174
+   "width": 0.15174,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -8798,7 +9052,8 @@
    "resolved_on": "2026-12-23",
    "close": 86100.0,
    "move": 0.01404,
-   "width": 0.20616
+   "width": 0.20616,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -8828,7 +9083,8 @@
    "prob": 0.822,
    "status": "touched",
    "resolved_on": "2026-12-28",
-   "low": 1125000.0
+   "low": 1125000.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -9043,7 +9299,8 @@
    "status": "touched",
    "triggered_on": "2026-12-18",
    "resolved_on": "2026-12-22",
-   "low": 242.13
+   "low": 242.13,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -9091,7 +9348,8 @@
    "resolved_on": "2026-12-24",
    "close": 183700.0,
    "move": 0.02592,
-   "width": 0.11927
+   "width": 0.11927,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -9121,7 +9379,8 @@
    "resolved_on": "2026-12-24",
    "close": 1178000.0,
    "move": -0.03831,
-   "width": 0.15047
+   "width": 0.15047,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -9151,7 +9410,8 @@
    "resolved_on": "2026-12-24",
    "close": 81495.0,
    "move": 0.01577,
-   "width": 0.10132
+   "width": 0.10132,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -9181,7 +9441,8 @@
    "resolved_on": "2026-12-24",
    "close": 156100.0,
    "move": 0.03123,
-   "width": 0.15911
+   "width": 0.15911,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -9211,7 +9472,8 @@
    "resolved_on": "2026-12-24",
    "close": 27250.0,
    "move": -0.00913,
-   "width": 0.07612
+   "width": 0.07612,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -9241,7 +9503,8 @@
    "resolved_on": "2026-12-24",
    "close": 177800.0,
    "move": 0.09615,
-   "width": 0.12888
+   "width": 0.12888,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -9271,7 +9534,8 @@
    "resolved_on": "2026-12-24",
    "close": 680.84,
    "move": 0.0217,
-   "width": 0.06145
+   "width": 0.06145,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -9301,7 +9565,8 @@
    "resolved_on": "2026-12-24",
    "close": 680.68,
    "move": 0.03247,
-   "width": 0.03957
+   "width": 0.03957,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -9331,7 +9596,8 @@
    "resolved_on": "2026-12-24",
    "close": 128.68,
    "move": -0.01949,
-   "width": 0.08893
+   "width": 0.08893,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -9361,7 +9627,8 @@
    "resolved_on": "2026-12-24",
    "close": 148.74,
    "move": 0.09478,
-   "width": 0.12353
+   "width": 0.12353,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -9391,7 +9658,8 @@
    "resolved_on": "2026-12-24",
    "close": 34.82,
    "move": 0.03299,
-   "width": 0.02902
+   "width": 0.02902,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -9421,7 +9689,8 @@
    "resolved_on": "2026-12-24",
    "close": 348.11,
    "move": -0.02541,
-   "width": 0.11246
+   "width": 0.11246,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -9451,7 +9720,8 @@
    "resolved_on": "2026-12-24",
    "close": 87.46,
    "move": -0.09888,
-   "width": 0.20658
+   "width": 0.20658,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -9481,7 +9751,8 @@
    "resolved_on": "2026-12-24",
    "close": 141.83,
    "move": 0.02904,
-   "width": 0.15114
+   "width": 0.15114,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -9511,7 +9782,8 @@
    "resolved_on": "2026-12-24",
    "close": 257.4,
    "move": -0.11014,
-   "width": 0.20263
+   "width": 0.20263,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -9541,7 +9813,8 @@
    "resolved_on": "2026-12-24",
    "close": 267.35,
    "move": -0.1083,
-   "width": 0.19351
+   "width": 0.19351,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -9571,7 +9844,8 @@
    "resolved_on": "2026-12-24",
    "close": 28500.0,
    "move": 0.0615,
-   "width": 0.18181
+   "width": 0.18181,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -9601,7 +9875,8 @@
    "resolved_on": "2026-12-24",
    "close": 155.15,
    "move": 0.01782,
-   "width": 0.11145
+   "width": 0.11145,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -9631,7 +9906,8 @@
    "resolved_on": "2026-12-24",
    "close": 165100.0,
    "move": -0.08418,
-   "width": 0.15182
+   "width": 0.15182,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -9661,7 +9937,8 @@
    "resolved_on": "2026-12-24",
    "close": 85400.0,
    "move": -0.07878,
-   "width": 0.20886
+   "width": 0.20886,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -9691,7 +9968,8 @@
    "prob": 0.8534,
    "status": "touched",
    "resolved_on": "2026-12-22",
-   "low": 1170000.0
+   "low": 1170000.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -9708,7 +9986,8 @@
    "prob": 0.9609,
    "status": "touched",
    "resolved_on": "2026-12-28",
-   "low": 79380.0
+   "low": 79380.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -9907,7 +10186,8 @@
    "status": "touched",
    "triggered_on": "2026-12-21",
    "resolved_on": "2026-12-22",
-   "low": 242.13
+   "low": 242.13,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -9954,7 +10234,8 @@
    "resolved_on": "2026-12-28",
    "close": 178700.0,
    "move": 0.00336,
-   "width": 0.11747
+   "width": 0.11747,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -9984,7 +10265,8 @@
    "resolved_on": "2026-12-28",
    "close": 1134000.0,
    "move": -0.07719,
-   "width": 0.15042
+   "width": 0.15042,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -10014,7 +10296,8 @@
    "resolved_on": "2026-12-28",
    "close": 79630.0,
    "move": -0.00557,
-   "width": 0.10081
+   "width": 0.10081,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -10044,7 +10327,8 @@
    "resolved_on": "2026-12-28",
    "close": 153200.0,
    "move": -0.01104,
-   "width": 0.15945
+   "width": 0.15945,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -10074,7 +10358,8 @@
    "resolved_on": "2026-12-28",
    "close": 27300.0,
    "move": 0.04304,
-   "width": 0.07817
+   "width": 0.07817,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -10104,7 +10389,8 @@
    "resolved_on": "2026-12-28",
    "close": 170000.0,
    "move": 0.05006,
-   "width": 0.12858
+   "width": 0.12858,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -10134,7 +10420,8 @@
    "resolved_on": "2026-12-28",
    "close": 678.67,
    "move": 0.00288,
-   "width": 0.06178
+   "width": 0.06178,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -10164,7 +10451,8 @@
    "resolved_on": "2026-12-28",
    "close": 679.22,
    "move": 0.01568,
-   "width": 0.03999
+   "width": 0.03999,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -10194,7 +10482,8 @@
    "resolved_on": "2026-12-28",
    "close": 127.43,
    "move": -0.04854,
-   "width": 0.08929
+   "width": 0.08929,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -10224,7 +10513,8 @@
    "resolved_on": "2026-12-28",
    "close": 147.99,
    "move": 0.05806,
-   "width": 0.1241
+   "width": 0.1241,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -10254,7 +10544,8 @@
    "resolved_on": "2026-12-28",
    "close": 34.93,
    "move": 0.02141,
-   "width": 0.02942
+   "width": 0.02942,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -10284,7 +10575,8 @@
    "resolved_on": "2026-12-28",
    "close": 348.03,
    "move": -0.02,
-   "width": 0.11234
+   "width": 0.11234,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -10314,7 +10606,8 @@
    "resolved_on": "2026-12-28",
    "close": 87.7,
    "move": -0.05134,
-   "width": 0.20675
+   "width": 0.20675,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -10344,7 +10637,8 @@
    "resolved_on": "2026-12-28",
    "close": 141.85,
    "move": 0.00445,
-   "width": 0.15162
+   "width": 0.15162,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -10374,7 +10668,8 @@
    "resolved_on": "2026-12-28",
    "close": 252.0,
    "move": -0.1519,
-   "width": 0.2024
+   "width": 0.2024,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -10404,7 +10699,8 @@
    "resolved_on": "2026-12-28",
    "close": 266.31,
    "move": -0.09657,
-   "width": 0.19353
+   "width": 0.19353,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -10434,7 +10730,8 @@
    "resolved_on": "2026-12-28",
    "close": 28500.0,
    "move": 0.05778,
-   "width": 0.18179
+   "width": 0.18179,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -10464,7 +10761,8 @@
    "resolved_on": "2026-12-28",
    "close": 154.47,
    "move": 0.00305,
-   "width": 0.1115
+   "width": 0.1115,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -10494,7 +10792,8 @@
    "resolved_on": "2026-12-28",
    "close": 158300.0,
    "move": -0.11617,
-   "width": 0.15182
+   "width": 0.15182,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -10524,7 +10823,8 @@
    "resolved_on": "2026-12-28",
    "close": 83300.0,
    "move": -0.09825,
-   "width": 0.20662
+   "width": 0.20662,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -10554,7 +10854,8 @@
    "prob": 0.9557,
    "status": "touched",
    "resolved_on": "2026-12-22",
-   "low": 178000.0
+   "low": 178000.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -10571,7 +10872,8 @@
    "prob": 0.8143,
    "status": "touched",
    "resolved_on": "2026-12-22",
-   "low": 1170000.0
+   "low": 1170000.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -10588,7 +10890,8 @@
    "prob": 0.828,
    "status": "touched",
    "resolved_on": "2026-12-28",
-   "low": 79380.0
+   "low": 79380.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -10787,7 +11090,8 @@
    "status": "touched",
    "triggered_on": "2026-12-22",
    "resolved_on": "2026-12-22",
-   "low": 242.13
+   "low": 242.13,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -10835,7 +11139,8 @@
    "resolved_on": "2026-12-29",
    "close": 181100.0,
    "move": -0.02454,
-   "width": 0.11868
+   "width": 0.11868,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -10865,7 +11170,8 @@
    "resolved_on": "2026-12-29",
    "close": 1157000.0,
    "move": -0.07491,
-   "width": 0.15067
+   "width": 0.15067,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -10895,7 +11201,8 @@
    "resolved_on": "2026-12-29",
    "close": 81115.0,
    "move": -0.00415,
-   "width": 0.10158
+   "width": 0.10158,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -10925,7 +11232,8 @@
    "resolved_on": "2026-12-29",
    "close": 161600.0,
    "move": 0.03079,
-   "width": 0.15941
+   "width": 0.15941,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -10955,7 +11263,8 @@
    "resolved_on": "2026-12-29",
    "close": 27550.0,
    "move": 0.01463,
-   "width": 0.07958
+   "width": 0.07958,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -10985,7 +11294,8 @@
    "resolved_on": "2026-12-29",
    "close": 170200.0,
    "move": 0.00945,
-   "width": 0.12699
+   "width": 0.12699,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -11015,7 +11325,8 @@
    "resolved_on": "2026-12-29",
    "close": 674.72,
    "move": -0.00483,
-   "width": 0.06175
+   "width": 0.06175,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -11045,7 +11356,8 @@
    "resolved_on": "2026-12-29",
    "close": 676.87,
    "move": 0.00648,
-   "width": 0.03995
+   "width": 0.03995,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -11075,7 +11387,8 @@
    "resolved_on": "2026-12-29",
    "close": 126.54,
    "move": -0.04731,
-   "width": 0.08923
+   "width": 0.08923,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -11105,7 +11418,8 @@
    "resolved_on": "2026-12-29",
    "close": 146.81,
    "move": -0.01258,
-   "width": 0.12622
+   "width": 0.12622,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -11135,7 +11449,8 @@
    "resolved_on": "2026-12-29",
    "close": 34.97,
    "move": 0.02256,
-   "width": 0.0294
+   "width": 0.0294,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -11165,7 +11480,8 @@
    "resolved_on": "2026-12-29",
    "close": 342.59,
    "move": -0.04411,
-   "width": 0.11243
+   "width": 0.11243,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -11195,7 +11511,8 @@
    "resolved_on": "2026-12-29",
    "close": 86.52,
    "move": -0.05978,
-   "width": 0.20651
+   "width": 0.20651,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -11225,7 +11542,8 @@
    "resolved_on": "2026-12-29",
    "close": 140.11,
    "move": -0.00945,
-   "width": 0.15162
+   "width": 0.15162,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -11255,7 +11573,8 @@
    "resolved_on": "2026-12-29",
    "close": 248.2,
    "move": -0.13664,
-   "width": 0.2026
+   "width": 0.2026,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -11285,7 +11604,8 @@
    "resolved_on": "2026-12-29",
    "close": 264.99,
    "move": -0.10239,
-   "width": 0.19354
+   "width": 0.19354,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -11315,7 +11635,8 @@
    "resolved_on": "2026-12-29",
    "close": 30500.0,
    "move": 0.09089,
-   "width": 0.18171
+   "width": 0.18171,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -11345,7 +11666,8 @@
    "resolved_on": "2026-12-29",
    "close": 154.5,
    "move": 0.01783,
-   "width": 0.11164
+   "width": 0.11164,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -11375,7 +11697,8 @@
    "resolved_on": "2026-12-29",
    "close": 163900.0,
    "move": -0.09259,
-   "width": 0.15176
+   "width": 0.15176,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -11405,7 +11728,8 @@
    "resolved_on": "2026-12-29",
    "close": 83300.0,
    "move": -0.14813,
-   "width": 0.20716
+   "width": 0.20716,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -11435,7 +11759,8 @@
    "prob": 0.9914,
    "status": "touched",
    "resolved_on": "2026-12-23",
-   "low": 1172000.0
+   "low": 1172000.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -11452,7 +11777,8 @@
    "prob": 0.9717,
    "status": "touched",
    "resolved_on": "2026-12-28",
-   "low": 79380.0
+   "low": 79380.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -11710,7 +12036,8 @@
    "resolved_on": "2026-12-30",
    "close": 176100.0,
    "move": -0.01577,
-   "width": 0.1183
+   "width": 0.1183,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -11740,7 +12067,8 @@
    "resolved_on": "2026-12-30",
    "close": 1124000.0,
    "move": -0.05031,
-   "width": 0.1515
+   "width": 0.1515,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -11770,7 +12098,8 @@
    "resolved_on": "2026-12-30",
    "close": 79720.0,
    "move": 0.00619,
-   "width": 0.10173
+   "width": 0.10173,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -11800,7 +12129,8 @@
    "resolved_on": "2026-12-30",
    "close": 156600.0,
    "move": 0.01674,
-   "width": 0.15917
+   "width": 0.15917,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -11830,7 +12160,8 @@
    "resolved_on": "2026-12-30",
    "close": 27200.0,
    "move": 0.03555,
-   "width": 0.08018
+   "width": 0.08018,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -11860,7 +12191,8 @@
    "resolved_on": "2026-12-30",
    "close": 168200.0,
    "move": 0.00357,
-   "width": 0.12645
+   "width": 0.12645,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -11890,7 +12222,8 @@
    "resolved_on": "2026-12-30",
    "close": 669.63,
    "move": 0.00066,
-   "width": 0.06181
+   "width": 0.06181,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -11920,7 +12253,8 @@
    "resolved_on": "2026-12-30",
    "close": 670.86,
    "move": 0.00137,
-   "width": 0.03994
+   "width": 0.03994,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -11950,7 +12284,8 @@
    "resolved_on": "2026-12-30",
    "close": 126.0,
    "move": -0.01675,
-   "width": 0.08991
+   "width": 0.08991,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -11980,7 +12315,8 @@
    "resolved_on": "2026-12-30",
    "close": 142.48,
    "move": -0.0395,
-   "width": 0.12623
+   "width": 0.12623,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -12010,7 +12346,8 @@
    "resolved_on": "2026-12-30",
    "close": 34.71,
    "move": 0.01072,
-   "width": 0.02933
+   "width": 0.02933,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -12040,7 +12377,8 @@
    "resolved_on": "2026-12-30",
    "close": 341.38,
    "move": -0.01659,
-   "width": 0.11282
+   "width": 0.11282,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -12070,7 +12408,8 @@
    "resolved_on": "2026-12-30",
    "close": 85.55,
    "move": -0.00919,
-   "width": 0.20708
+   "width": 0.20708,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -12100,7 +12439,8 @@
    "resolved_on": "2026-12-30",
    "close": 136.67,
    "move": 0.01281,
-   "width": 0.15202
+   "width": 0.15202,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -12130,7 +12470,8 @@
    "resolved_on": "2026-12-30",
    "close": 244.52,
    "move": -0.01667,
-   "width": 0.20796
+   "width": 0.20796,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -12160,7 +12501,8 @@
    "resolved_on": "2026-12-30",
    "close": 261.11,
    "move": -0.04071,
-   "width": 0.19505
+   "width": 0.19505,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -12190,7 +12532,8 @@
    "resolved_on": "2026-12-30",
    "close": 29600.0,
    "move": 0.11252,
-   "width": 0.18269
+   "width": 0.18269,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -12220,7 +12563,8 @@
    "resolved_on": "2026-12-30",
    "close": 151.0,
    "move": 0.00431,
-   "width": 0.11139
+   "width": 0.11139,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -12250,7 +12594,8 @@
    "resolved_on": "2026-12-30",
    "close": 162000.0,
    "move": -0.03696,
-   "width": 0.15332
+   "width": 0.15332,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -12280,7 +12625,8 @@
    "resolved_on": "2026-12-30",
    "close": 81800.0,
    "move": -0.07759,
-   "width": 0.20553
+   "width": 0.20553,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -12310,7 +12656,8 @@
    "prob": 0.9445,
    "status": "touched",
    "resolved_on": "2026-12-28",
-   "low": 79380.0
+   "low": 79380.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -12475,7 +12822,10 @@
    "level": 34.35,
    "sigma": 0.01022,
    "prob": 0.919,
-   "status": "open"
+   "status": "touched",
+   "resolved_on": "2026-12-31",
+   "low": 34.35,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -12721,7 +13071,12 @@
    "sigma": 0.021635,
    "lo": 636.5452,
    "hi": 720.579,
-   "status": "open"
+   "status": "hit",
+   "resolved_on": "2026-12-31",
+   "close": 662.52,
+   "move": -0.022,
+   "width": 0.062,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -12747,7 +13102,12 @@
    "sigma": 0.013983,
    "lo": 648.8612,
    "hi": 703.0035,
-   "status": "open"
+   "status": "hit",
+   "resolved_on": "2026-12-31",
+   "close": 665.01,
+   "move": -0.01549,
+   "width": 0.04007,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -12773,7 +13133,12 @@
    "sigma": 0.031363,
    "lo": 116.9242,
    "hi": 139.9498,
-   "status": "open"
+   "status": "hit",
+   "resolved_on": "2026-12-31",
+   "close": 124.41,
+   "move": -0.02782,
+   "width": 0.08988,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -12799,7 +13164,12 @@
    "sigma": 0.043979,
    "lo": 130.4044,
    "hi": 167.7883,
-   "status": "open"
+   "status": "hit",
+   "resolved_on": "2026-12-31",
+   "close": 138.68,
+   "move": -0.0645,
+   "width": 0.12603,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -12825,7 +13195,12 @@
    "sigma": 0.01022,
    "lo": 33.514,
    "hi": 35.5356,
-   "status": "open"
+   "status": "hit",
+   "resolved_on": "2026-12-31",
+   "close": 34.52,
+   "move": 0.00029,
+   "width": 0.02929,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -12851,7 +13226,12 @@
    "sigma": 0.039364,
    "lo": 312.5288,
    "hi": 391.628,
-   "status": "open"
+   "status": "hit",
+   "resolved_on": "2026-12-31",
+   "close": 339.09,
+   "move": -0.03124,
+   "width": 0.11281,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -12877,7 +13257,12 @@
    "sigma": 0.07227,
    "lo": 70.9852,
    "hi": 107.4137,
-   "status": "open"
+   "status": "hit",
+   "resolved_on": "2026-12-31",
+   "close": 83.77,
+   "move": -0.04145,
+   "width": 0.20711,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -12903,7 +13288,12 @@
    "sigma": 0.053462,
    "lo": 120.808,
    "hi": 164.1238,
-   "status": "open"
+   "status": "hit",
+   "resolved_on": "2026-12-31",
+   "close": 134.85,
+   "move": -0.04325,
+   "width": 0.15321,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -12929,7 +13319,12 @@
    "sigma": 0.072748,
    "lo": 212.4773,
    "hi": 322.3996,
-   "status": "open"
+   "status": "hit",
+   "resolved_on": "2026-12-31",
+   "close": 239.46,
+   "move": -0.08893,
+   "width": 0.20848,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -12955,7 +13350,12 @@
    "sigma": 0.067934,
    "lo": 225.8415,
    "hi": 333.3505,
-   "status": "open"
+   "status": "hit",
+   "resolved_on": "2026-12-31",
+   "close": 254.4,
+   "move": -0.07561,
+   "width": 0.19468,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -13007,7 +13407,12 @@
    "sigma": 0.038919,
    "lo": 138.5612,
    "hi": 173.1878,
-   "status": "open"
+   "status": "hit",
+   "resolved_on": "2026-12-31",
+   "close": 152.34,
+   "move": -0.01673,
+   "width": 0.11153,
+   "card": "2027-01"
   },
   {
    "kind": "range",
@@ -13089,7 +13494,8 @@
    "prob": 0.9848,
    "status": "touched",
    "resolved_on": "2026-12-28",
-   "low": 79380.0
+   "low": 79380.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -13254,7 +13660,10 @@
    "level": 34.37,
    "sigma": 0.010172,
    "prob": 0.7749,
-   "status": "open"
+   "status": "touched",
+   "resolved_on": "2026-12-31",
+   "low": 34.35,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -13302,7 +13711,8 @@
    "prob": 0.9223,
    "status": "touched",
    "resolved_on": "2026-12-28",
-   "low": 137.71
+   "low": 137.71,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -14033,7 +14443,10 @@
    "level": 34.44,
    "sigma": 0.010169,
    "prob": 0.7561,
-   "status": "open"
+   "status": "touched",
+   "resolved_on": "2026-12-31",
+   "low": 34.35,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -14063,7 +14476,8 @@
    "level": 74.88,
    "sigma": 0.072078,
    "prob": 0.7238,
-   "status": "open"
+   "status": "open",
+   "triggered_on": "2026-12-31"
   },
   {
    "kind": "touch",
@@ -14080,7 +14494,8 @@
    "prob": 0.9609,
    "status": "touched",
    "resolved_on": "2026-12-29",
-   "low": 139.33
+   "low": 139.33,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -14662,7 +15077,8 @@
    "prob": 0.9831,
    "status": "touched",
    "resolved_on": "2026-12-30",
-   "low": 78990.0
+   "low": 78990.0,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -14827,7 +15243,10 @@
    "level": 34.46,
    "sigma": 0.010169,
    "prob": 0.7466,
-   "status": "open"
+   "status": "touched",
+   "resolved_on": "2026-12-31",
+   "low": 34.35,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -14857,7 +15276,8 @@
    "level": 75.12,
    "sigma": 0.072015,
    "prob": 0.7325,
-   "status": "open"
+   "status": "open",
+   "triggered_on": "2026-12-31"
   },
   {
    "kind": "touch",
@@ -15587,7 +16007,10 @@
    "level": 34.51,
    "sigma": 0.010229,
    "prob": 0.8995,
-   "status": "open"
+   "status": "touched",
+   "resolved_on": "2026-12-31",
+   "low": 34.35,
+   "card": "2027-01"
   },
   {
    "kind": "touch",
@@ -15617,7 +16040,8 @@
    "level": 75.26,
    "sigma": 0.072013,
    "prob": 0.738,
-   "status": "open"
+   "status": "open",
+   "triggered_on": "2026-12-31"
   },
   {
    "kind": "touch",
@@ -16183,7 +16607,494 @@
    "lo": 54816.3635,
    "hi": 122066.4701,
    "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "exit",
+   "stock_id": "US_QQQ",
+   "name": "Invesco QQQ",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 662.52,
+   "start": 662.52,
+   "level": 644.01,
+   "sigma": 0.021572,
+   "prob": 0.769,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "exit",
+   "stock_id": "US_VOO",
+   "name": "Vanguard S&P500 ETF",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 665.01,
+   "start": 665.01,
+   "level": 652.76,
+   "sigma": 0.014003,
+   "prob": 0.7665,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "entry",
+   "stock_id": "US_QTUM",
+   "name": "Defiance Quantum ETF",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 124.41,
+   "start": 121.515,
+   "level": 117.1,
+   "sigma": 0.031212,
+   "prob": 0.7909,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "entry",
+   "stock_id": "US_VST",
+   "name": "Vistra Energy",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 138.68,
+   "start": 134.55,
+   "level": 127.95,
+   "sigma": 0.04188,
+   "prob": 0.7883,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "entry",
+   "stock_id": "TW_TSM",
+   "name": "TSMC",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 339.09,
+   "start": 320.095,
+   "level": 306.11,
+   "sigma": 0.038882,
+   "prob": 0.7972,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "entry",
+   "stock_id": "US_SNDK",
+   "name": "SanDisk",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 83.77,
+   "start": 82.94,
+   "level": 75.86,
+   "sigma": 0.072003,
+   "prob": 0.7817,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "entry",
+   "stock_id": "US_COHR",
+   "name": "Coherent Corp",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 239.46,
+   "start": 223.315,
+   "level": 200.1,
+   "sigma": 0.071054,
+   "prob": 0.7298,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "entry",
+   "stock_id": "US_CIEN",
+   "name": "Ciena",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 254.4,
+   "start": 229.36,
+   "level": 210.42,
+   "sigma": 0.064615,
+   "prob": 0.7655,
+   "status": "open"
+  },
+  {
+   "kind": "touch",
+   "h": 20,
+   "row": "entry",
+   "stock_id": "US_SPCX",
+   "name": "SpaceX",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 152.34,
+   "start": 146.92,
+   "level": 139.11,
+   "sigma": 0.036555,
+   "prob": 0.7383,
+   "status": "open"
+  },
+  {
+   "kind": "range",
+   "h": 5,
+   "stock_id": "US_QQQ",
+   "name": "Invesco QQQ",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 662.52,
+   "sigma": 0.021572,
+   "lo": 622.8027,
+   "hi": 704.7701,
+   "status": "open"
+  },
+  {
+   "kind": "range",
+   "h": 20,
+   "stock_id": "US_QQQ",
+   "name": "Invesco QQQ",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 662.52,
+   "sigma": 0.021572,
+   "lo": 585.4665,
+   "hi": 749.7146,
+   "status": "open"
+  },
+  {
+   "kind": "range",
+   "h": 5,
+   "stock_id": "US_VOO",
+   "name": "Vanguard S&P500 ETF",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 665.01,
+   "sigma": 0.014003,
+   "lo": 638.8527,
+   "hi": 692.2383,
+   "status": "open"
+  },
+  {
+   "kind": "range",
+   "h": 20,
+   "stock_id": "US_VOO",
+   "name": "Vanguard S&P500 ETF",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 665.01,
+   "sigma": 0.014003,
+   "lo": 613.7243,
+   "hi": 720.5814,
+   "status": "open"
+  },
+  {
+   "kind": "range",
+   "h": 5,
+   "stock_id": "US_QTUM",
+   "name": "Defiance Quantum ETF",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 124.41,
+   "sigma": 0.031212,
+   "lo": 113.7653,
+   "hi": 136.0507,
+   "status": "open"
+  },
+  {
+   "kind": "range",
+   "h": 20,
+   "stock_id": "US_QTUM",
+   "name": "Defiance Quantum ETF",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 124.41,
+   "sigma": 0.031212,
+   "lo": 104.0313,
+   "hi": 148.7807,
+   "status": "open"
+  },
+  {
+   "kind": "range",
+   "h": 5,
+   "stock_id": "US_VST",
+   "name": "Vistra Energy",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 138.68,
+   "sigma": 0.04188,
+   "lo": 122.9958,
+   "hi": 156.3642,
+   "status": "open"
+  },
+  {
+   "kind": "range",
+   "h": 20,
+   "stock_id": "US_VST",
+   "name": "Vistra Energy",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 138.68,
+   "sigma": 0.04188,
+   "lo": 109.0855,
+   "hi": 176.3034,
+   "status": "open"
+  },
+  {
+   "kind": "range",
+   "h": 5,
+   "stock_id": "US_SCHD",
+   "name": "Schwab US Dividend ETF",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 34.52,
+   "sigma": 0.010258,
+   "lo": 33.52,
+   "hi": 35.5498,
+   "status": "open"
+  },
+  {
+   "kind": "range",
+   "h": 20,
+   "stock_id": "US_SCHD",
+   "name": "Schwab US Dividend ETF",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 34.52,
+   "sigma": 0.010258,
+   "lo": 32.549,
+   "hi": 36.6103,
+   "status": "open"
+  },
+  {
+   "kind": "range",
+   "h": 5,
+   "stock_id": "TW_TSM",
+   "name": "TSMC",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 339.09,
+   "sigma": 0.038882,
+   "lo": 303.3355,
+   "hi": 379.059,
+   "status": "open"
+  },
+  {
+   "kind": "range",
+   "h": 20,
+   "stock_id": "TW_TSM",
+   "name": "TSMC",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 339.09,
+   "sigma": 0.038882,
+   "lo": 271.351,
+   "hi": 423.7392,
+   "status": "open"
+  },
+  {
+   "kind": "range",
+   "h": 5,
+   "stock_id": "US_SNDK",
+   "name": "SanDisk",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 83.77,
+   "sigma": 0.072003,
+   "lo": 68.1514,
+   "hi": 102.9679,
+   "status": "open"
+  },
+  {
+   "kind": "range",
+   "h": 20,
+   "stock_id": "US_SNDK",
+   "name": "SanDisk",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 83.77,
+   "sigma": 0.072003,
+   "lo": 55.4449,
+   "hi": 126.5656,
+   "status": "open"
+  },
+  {
+   "kind": "range",
+   "h": 5,
+   "stock_id": "US_NVDA",
+   "name": "NVIDIA",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 134.85,
+   "sigma": 0.053237,
+   "lo": 115.7692,
+   "hi": 157.0757,
+   "status": "open"
+  },
+  {
+   "kind": "range",
+   "h": 20,
+   "stock_id": "US_NVDA",
+   "name": "NVIDIA",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 134.85,
+   "sigma": 0.053237,
+   "lo": 99.3882,
+   "hi": 182.9646,
+   "status": "open"
+  },
+  {
+   "kind": "range",
+   "h": 5,
+   "stock_id": "US_COHR",
+   "name": "Coherent Corp",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 239.46,
+   "sigma": 0.071054,
+   "lo": 195.3441,
+   "hi": 293.539,
+   "status": "open"
+  },
+  {
+   "kind": "range",
+   "h": 20,
+   "stock_id": "US_COHR",
+   "name": "Coherent Corp",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 239.46,
+   "sigma": 0.071054,
+   "lo": 159.3556,
+   "hi": 359.831,
+   "status": "open"
+  },
+  {
+   "kind": "range",
+   "h": 5,
+   "stock_id": "US_CIEN",
+   "name": "Ciena",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 254.4,
+   "sigma": 0.064615,
+   "lo": 211.3968,
+   "hi": 306.1511,
+   "status": "open"
+  },
+  {
+   "kind": "range",
+   "h": 20,
+   "stock_id": "US_CIEN",
+   "name": "Ciena",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 254.4,
+   "sigma": 0.064615,
+   "lo": 175.6628,
+   "hi": 368.4296,
+   "status": "open"
+  },
+  {
+   "kind": "range",
+   "h": 5,
+   "stock_id": "US_SPCX",
+   "name": "SpaceX",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 152.34,
+   "sigma": 0.036555,
+   "lo": 137.1888,
+   "hi": 169.1645,
+   "status": "open"
+  },
+  {
+   "kind": "range",
+   "h": 20,
+   "stock_id": "US_SPCX",
+   "name": "SpaceX",
+   "issued_on": "2026-12-31",
+   "report_date": "2027-01-01",
+   "price": 152.34,
+   "sigma": 0.036555,
+   "lo": 123.5445,
+   "hi": 187.847,
+   "status": "open"
   }
  ],
- "cards": {}
+ "cards": {
+  "2027-01": {
+   "shown_in": "2027-01-01",
+   "from": "2026-12-03",
+   "through": "2026-12-31",
+   "agg": {
+    "range": {
+     "5": {
+      "n": 291,
+      "hit": 260,
+      "above": 18,
+      "below": 13,
+      "by_market": {
+       "KR": [
+        126,
+        125
+       ],
+       "US": [
+        165,
+        135
+       ]
+      }
+     },
+     "20": {
+      "n": 0,
+      "hit": 0,
+      "above": 0,
+      "below": 0,
+      "by_market": {
+       "KR": [
+        0,
+        0
+       ],
+       "US": [
+        0,
+        0
+       ]
+      }
+     }
+    },
+    "touch": {
+     "n": 74,
+     "touched": 74,
+     "prob_sum": 57.6668,
+     "no_entry": 1,
+     "buckets": {
+      "lt20": [
+       0,
+       0,
+       0.0
+      ],
+      "20to50": [
+       1,
+       1,
+       0.4997
+      ],
+      "ge50": [
+       73,
+       73,
+       57.1671
+      ]
+     }
+    },
+    "void": 0
+   }
+  }
+ }
 }

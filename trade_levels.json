@@ -43,9 +43,9 @@
       "target1": 136.73,
       "risk_reward": 2.8,
       "status": "pending",
-      "age": 16,
+      "age": 17,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-30"
+      "last_eval": "2026-12-31"
     },
     {
       "stock_id": "US_SNDK",
@@ -58,9 +58,9 @@
       "target1": 225.92,
       "risk_reward": 10.74,
       "status": "pending",
-      "age": 16,
+      "age": 17,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-30"
+      "last_eval": "2026-12-31"
     },
     {
       "stock_id": "TW_TSM",
@@ -73,9 +73,9 @@
       "target1": 381.87,
       "risk_reward": 2.5,
       "status": "active",
-      "age": 13,
+      "age": 14,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-30",
+      "last_eval": "2026-12-31",
       "filled_on": "2026-12-11",
       "fill_price": 323.2099914550781
     },
@@ -90,9 +90,9 @@
       "target1": 303.25,
       "risk_reward": 2.68,
       "status": "active",
-      "age": 12,
+      "age": 13,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-30",
+      "last_eval": "2026-12-31",
       "filled_on": "2026-12-14",
       "fill_price": 236.37
     },
@@ -107,9 +107,9 @@
       "target1": 276.75,
       "risk_reward": 1.92,
       "status": "pending",
-      "age": 10,
+      "age": 11,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-30"
+      "last_eval": "2026-12-31"
     },
     {
       "stock_id": "KR_005930",
@@ -175,9 +175,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 7,
+      "age": 8,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-30"
+      "last_eval": "2026-12-31"
     },
     {
       "stock_id": "KR_319660",
@@ -207,9 +207,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 6,
+      "age": 7,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-30"
+      "last_eval": "2026-12-31"
     },
     {
       "stock_id": "US_VOO",
@@ -224,9 +224,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 6,
+      "age": 7,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-30"
+      "last_eval": "2026-12-31"
     },
     {
       "stock_id": "US_NVDA",
@@ -241,9 +241,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 6,
+      "age": 7,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-30"
+      "last_eval": "2026-12-31"
     },
     {
       "stock_id": "KR_005930",
@@ -332,9 +332,9 @@
         "resistance"
       ],
       "status": "pending",
-      "age": 5,
+      "age": 6,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-30"
+      "last_eval": "2026-12-31"
     },
     {
       "stock_id": "US_SCHD",
@@ -349,9 +349,9 @@
         "resistance"
       ],
       "status": "pending",
-      "age": 5,
+      "age": 6,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-30"
+      "last_eval": "2026-12-31"
     },
     {
       "stock_id": "US_NVDA",
@@ -366,9 +366,9 @@
         "ma20"
       ],
       "status": "pending",
-      "age": 5,
+      "age": 6,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-30"
+      "last_eval": "2026-12-31"
     },
     {
       "stock_id": "KR_000660",
@@ -400,9 +400,9 @@
         "resistance"
       ],
       "status": "pending",
-      "age": 4,
+      "age": 5,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-30"
+      "last_eval": "2026-12-31"
     },
     {
       "stock_id": "US_SPCX",
@@ -415,9 +415,9 @@
       "target1": 155.0,
       "risk_reward": 0.89,
       "status": "active",
-      "age": 4,
+      "age": 5,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-30",
+      "last_eval": "2026-12-31",
       "filled_on": "2026-12-30",
       "fill_price": 148.9
     },
@@ -451,9 +451,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-30"
+      "last_eval": "2026-12-31"
     },
     {
       "stock_id": "US_SCHD",
@@ -468,9 +468,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-30"
+      "last_eval": "2026-12-31"
     },
     {
       "stock_id": "US_NVDA",
@@ -485,9 +485,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 3,
+      "age": 4,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-30"
+      "last_eval": "2026-12-31"
     },
     {
       "stock_id": "KR_069500",
@@ -572,9 +572,9 @@
         "resistance"
       ],
       "status": "pending",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-30"
+      "last_eval": "2026-12-31"
     },
     {
       "stock_id": "US_QTUM",
@@ -587,9 +587,9 @@
       "target1": 134.31,
       "risk_reward": 2.75,
       "status": "pending",
-      "age": 2,
+      "age": 3,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-30"
+      "last_eval": "2026-12-31"
     },
     {
       "stock_id": "KR_069500",
@@ -653,9 +653,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 1,
+      "age": 2,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-30"
+      "last_eval": "2026-12-31"
     },
     {
       "stock_id": "KR_005930",
@@ -722,9 +722,9 @@
         "grade"
       ],
       "status": "pending",
-      "age": 1,
+      "age": 2,
       "logic": "d7aa7b389659",
-      "last_eval": "2026-12-30"
+      "last_eval": "2026-12-31"
     },
     {
       "stock_id": "US_QQQ",
@@ -736,6 +736,25 @@
         "저항 구간 도달(남은 여력 +0.7%)"
       ],
       "signal_keys": [
+        "resistance"
+      ],
+      "status": "pending",
+      "age": 1,
+      "logic": "d7aa7b389659",
+      "last_eval": "2026-12-31"
+    },
+    {
+      "stock_id": "US_SCHD",
+      "name": "Schwab US Dividend ETF",
+      "kind": "exit",
+      "issued_on": "2026-12-31",
+      "price_at_signal": 34.52,
+      "signals": [
+        "추적 손절선($34.61) 이탈",
+        "저항 구간 도달(남은 여력 +0.4%)"
+      ],
+      "signal_keys": [
+        "trail",
         "resistance"
       ],
       "status": "pending",
@@ -3256,13 +3275,11 @@
       "date": "2026-12-30",
       "keys": [
         "trail",
-        "ma20",
-        "grade"
+        "ma20"
       ],
       "since": {
         "trail": "2026-12-30",
-        "ma20": "2026-12-30",
-        "grade": "2026-12-30"
+        "ma20": "2026-12-30"
       },
       "prev": [
         "resistance"
@@ -3272,34 +3289,32 @@
       }
     },
     "US_QQQ": {
-      "date": "2026-12-30",
-      "keys": [
-        "resistance"
-      ],
-      "since": {
-        "resistance": "2026-12-30"
-      },
-      "prev": [],
-      "prev_since": {}
-    },
-    "US_VOO": {
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "keys": [],
       "since": {},
       "prev": [
         "resistance"
       ],
       "prev_since": {
-        "resistance": "2026-12-28"
+        "resistance": "2026-12-30"
       }
     },
+    "US_VOO": {
+      "date": "2026-12-31",
+      "keys": [],
+      "since": {},
+      "prev": [],
+      "prev_since": {}
+    },
     "US_SCHD": {
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "keys": [
-        "grade"
+        "trail",
+        "resistance"
       ],
       "since": {
-        "grade": "2026-12-29"
+        "trail": "2026-12-31",
+        "resistance": "2026-12-31"
       },
       "prev": [
         "grade"
@@ -3309,7 +3324,7 @@
       }
     },
     "US_NVDA": {
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "keys": [
         "trail"
       ],
@@ -3317,12 +3332,10 @@
         "trail": "2026-12-29"
       },
       "prev": [
-        "trail",
-        "grade"
+        "trail"
       ],
       "prev_since": {
-        "trail": "2026-12-29",
-        "grade": "2026-12-29"
+        "trail": "2026-12-29"
       }
     }
   },
